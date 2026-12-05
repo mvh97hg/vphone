@@ -197,12 +197,26 @@ export class PhoneSDK {
       ? (this.core?.config?.PasswordType || "")
       : (storedType || this.core?.config?.PasswordType || "");
     const auth = normalizeSipPasswordAndType(password, type);
+    // Legacy auto-HA1 used SIP Domain as realm; Asterisk challenges with realm="asterisk".
+    // Drop stored HA1 so the user re-enters plaintext (SIP.js hashes with the challenge realm).
+    if (auth.password && auth.type === "ha1") {
+      await this.clearStoredSipPassword();
+      this.core.emit?.("credentials-invalid", {
+        reason: "ha1-migration",
+        error: "401 Unauthorized — re-enter SIP password"
+      });
+      return "";
+    }
     if (auth.password) {
       this.configure({ Password: auth.password, PasswordType: auth.type });
       if (await isSecretStorageAvailable()) {
         try {
           await persistSipPassword(auth.password);
-          writeStorageValue("PasswordType", auth.type || "ha1");
+          // Default is plaintext — only persist PasswordType when explicitly HA1.
+          writeStorageValue(
+            "PasswordType",
+            auth.type === "ha1" ? "ha1" : "",
+          );
         } catch {
           // Non-fatal: in-memory password is enough for this session.
         }
@@ -231,8 +245,52 @@ export class PhoneSDK {
     return this.core.emit?.("registration-changed", state);
   }
 
-  register() {
-    return this.core.register();
+  /** Drop vaulted SIP password (stale HA1 / failed Digest). Account fields stay in localStorage. */
+  async clearStoredSipPassword() {
+    // Keep PasswordType unset (= plaintext default). Do not write userData/config.json.
+    this.configure({ Password: "", PasswordType: "" });
+    writeStorageValue("Password", "");
+    writeStorageValue("PasswordType", "");
+    try {
+      this.core?._disposeUserAgent?.();
+    } catch {
+      // ignore
+    }
+    try {
+      await persistSipPassword("");
+    } catch {
+      // ignore
+    }
+  }
+
+  async register() {
+    try {
+      return await this.core.register();
+    } catch (err) {
+      const formatted = this.core?._formatRegisterError?.(err)
+        || String(err?.message || err || "");
+      // Digest rejected — vault may hold Domain-hashed HA1 treated as plain, or a typo.
+      // Always clear so the password field cannot silently re-save the bad secret.
+      if (/^401\b|authentication loop|cannot authenticate/i.test(formatted)) {
+        await this.clearStoredSipPassword();
+        const error = "401 Unauthorized — re-enter SIP password";
+        this.core._lastRegisterError = error;
+        this.core.emit?.("registration-changed", this.core._registrationStatusPayload?.({
+          online: false,
+          user: this.core?.config?.Username || "",
+          error
+        }) || {
+          online: false,
+          status: "register-failed",
+          reason: "failure",
+          user: this.core?.config?.Username || "",
+          error
+        });
+        this.core.emit?.("credentials-invalid", { reason: "digest-rejected", error });
+        throw new Error(error);
+      }
+      throw err;
+    }
   }
 
   unregister() {

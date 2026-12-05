@@ -1,13 +1,14 @@
-# Documentation Index
+# Documentation
 
-## Core
+All project docs live under `docs/`.
 
-- [`/README.md`](../README.md) — project overview
-- [`/lib/README.md`](../lib/README.md) — **single-file library** (`vphone.min.js`) usage and config
+| Guide | Description |
+| --- | --- |
+| [`library/README.md`](./library/README.md) | Embed library (`vphone.min.js`) — mount, config, build |
+| [`electron/README.md`](./electron/README.md) | Electron desktop |
+| [`examples/README.md`](./examples/README.md) | Demos |
+| [`examples/demo.html`](./examples/demo.html) | Host demo: fetch SIP from backend + `makeCall` |
 
-## Other
+Project overview (short): [`../README.md`](../README.md).
 
-- [`/docs/library/README.md`](./library/README.md) — pointer to lib docs
-- [`/docs/electron/README.md`](./electron/README.md) — Electron desktop
-- [`/docs/examples/README.md`](./examples/README.md) — demos and profiles
-- [`/docs/examples/demo.html`](./examples/demo.html) — embed / makeCall demo
+Design notes (WIP): [`superpowers/specs/`](./superpowers/specs/).

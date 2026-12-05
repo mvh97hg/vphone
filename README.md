@@ -5,9 +5,16 @@ WebRTC SIP softphone for Asterisk/FreeSWITCH, with a reusable **single-file** em
 ## Layout
 
 - `src/` — source of truth (UI, SIP core, SDK, vendor)
-- `lib/vphone.min.js` — **release** embed library (UI + runtime in one file)
-- `desktop/electron/` — Electron app embedding `src/ui`
-- `docs/examples/demo.html` — embed / makeCall demo
+- `lib/vphone.min.js` — **release** embed library (+ `lib/fonts/` for Font Awesome)
+- `desktop/electron/` — Electron app
+- `docs/` — all project documentation
+
+## Docs
+
+- [`docs/library/README.md`](docs/library/README.md) — embed library (`Vphone.mount`, config, build)
+- [`docs/electron/README.md`](docs/electron/README.md) — desktop
+- [`docs/examples/README.md`](docs/examples/README.md) — demos
+- [`docs/examples/demo.html`](docs/examples/demo.html) — load SIP from backend + `makeCall`
 
 ## Embed (web)
 
@@ -18,34 +25,22 @@ cd lib && npm install && npm run build:release
 ```html
 <script src="lib/vphone.min.js"></script>
 <script>
-  const phone = Vphone.mount({
-    floating: true,
-    config: {
-      EnableNotifications: true,
-      Server: 'pbx.example.com',
-      Port: 7443,
-      Domain: 'pbx.example.com',
-      Username: '1001',
-      Password: 'secret'
-    }
-  });
-
-  phone.makeCall('1002', {
-    extraHeaders: ['X-Source: web']
-  });
-  // callType defaults to audio; SIP From displayName uses configured profileName.
+  fetch("/api/me/phone")
+    .then(function (r) { return r.json(); })
+    .then(function (sip) {
+      var phone = Vphone.mount({
+        floating: true,
+        config: sip,
+        onCredentialsRequired: function () {
+          return fetch("/api/me/phone").then(function (r) { return r.json(); });
+        }
+      });
+      // phone.makeCall("1002", { extraHeaders: ["X-Source: web"] });
+    });
 </script>
 ```
 
-Full API and config: [`lib/README.md`](lib/README.md). Demo: [`docs/examples/demo.html`](docs/examples/demo.html).
-
-## Standalone UI
-
-```bash
-python -m http.server 9000
-```
-
-Open `http://localhost:9000/src/ui/index.html` (or the demo at `docs/examples/demo.html`).
+Serve `lib/fonts/fontawesome-webfont.woff2` next to `vphone.min.js`. Full API: [`docs/library/README.md`](docs/library/README.md).
 
 ## Build / test library
 
@@ -54,8 +49,6 @@ cd lib
 npm test
 npm run build:release
 ```
-
-`build:release` writes `lib/vphone.min.js` only.
 
 ## Electron
 
@@ -66,12 +59,6 @@ pnpm start
 ```
 
 See [`docs/electron/README.md`](docs/electron/README.md).
-
-## Docs
-
-- [`lib/README.md`](lib/README.md) — embed library
-- [`docs/electron/README.md`](docs/electron/README.md) — desktop
-- [`docs/examples/README.md`](docs/examples/README.md) — examples
 
 ## Requirements
 

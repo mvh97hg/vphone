@@ -11,6 +11,7 @@ Thumbs.db
 .playwright-mcp
 .playwright-mcp/
 .env
+.certs/
 _tmp_*
 *.tmp
 *.temp
@@ -78,3 +79,4 @@ f2ff7aba-*.png
 */.DS_Store
 *.DS_Store
 .DS_Store
+.superpowers/

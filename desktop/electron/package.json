@@ -1,6 +1,6 @@
 {
   "name": "vphone",
-  "version": "26.10.16",
+  "version": "26.12.2",
   "private": true,
   "description": "VPhone - VoIP softphone application",
   "main": "main.js",
@@ -48,7 +48,7 @@
     "afterPack": "scripts/after-pack.cjs",
     "afterSign": "scripts/after-sign.cjs",
     "directories": {
-      "output": "release/_pack-26.10.16.1337",
+      "output": "release/_pack-26.12.02.1036",
       "buildResources": "build"
     },
     "icon": "icon.ico",
@@ -84,10 +84,10 @@
       ],
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "artifactName": "VPhone-Setup-26.10.16.1337.${ext}"
+      "artifactName": "VPhone-Setup-26.12.02.1036.${ext}"
     },
     "portable": {
-      "artifactName": "VPhone-26.10.16.1337-win"
+      "artifactName": "VPhone-26.12.02.1036-win"
     },
     "asarUnpack": [
       "icons/**",
@@ -118,7 +118,7 @@
     "extraMetadata": {
       "main": "main.js"
     },
-    "artifactName": "VPhone-26.10.16.1337.${ext}"
+    "artifactName": "VPhone-26.12.02.1036.${ext}"
   },
   "devDependencies": {
     "electron": "^41.2.1",

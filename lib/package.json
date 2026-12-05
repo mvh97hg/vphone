@@ -7,11 +7,13 @@
   "unpkg": "vphone.min.js",
   "files": [
     "vphone.min.js",
+    "fonts/fontawesome-webfont.woff2",
     "README.md"
   ],
   "exports": {
     ".": "./vphone.min.js",
-    "./vphone.min": "./vphone.min.js"
+    "./vphone.min": "./vphone.min.js",
+    "./fonts/fontawesome-webfont.woff2": "./fonts/fontawesome-webfont.woff2"
   },
   "scripts": {
     "build:embedded": "node scripts/build-embedded-ui.js",

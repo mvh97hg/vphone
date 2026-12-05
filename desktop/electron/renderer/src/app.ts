@@ -323,6 +323,15 @@ function matchesAccelerator(event: KeyboardEvent, accelerator: string) {
         return;
       }
 
+      // In-call: digits are DTMF (widget captures on root). Do not divert to dialText.
+      const dtmfPanel = document.getElementById("line-1-Dtmf") as HTMLElement | null;
+      const dtmfOpen = !!(dtmfPanel && dtmfPanel.style.display !== "none" && dtmfPanel.offsetParent !== null);
+      const inCall = !!document.getElementById("line-1-btn-End");
+      if ((inCall || dtmfOpen) && /^[\d*#]$/.test(event.key)) {
+        // Let PhoneUI capture-phase handler send DTMF; only block dialText diversion.
+        return;
+      }
+
       if (!isEditable) {
         const dialText = document.getElementById("dialText") as HTMLInputElement | null;
         if (dialText) {

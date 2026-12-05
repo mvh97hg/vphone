@@ -17,6 +17,27 @@ async function main() {
   const faSource = path.join(repoRoot, "src", "vendor", "font-awesome");
   const faTarget = path.join(desktopRoot, "renderer", "vendor", "font-awesome");
   if (fs.existsSync(faSource)) fs.cpSync(faSource, faTarget, { recursive: true });
+  // Subset FA CSS to icons used by src/ui (keep woff2 on disk — Electron loads it at runtime).
+  try {
+    const {
+      collectUsedFaIconNames,
+      subsetFontAwesomeCss
+    } = require(path.join(repoRoot, "lib", "scripts", "build-embedded-ui.js"));
+    const faCssPath = path.join(faTarget, "css", "font-awesome.min.css");
+    if (fs.existsSync(faCssPath)) {
+      const used = collectUsedFaIconNames();
+      const subset = subsetFontAwesomeCss(fs.readFileSync(faCssPath, "utf8"), used);
+      fs.writeFileSync(faCssPath, subset, "utf8");
+      console.log(
+        `[build-desktop] FA CSS subset: ${used.size} icons, ${Buffer.byteLength(subset)} bytes`
+      );
+    }
+  } catch (err) {
+    console.warn(
+      "[build-desktop] FA CSS subset skipped:",
+      err && err.message ? err.message : err
+    );
+  }
 
   const cssSource = path.join(repoRoot, "src", "ui", "styles", "phone-ui.css");
   const cssTarget = path.join(desktopRoot, "renderer", "phone-ui.css");

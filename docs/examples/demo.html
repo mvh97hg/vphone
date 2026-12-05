@@ -149,12 +149,13 @@ X-Department: Support</textarea>
       function fetchPhoneConfigFromBackend() {
         var cfg = {
           EnableNotifications: true,
+          EnableVideoCalling: true,
           profileName: "hungmv",
-          Server: "v9.sip.tongdai.io.vn",
+          Server: "localhost.vcall.io.vn",
           Port: 4443,
-          Domain: "v9.sip.tongdai.io.vn",
-          Username: "7001",
-          Password: "rdaNKE*H+58r42o~",
+          Domain: "demo.hmv.io.vn",
+          Username: "1234",
+          Password: "Abc@123",
           // Headers to surface on incoming INVITE
           IncomingHeaders: ["From", "X-Ticket-ID", "X-Department"]
         };
@@ -241,11 +242,15 @@ X-Department: Support</textarea>
           setStatus("Nhập số cần gọi.", "err");
           return;
         }
-        var ok = phone.makeCall(number, {
+        setStatus("Đang xin quyền micro…", "");
+        Promise.resolve(phone.makeCall(number, {
           extraHeaders: extraHeaders.length ? extraHeaders : null
+        })).then(function (ok) {
+          if (ok) setStatus("Đang gọi " + number, "ok");
+          else setStatus("Không gọi được — cần cho phép micro/camera trong trình duyệt.", "err");
+        }).catch(function (err) {
+          setStatus("Không gọi được: " + (err && err.message ? err.message : err), "err");
         });
-        if (ok) setStatus("Đang gọi " + number, "ok");
-        else setStatus("Không gửi được lệnh gọi (kiểm tra widget / số).", "err");
       });
 
       setStatus("Đang lấy cấu hình máy nhánh…", "");

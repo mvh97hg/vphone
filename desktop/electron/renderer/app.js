@@ -9,136 +9,6 @@ var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "acce
 function isMd5Hex32(value) {
   return /^[a-f0-9]{32}$/i.test(String(value || "").trim());
 }
-function md5cycle(x, k) {
-  let [a, b, c, d] = x;
-  a = ff(a, b, c, d, k[0], 7, -680876936);
-  d = ff(d, a, b, c, k[1], 12, -389564586);
-  c = ff(c, d, a, b, k[2], 17, 606105819);
-  b = ff(b, c, d, a, k[3], 22, -1044525330);
-  a = ff(a, b, c, d, k[4], 7, -176418897);
-  d = ff(d, a, b, c, k[5], 12, 1200080426);
-  c = ff(c, d, a, b, k[6], 17, -1473231341);
-  b = ff(b, c, d, a, k[7], 22, -45705983);
-  a = ff(a, b, c, d, k[8], 7, 1770035416);
-  d = ff(d, a, b, c, k[9], 12, -1958414417);
-  c = ff(c, d, a, b, k[10], 17, -42063);
-  b = ff(b, c, d, a, k[11], 22, -1990404162);
-  a = ff(a, b, c, d, k[12], 7, 1804603682);
-  d = ff(d, a, b, c, k[13], 12, -40341101);
-  c = ff(c, d, a, b, k[14], 17, -1502002290);
-  b = ff(b, c, d, a, k[15], 22, 1236535329);
-  a = gg(a, b, c, d, k[1], 5, -165796510);
-  d = gg(d, a, b, c, k[6], 9, -1069501632);
-  c = gg(c, d, a, b, k[11], 14, 643717713);
-  b = gg(b, c, d, a, k[0], 20, -373897302);
-  a = gg(a, b, c, d, k[5], 5, -701558691);
-  d = gg(d, a, b, c, k[10], 9, 38016083);
-  c = gg(c, d, a, b, k[15], 14, -660478335);
-  b = gg(b, c, d, a, k[4], 20, -405537848);
-  a = gg(a, b, c, d, k[9], 5, 568446438);
-  d = gg(d, a, b, c, k[14], 9, -1019803690);
-  c = gg(c, d, a, b, k[3], 14, -187363961);
-  b = gg(b, c, d, a, k[8], 20, 1163531501);
-  a = gg(a, b, c, d, k[13], 5, -1444681467);
-  d = gg(d, a, b, c, k[2], 9, -51403784);
-  c = gg(c, d, a, b, k[7], 14, 1735328473);
-  b = gg(b, c, d, a, k[12], 20, -1926607734);
-  a = hh(a, b, c, d, k[5], 4, -378558);
-  d = hh(d, a, b, c, k[8], 11, -2022574463);
-  c = hh(c, d, a, b, k[11], 16, 1839030562);
-  b = hh(b, c, d, a, k[14], 23, -35309556);
-  a = hh(a, b, c, d, k[1], 4, -1530992060);
-  d = hh(d, a, b, c, k[4], 11, 1272893353);
-  c = hh(c, d, a, b, k[7], 16, -155497632);
-  b = hh(b, c, d, a, k[10], 23, -1094730640);
-  a = hh(a, b, c, d, k[13], 4, 681279174);
-  d = hh(d, a, b, c, k[0], 11, -358537222);
-  c = hh(c, d, a, b, k[3], 16, -722521979);
-  b = hh(b, c, d, a, k[6], 23, 76029189);
-  a = hh(a, b, c, d, k[9], 4, -640364487);
-  d = hh(d, a, b, c, k[12], 11, -421815835);
-  c = hh(c, d, a, b, k[15], 16, 530742520);
-  b = hh(b, c, d, a, k[2], 23, -995338651);
-  a = ii(a, b, c, d, k[0], 6, -198630844);
-  d = ii(d, a, b, c, k[7], 10, 1126891415);
-  c = ii(c, d, a, b, k[14], 15, -1416354905);
-  b = ii(b, c, d, a, k[5], 21, -57434055);
-  a = ii(a, b, c, d, k[12], 6, 1700485571);
-  d = ii(d, a, b, c, k[3], 10, -1894986606);
-  c = ii(c, d, a, b, k[10], 15, -1051523);
-  b = ii(b, c, d, a, k[1], 21, -2054922799);
-  a = ii(a, b, c, d, k[8], 6, 1873313359);
-  d = ii(d, a, b, c, k[15], 10, -30611744);
-  c = ii(c, d, a, b, k[6], 15, -1560198380);
-  b = ii(b, c, d, a, k[13], 21, 1309151649);
-  a = ii(a, b, c, d, k[4], 6, -145523070);
-  d = ii(d, a, b, c, k[11], 10, -1120210379);
-  c = ii(c, d, a, b, k[2], 15, 718787259);
-  b = ii(b, c, d, a, k[9], 21, -343485551);
-  x[0] = a + x[0] | 0;
-  x[1] = b + x[1] | 0;
-  x[2] = c + x[2] | 0;
-  x[3] = d + x[3] | 0;
-}
-function cmn(q, a, b, x, s, t) {
-  a = a + q + x + t | 0;
-  return (a << s | a >>> 32 - s) + b | 0;
-}
-function ff(a, b, c, d, x, s, t) {
-  return cmn(b & c | ~b & d, a, b, x, s, t);
-}
-function gg(a, b, c, d, x, s, t) {
-  return cmn(b & d | c & ~d, a, b, x, s, t);
-}
-function hh(a, b, c, d, x, s, t) {
-  return cmn(b ^ c ^ d, a, b, x, s, t);
-}
-function ii(a, b, c, d, x, s, t) {
-  return cmn(c ^ (b | ~d), a, b, x, s, t);
-}
-function md51(s) {
-  const n = s.length;
-  const state = [1732584193, -271733879, -1732584194, 271733878];
-  let i;
-  for (i = 64; i <= n; i += 64) {
-    md5cycle(state, md5blk(s.substring(i - 64, i)));
-  }
-  s = s.substring(i - 64);
-  const tail = new Array(16).fill(0);
-  for (i = 0; i < s.length; i += 1) {
-    tail[i >> 2] |= s.charCodeAt(i) << (i % 4 << 3);
-  }
-  tail[i >> 2] |= 128 << (i % 4 << 3);
-  if (i > 55) {
-    md5cycle(state, tail);
-    for (let j = 0; j < 16; j += 1) tail[j] = 0;
-  }
-  tail[14] = n * 8;
-  md5cycle(state, tail);
-  return state;
-}
-function md5blk(s) {
-  const md5blks = [];
-  for (let i = 0; i < 64; i += 4) {
-    md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);
-  }
-  return md5blks;
-}
-function rhex(n) {
-  const hex = "0123456789abcdef";
-  let s = "";
-  for (let j = 0; j < 4; j += 1) {
-    s += hex.charAt(n >> j * 8 + 4 & 15) + hex.charAt(n >> j * 8 & 15);
-  }
-  return s;
-}
-function md5Hex(input) {
-  const str = unescape(encodeURIComponent(String(input ?? "")));
-  return md51(str).map(rhex).join("");
-}
-function computeHa1(username, realm, password) {
-  return md5Hex(`${String(username || "")}:${String(realm || "")}:${String(password || "")}`);
-}
 function normalizeSipPasswordAndType(rawPassword, rawType) {
   let password = String(rawPassword || "").trim();
   const type = String(rawType || "").toLowerCase().trim();
@@ -157,16 +27,11 @@ function prepareSipPasswordForStorage(rawPassword, {
   realm = "",
   passwordType = ""
 } = {}) {
+  void username;
+  void realm;
   const normalized = normalizeSipPasswordAndType(rawPassword, passwordType);
-  if (!normalized.password) return { password: "", type: "ha1" };
-  if (normalized.type === "ha1") return normalized;
-  if (!username || !realm) {
-    return { password: normalized.password, type: "plain" };
-  }
-  return {
-    password: computeHa1(username, realm, normalized.password),
-    type: "ha1"
-  };
+  if (!normalized.password) return { password: "", type: "plain" };
+  return normalized;
 }
 function sipAuthorizationOptions(rawPassword, rawType) {
   const auth = normalizeSipPasswordAndType(rawPassword, rawType);
@@ -186,7 +51,7 @@ function formatBuildVersion(date = /* @__PURE__ */ new Date()) {
   const dd = pad2(date.getDate());
   return `${yy}.${mm}.${dd}`;
 }
-var VPHONE_BUILD_VERSION = true ? "26.10.16" : formatBuildVersion();
+var VPHONE_BUILD_VERSION = true ? "26.12.02" : formatBuildVersion();
 function getSipUserAgentString(version = VPHONE_BUILD_VERSION) {
   const ver = String(version || formatBuildVersion()).trim() || formatBuildVersion();
   return `VPhone/${ver}`;
@@ -827,17 +692,28 @@ var PhoneCore = class extends EventEmitter {
         error: void 0
       };
     }
+    const err = error || this._lastRegisterError || "";
+    if (!err) {
+      return {
+        online: false,
+        status: "registering",
+        reason: "pending",
+        user: user || "",
+        error: void 0
+      };
+    }
     return {
       online: false,
       status: "register-failed",
       reason: "failure",
       user: user || "",
-      error: error || this._lastRegisterError || "Register failed"
+      error: err
     };
   }
   async register() {
     await this._ensureSip();
     this._intentionallyUnregistered = false;
+    this._lastRegisterError = "";
     if (this.userAgent && this.isRegistered) {
       const connected = typeof this.userAgent.isConnected === "function" ? !!this.userAgent.isConnected() : true;
       if (connected) {
@@ -881,7 +757,7 @@ var PhoneCore = class extends EventEmitter {
     if (!this.userAgent) {
       const auth = sipAuthorizationOptions(
         password,
-        this.config.PasswordType || "plain"
+        this.config.PasswordType || ""
       );
       const displayName = String(this.config.profileName || "").trim();
       const uaOptions = {
@@ -982,10 +858,14 @@ var PhoneCore = class extends EventEmitter {
       return reason ? `${statusCode} ${reason}` : String(statusCode);
     }
     const message = String(err?.message || err || "").trim();
-    const matched = message.match(/\b([4-5]\d{2})\b(?:\s+[-=]?>?\s*|\s+)?([A-Za-z][A-Za-z0-9 ._-]*)?/);
-    if (matched) {
-      const code = matched[1];
-      const text = String(matched[2] || "").replace(/[.\s]+$/g, "").trim();
+    if (/authentication loop|cannot authenticate/i.test(message)) {
+      return "401 Unauthorized";
+    }
+    const statusMatch = message.match(/Failed to register, status code\s+(\d{3})/i) || message.match(/\bstatus(?:\s+code)?\s*[:=]?\s*([4-5]\d{2})\b/i) || message.match(/^([4-5]\d{2})\s+([A-Za-z][\w ._-]*)/);
+    if (statusMatch) {
+      const code = statusMatch[1];
+      const text = String(statusMatch[2] || "").replace(/[.\s]+$/g, "").trim();
+      if (code === "401") return text ? `401 ${text}` : "401 Unauthorized";
       return text ? `${code} ${text}` : code;
     }
     return message || "Register failed";
@@ -1319,21 +1199,66 @@ var PhoneCore = class extends EventEmitter {
   listDevices() {
     return this.media.listDevices();
   }
+  /** RFC 2833 via RTCDTMFSender. SIP.js SDH only checks getSenders()[0] (often video). */
+  _sendRtpDtmf(tones, duration, interToneGap) {
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    if (!pc || typeof pc.getSenders !== "function") return false;
+    const senders = pc.getSenders();
+    for (const sender of senders) {
+      const track = sender?.track;
+      if (track && track.kind && track.kind !== "audio") continue;
+      const dtmf = sender?.dtmf;
+      if (!dtmf || typeof dtmf.insertDTMF !== "function") continue;
+      if (dtmf.canInsertDTMF === false) continue;
+      try {
+        dtmf.insertDTMF(tones, duration, interToneGap);
+        return true;
+      } catch {
+      }
+    }
+    const sdh = this.session?.sessionDescriptionHandler;
+    if (sdh && typeof sdh.sendDtmf === "function") {
+      try {
+        return !!sdh.sendDtmf(tones, { duration, interToneGap });
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
   async sendDTMF(digits, options = {}) {
     if (!this.session) throw new Error("No active session");
-    const payload = String(digits || "").trim();
+    const Established = this.SIP?.SessionState?.Established;
+    if (Established && this.session.state !== Established) {
+      throw new Error("DTMF requires an established call");
+    }
+    const payload = String(digits || "").replace(/\s+/g, "");
     if (!payload) return;
-    const duration = Number(options.duration || 160);
-    if (typeof this.session.info === "function") {
-      await this.session.info({
-        contentType: "application/dtmf-relay",
-        body: `Signal=${payload}\r
-Duration=${duration}`
-      });
-      this.emit("dtmf-sent", { digits: payload, duration });
+    if (!/^[\dA-D*#]+$/i.test(payload)) {
+      throw new Error(`Invalid DTMF digits: ${payload}`);
+    }
+    const duration = Number(options.duration || 200);
+    const interToneGap = Number(options.interToneGap || 50);
+    if (this._sendRtpDtmf(payload, duration, interToneGap)) {
+      this.emit("dtmf-sent", { digits: payload, duration, transport: "rtp" });
       return;
     }
-    throw new Error("DTMF is not supported by current SIP session");
+    if (typeof this.session.info !== "function") {
+      throw new Error("DTMF is not supported by current SIP session");
+    }
+    for (const signal of payload) {
+      await this.session.info({
+        requestOptions: {
+          body: {
+            contentDisposition: "render",
+            contentType: "application/dtmf-relay",
+            content: `Signal=${signal}\r
+Duration=${duration}`
+          }
+        }
+      });
+    }
+    this.emit("dtmf-sent", { digits: payload, duration, transport: "info" });
   }
   async transfer(target) {
     if (!this.session || typeof this.session.refer !== "function") throw new Error("Transfer is not supported for this call");
@@ -2137,12 +2062,23 @@ var PhoneSDK = class {
     const password = configPassword || storageValue || "";
     const type = fromConfig ? this.core?.config?.PasswordType || "" : storedType || this.core?.config?.PasswordType || "";
     const auth = normalizeSipPasswordAndType(password, type);
+    if (auth.password && auth.type === "ha1") {
+      await this.clearStoredSipPassword();
+      this.core.emit?.("credentials-invalid", {
+        reason: "ha1-migration",
+        error: "401 Unauthorized \u2014 re-enter SIP password"
+      });
+      return "";
+    }
     if (auth.password) {
       this.configure({ Password: auth.password, PasswordType: auth.type });
       if (await isSecretStorageAvailable()) {
         try {
           await persistSipPassword(auth.password);
-          writeStorageValue("PasswordType", auth.type || "ha1");
+          writeStorageValue(
+            "PasswordType",
+            auth.type === "ha1" ? "ha1" : ""
+          );
         } catch {
         }
       }
@@ -2164,8 +2100,45 @@ var PhoneSDK = class {
   emitRegistrationChanged(state) {
     return this.core.emit?.("registration-changed", state);
   }
-  register() {
-    return this.core.register();
+  /** Drop vaulted SIP password (stale HA1 / failed Digest). Account fields stay in localStorage. */
+  async clearStoredSipPassword() {
+    this.configure({ Password: "", PasswordType: "" });
+    writeStorageValue("Password", "");
+    writeStorageValue("PasswordType", "");
+    try {
+      this.core?._disposeUserAgent?.();
+    } catch {
+    }
+    try {
+      await persistSipPassword("");
+    } catch {
+    }
+  }
+  async register() {
+    try {
+      return await this.core.register();
+    } catch (err) {
+      const formatted = this.core?._formatRegisterError?.(err) || String(err?.message || err || "");
+      if (/^401\b|authentication loop|cannot authenticate/i.test(formatted)) {
+        await this.clearStoredSipPassword();
+        const error = "401 Unauthorized \u2014 re-enter SIP password";
+        this.core._lastRegisterError = error;
+        this.core.emit?.("registration-changed", this.core._registrationStatusPayload?.({
+          online: false,
+          user: this.core?.config?.Username || "",
+          error
+        }) || {
+          online: false,
+          status: "register-failed",
+          reason: "failure",
+          user: this.core?.config?.Username || "",
+          error
+        });
+        this.core.emit?.("credentials-invalid", { reason: "digest-rejected", error });
+        throw new Error(error);
+      }
+      throw err;
+    }
   }
   unregister() {
     return this.core.unregister();
@@ -2898,7 +2871,7 @@ function buildCallerDisplay(number, contactName, callerIdName) {
   if (normalizedNumber && primary !== normalizedNumber) secondary = normalizedNumber;
   return { primary, secondary, number: normalizedNumber, name: primary };
 }
-var _PhoneUI_instances, statusHoldActive_fn, mediaErrorStatus_fn, showMediaError_fn, flashActionError_fn, requestMediaForCall_fn, rejectIncomingForMedia_fn, answerCall_fn, openProfileMenu_fn, profileMenuItem_fn, popupHost_fn, closeProfileMenu_fn, confirmInPanel_fn, closePanelConfirm_fn, handleProfileMenuAction_fn, getDevices_fn, openSettings_fn, renderConfigExtension_fn, bindConfigPanel_fn, saveConfigPanel_fn, switchSelectedDevice_fn, syncHoldButtons_fn, runHoldAction_fn, reconnectLastCall_fn, transferCall_fn, startConference_fn, setBottomTabsVisible_fn, restoreIdleUi_fn, showActionPanel_fn, callPeerHtml_fn, resolveCallPeer_fn, renderIncomingCall_fn, renderCallProgress_fn, renderActiveCall_fn, startCallTimer_fn, stopCallTimer_fn, tickCallTimer_fn, callLabel_fn, bindCallSurfaceControls_fn, isPanelVisible_fn, syncInCallOverlayState_fn, showTransferPanel_fn, hideTransferPanel_fn, submitTransferFromPanel_fn, showConferencePanel_fn, hideConferencePanel_fn, submitConferenceFromPanel_fn, showDtmfPanel_fn, hideDtmfPanel_fn, openInCallDeviceMenu_fn, openPresentMenu_fn, selectPresentSource_fn, deleteDialDigit_fn, bindTabButtons_fn, switchTab_fn, restoreActiveTab_fn, defaultDialpadToggles_fn, loadDialpadToggles_fn, saveDialpadToggles_fn, applyDialpadTogglesUi_fn, bindDialpadTogglesSync_fn, toggleDialpadSetting_fn, bindDialpadInputState_fn, bindDialpadDigits_fn, syncDialDeleteKeyState_fn, hideLoadingOverlay_fn, bindSearchInputState_fn, renderTabContent_fn, renderDialpad_fn, maxDidLength_fn, maxContactNameLength_fn, clampDialValue_fn, renderContacts_fn, recentGroupKey_fn, groupRecents_fn, isNumberInContacts_fn, copyTextToClipboard_fn, showToast_fn, recentCallSideLabel_fn, renderRecents_fn, bindRecentExpandedActions_fn, closeAllContactMenus_fn, bindContactExpandedActions_fn, deleteContactById_fn, handleClearTab_fn, applySavedAudioPreferences_fn, resolveRingtoneUrl_fn, startFallbackRinger_fn, stopFallbackRinger_fn, startRingtone_fn, stopRingtoneAudioElement_fn, stopRingtone_fn, getDbItem_fn, normalizeLanguage_fn, loadLanguagePack_fn, t_fn, applyLanguageToStaticLabels_fn, applyFeatureVisibility_fn, registrationDisplayUser_fn, getBoolConfig_fn, buddyStorageKey_fn, loadBuddyCollection_fn, saveBuddyCollection_fn, loadContactsFromStorage_fn, buildContactLookup_fn, loadRecentsFromStorage_fn, getRecentCallStatus_fn, parseRecentDate_fn, formatRecentClock_fn, formatRecentDay_fn, formatRecentDayKey_fn, formatBillsec_fn, toEpoch_fn, saveRecentFromCurrentCall_fn, deleteRecentById_fn, deleteRecentGroup_fn, clearAllRecents_fn, addContact_fn, updateContact_fn, promptAddContact_fn, hideAddContactSheet_fn, showAddContactPanel_fn, saveAddContactForm_fn, clearAllContacts_fn, toggleRegistration_fn;
+var _PhoneUI_instances, statusHoldActive_fn, mediaErrorStatus_fn, showMediaError_fn, flashActionError_fn, requestMediaForCall_fn, rejectIncomingForMedia_fn, answerCall_fn, openProfileMenu_fn, profileMenuItem_fn, popupHost_fn, closeProfileMenu_fn, confirmInPanel_fn, closePanelConfirm_fn, handleProfileMenuAction_fn, getDevices_fn, openSettings_fn, renderConfigExtension_fn, bindConfigPanel_fn, saveConfigPanel_fn, switchSelectedDevice_fn, syncHoldButtons_fn, runHoldAction_fn, reconnectLastCall_fn, transferCall_fn, startConference_fn, setBottomTabsVisible_fn, restoreIdleUi_fn, showActionPanel_fn, callPeerHtml_fn, resolveCallPeer_fn, renderIncomingCall_fn, renderCallProgress_fn, renderActiveCall_fn, startCallTimer_fn, stopCallTimer_fn, tickCallTimer_fn, callLabel_fn, isDtmfPanelOpen_fn, enqueueDtmfDigit_fn, bindDtmfKeyboard_fn, bindCallSurfaceControls_fn, isPanelVisible_fn, syncInCallOverlayState_fn, showTransferPanel_fn, hideTransferPanel_fn, submitTransferFromPanel_fn, showConferencePanel_fn, hideConferencePanel_fn, submitConferenceFromPanel_fn, showDtmfPanel_fn, hideDtmfPanel_fn, openInCallDeviceMenu_fn, openPresentMenu_fn, selectPresentSource_fn, deleteDialDigit_fn, bindTabButtons_fn, switchTab_fn, restoreActiveTab_fn, defaultDialpadToggles_fn, loadDialpadToggles_fn, saveDialpadToggles_fn, applyDialpadTogglesUi_fn, bindDialpadTogglesSync_fn, toggleDialpadSetting_fn, bindDialpadInputState_fn, bindDialpadDigits_fn, syncDialDeleteKeyState_fn, hideLoadingOverlay_fn, bindSearchInputState_fn, renderTabContent_fn, renderDialpad_fn, maxDidLength_fn, maxContactNameLength_fn, clampDialValue_fn, renderContacts_fn, recentGroupKey_fn, groupRecents_fn, isNumberInContacts_fn, copyTextToClipboard_fn, showToast_fn, recentCallSideLabel_fn, renderRecents_fn, bindRecentExpandedActions_fn, closeAllContactMenus_fn, bindContactExpandedActions_fn, deleteContactById_fn, handleClearTab_fn, applySavedAudioPreferences_fn, resolveRingtoneUrl_fn, startFallbackRinger_fn, stopFallbackRinger_fn, startRingtone_fn, stopRingtoneAudioElement_fn, stopRingtone_fn, getDbItem_fn, normalizeLanguage_fn, loadLanguagePack_fn, t_fn, applyLanguageToStaticLabels_fn, applyFeatureVisibility_fn, registrationDisplayUser_fn, getBoolConfig_fn, buddyStorageKey_fn, loadBuddyCollection_fn, saveBuddyCollection_fn, loadContactsFromStorage_fn, buildContactLookup_fn, loadRecentsFromStorage_fn, getRecentCallStatus_fn, parseRecentDate_fn, formatRecentClock_fn, formatRecentDay_fn, formatRecentDayKey_fn, formatBillsec_fn, toEpoch_fn, saveRecentFromCurrentCall_fn, deleteRecentById_fn, deleteRecentGroup_fn, clearAllRecents_fn, addContact_fn, updateContact_fn, promptAddContact_fn, hideAddContactSheet_fn, showAddContactPanel_fn, saveAddContactForm_fn, clearAllContacts_fn, toggleRegistration_fn;
 var PhoneUI = class {
   constructor({ root, sdk, config = {}, deps = {} } = {}) {
     __privateAdd(this, _PhoneUI_instances);
@@ -3142,6 +3115,10 @@ var PhoneUI = class {
       } else {
         this.renderer.setStatus(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "offline"));
       }
+    });
+    this.sdk.on("credentials-invalid", () => {
+      this.renderer.setStatus("401 Unauthorized \u2014 re-enter SIP password");
+      void __privateMethod(this, _PhoneUI_instances, renderConfigExtension_fn).call(this, "extension");
     });
     this.renderer.statusOnlineLabel = __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "onlineShort");
     this.renderer.statusOfflineLabel = __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "offlineShort");
@@ -3537,7 +3514,7 @@ renderConfigExtension_fn = async function(mode = "extension") {
         <div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "sipUsername"))}: ${requiredMark}</div>
         <div><input id="Configure_Account_Username" class="UiInputText" type="text" value="${escapeHtml(this.config.Username || readStorageValue("Username") || "")}"></div>
         <div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "sipPassword"))}: ${requiredMark}</div>
-        <div><input id="Configure_Account_Password" class="UiInputText" type="password" value="${escapeHtml(this.config.Password || "")}"></div>
+        <div><input id="Configure_Account_Password" class="UiInputText" type="password" value="" autocomplete="new-password" placeholder="${escapeHtml(this.config.Password || readStorageValue("Password") ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : "")}"></div>
       </div>`;
   const settingsHtml = isSettings ? `
       <div class="UiTextHeading"><i class="fa fa-video-camera UiTextHeadingIcon" style="background-color:#208e3c"></i> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "audioVideo"))}</div>
@@ -3648,12 +3625,21 @@ saveConfigPanel_fn = async function(mode) {
     if (!domain && server) domain = server;
     const username = valueOf("#Configure_Account_Username");
     const rawPassword = valueOf("#Configure_Account_Password");
-    const inputType = this.config.PasswordType || "";
-    const storedAuth = prepareSipPasswordForStorage(rawPassword, {
-      username,
-      realm: domain,
-      passwordType: inputType
-    });
+    const existingPassword = String(this.config.Password || "").trim();
+    const existingType = String(this.config.PasswordType || "").trim().toLowerCase();
+    let storedAuth;
+    if (rawPassword) {
+      storedAuth = prepareSipPasswordForStorage(rawPassword, {
+        username,
+        realm: domain,
+        passwordType: ""
+      });
+    } else if (existingPassword && existingType !== "ha1") {
+      storedAuth = { password: existingPassword, type: "plain" };
+    } else {
+      this.renderer.setStatus("401 Unauthorized \u2014 re-enter SIP password");
+      return;
+    }
     const nextConfig = normalizePhoneConfig({
       Server: server,
       Port: valueOf("#Configure_Account_Port"),
@@ -3672,13 +3658,14 @@ saveConfigPanel_fn = async function(mode) {
     } catch {
     }
     if (typeof window !== "undefined" && window.VPhoneDesktop) {
+      const passwordType = nextConfig.PasswordType === "ha1" ? "ha1" : "";
       const account = {
         Server: nextConfig.Server || "",
         Port: nextConfig.Port || "",
         ServerPath: nextConfig.ServerPath || "",
         Domain: nextConfig.Domain || "",
         Username: nextConfig.Username || "",
-        PasswordType: nextConfig.PasswordType || "",
+        PasswordType: passwordType,
         profileName: nextConfig.profileName || ""
       };
       for (const [key, value] of Object.entries(account)) {
@@ -3686,12 +3673,6 @@ saveConfigPanel_fn = async function(mode) {
       }
       try {
         await persistSipPassword(nextConfig.Password || "");
-      } catch {
-      }
-      try {
-        if (typeof window.VPhoneDesktop.savePhoneAccount === "function") {
-          await window.VPhoneDesktop.savePhoneAccount(account);
-        }
       } catch {
       }
     }
@@ -4024,10 +4005,61 @@ callLabel_fn = function(value) {
   const name = display || number || "Unknown";
   return { name, number };
 };
+isDtmfPanelOpen_fn = function() {
+  return __privateMethod(this, _PhoneUI_instances, isPanelVisible_fn).call(this, this.root.querySelector("#line-1-Dtmf"));
+};
+/** Append digit to in-call DTMF display and send immediately (click or keyboard). */
+enqueueDtmfDigit_fn = function(digit) {
+  const tone = String(digit || "");
+  if (!/^[\d*#]$/.test(tone)) return false;
+  const input = this.root.querySelector("#line-1-dtmf-input");
+  if (input) input.value = `${input.value || ""}${tone}`;
+  if (typeof this.sdk?.sendDTMF !== "function") return false;
+  void this.sdk.sendDTMF(tone).catch((err) => {
+    console.warn("[VPhone] DTMF send failed", tone, err);
+  });
+  return true;
+};
+bindDtmfKeyboard_fn = function() {
+  if (this._dtmfKeyboardBound) return;
+  this._dtmfKeyboardBound = true;
+  this.root.addEventListener(
+    "keydown",
+    (event) => {
+      if (!this.callConnected) return;
+      const key = String(event.key || "");
+      if (key === "Backspace" && __privateMethod(this, _PhoneUI_instances, isDtmfPanelOpen_fn).call(this)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const input = this.root.querySelector("#line-1-dtmf-input");
+        if (input) input.value = String(input.value || "").slice(0, -1);
+        return;
+      }
+      if (!/^[\d*#]$/.test(key)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!__privateMethod(this, _PhoneUI_instances, isDtmfPanelOpen_fn).call(this)) __privateMethod(this, _PhoneUI_instances, showDtmfPanel_fn).call(this);
+      __privateMethod(this, _PhoneUI_instances, enqueueDtmfDigit_fn).call(this, key);
+    },
+    true
+  );
+};
 bindCallSurfaceControls_fn = function() {
+  __privateMethod(this, _PhoneUI_instances, bindDtmfKeyboard_fn).call(this);
   this.root.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    const digitBtn = target.closest(".callDtmfDigit");
+    if (digitBtn) {
+      const digit = digitBtn.getAttribute("data-dtmf-digit") || "";
+      __privateMethod(this, _PhoneUI_instances, enqueueDtmfDigit_fn).call(this, digit);
+      return;
+    }
+    if (target.closest("#line-1-dtmf-delete")) {
+      const input = this.root.querySelector("#line-1-dtmf-input");
+      if (input) input.value = String(input.value || "").slice(0, -1);
+      return;
+    }
     if (target.closest(".callAnswerAudio")) {
       void __privateMethod(this, _PhoneUI_instances, answerCall_fn).call(this, { video: false }).catch((err) => {
         __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Answer failed");
@@ -4104,20 +4136,6 @@ bindCallSurfaceControls_fn = function() {
       __privateMethod(this, _PhoneUI_instances, hideTransferPanel_fn).call(this);
       __privateMethod(this, _PhoneUI_instances, hideConferencePanel_fn).call(this);
       __privateMethod(this, _PhoneUI_instances, hideDtmfPanel_fn).call(this);
-      return;
-    }
-    const digitBtn = target.closest(".callDtmfDigit");
-    if (digitBtn) {
-      const digit = digitBtn.getAttribute("data-dtmf-digit") || "";
-      const input = this.root.querySelector("#line-1-dtmf-input");
-      if (input) input.value = `${input.value || ""}${digit}`;
-      if (digit && typeof this.sdk.sendDTMF === "function") this.sdk.sendDTMF(digit).catch(() => {
-      });
-      return;
-    }
-    if (target.closest("#line-1-dtmf-delete")) {
-      const input = this.root.querySelector("#line-1-dtmf-input");
-      if (input) input.value = String(input.value || "").slice(0, -1);
       return;
     }
     if (target.closest(".callDeviceSettings")) {
@@ -4522,10 +4540,7 @@ bindDialpadDigits_fn = function() {
       if (!dialText) return;
       if (String(dialText.value || "").length >= __privateMethod(this, _PhoneUI_instances, maxDidLength_fn).call(this)) return;
       dialText.value = __privateMethod(this, _PhoneUI_instances, clampDialValue_fn).call(this, `${dialText.value || ""}${digit}`);
-      if (this.callConnected && typeof this.sdk.sendDTMF === "function") {
-        this.sdk.sendDTMF(digit).catch(() => {
-        });
-      }
+      if (this.callConnected) __privateMethod(this, _PhoneUI_instances, enqueueDtmfDigit_fn).call(this, digit);
       __privateMethod(this, _PhoneUI_instances, syncDialDeleteKeyState_fn).call(this);
       dialText.focus();
     });
@@ -5415,10 +5430,10 @@ formatBillsec_fn = function(seconds) {
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor(total % 3600 / 60);
   const remain = total % 60;
-  const hh2 = String(hours).padStart(2, "0");
+  const hh = String(hours).padStart(2, "0");
   const mm = String(minutes).padStart(2, "0");
   const ss = String(remain).padStart(2, "0");
-  if (total >= 3600) return `${hh2}:${mm}:${ss}`;
+  if (total >= 3600) return `${hh}:${mm}:${ss}`;
   return `${mm}:${ss}`;
 };
 toEpoch_fn = function(itemDate) {
@@ -6096,6 +6111,12 @@ function matchesAccelerator(event, accelerator) {
         }
         event.preventDefault();
         runShortcut("hangup");
+        return;
+      }
+      const dtmfPanel = document.getElementById("line-1-Dtmf");
+      const dtmfOpen = !!(dtmfPanel && dtmfPanel.style.display !== "none" && dtmfPanel.offsetParent !== null);
+      const inCall = !!document.getElementById("line-1-btn-End");
+      if ((inCall || dtmfOpen) && /^[\d*#]$/.test(event.key)) {
         return;
       }
       if (!isEditable) {

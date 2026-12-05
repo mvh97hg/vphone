@@ -169,29 +169,25 @@ export function normalizeSipPasswordAndType(rawPassword, rawType) {
 }
 
 /**
- * Persist password as HA1 whenever possible.
- * Input may be plain (SipPasswordType unset) or already HA1 (SipPasswordType=ha1).
- * Storage always writes { password: ha1Hex, type: "ha1" }.
+ * Normalize password for storage / SIP.js UserAgent options.
+ * Plain passwords stay plain — SIP.js must hash HA1 with the Digest
+ * WWW-Authenticate realm (often "asterisk"), which is frequently NOT the
+ * SIP Domain. Pre-hashing with Domain caused 401 authentication loops.
+ * Explicit HA1 input (PasswordType=ha1 / ha1:…) is kept as HA1.
  */
 export function prepareSipPasswordForStorage(rawPassword, {
   username = "",
   realm = "",
   passwordType = ""
 } = {}) {
+  void username;
+  void realm;
   const normalized = normalizeSipPasswordAndType(rawPassword, passwordType);
-  if (!normalized.password) return { password: "", type: "ha1" };
-  if (normalized.type === "ha1") return normalized;
-  if (!username || !realm) {
-    // Cannot compute HA1 without realm; keep plain only as last resort.
-    return { password: normalized.password, type: "plain" };
-  }
-  return {
-    password: computeHa1(username, realm, normalized.password),
-    type: "ha1"
-  };
+  if (!normalized.password) return { password: "", type: "plain" };
+  return normalized;
 }
 
-/** Build SIP.js UserAgent authorization fields. */
+/** Build SIP.js UserAgent authorization fields. Default / unset type = plaintext. */
 export function sipAuthorizationOptions(rawPassword, rawType) {
   const auth = normalizeSipPasswordAndType(rawPassword, rawType);
   if (auth.type === "ha1") {
