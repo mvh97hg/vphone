@@ -21,7 +21,7 @@
     "EnableNotifications": false,
     "EnableSettings": true,
     "MaxDidLength": 24,
-    "EnableVideoCalling": false,
+    "EnableVideoCalling": true,
     "EnableTransfer": true,
     "EnableConference": false,
     "EnableRecordAllCalls": false,

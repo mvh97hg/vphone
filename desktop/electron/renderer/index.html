@@ -7,7 +7,7 @@
     content="default-src 'self' file: data: blob: https: wss: ws:; script-src 'self' file: 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' file: data:; img-src 'self' file: data: blob:; media-src 'self' file: data: blob:; connect-src 'self' file: https: wss: ws:;"
   >
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VPhone</title>
+  <title>VPhoneSoft</title>
   <link rel="stylesheet" href="./vendor/font-awesome/css/font-awesome.min.css">
   <link rel="stylesheet" href="./phone-ui.css">
   <link rel="stylesheet" href="./styles.css">
@@ -16,8 +16,8 @@
   <main class="shell">
     <header class="desktop-titlebar" aria-label="Window controls">
       <div style="display:flex;align-items:center;gap:8px;">
-        <img class="desktop-logo" src="../icons/png/24x24.png" alt="VPhone logo" />
-        <span class="desktop-title">VPhone</span>
+        <img class="desktop-logo" src="../icons/png/24x24.png" alt="VPhoneSoft logo" />
+        <span class="desktop-title">VPhoneSoft</span>
       </div>
       <div class="desktop-window-actions">
         <button class="desktop-window-btn desktop-window-shortcuts" type="button" data-shortcuts-toggle aria-label="Show shortcuts" title="Phim tat">?</button>
@@ -37,10 +37,8 @@
       </div>
     </section>
 
-    <section id="phone-panel" class="phone-panel" tabindex="-1" aria-label="VPhone panel"></section>
+    <section id="phone-panel" class="phone-panel" tabindex="-1" aria-label="VPhoneSoft panel"></section>
     <section id="desktop-error" class="error-card" hidden></section>
-    <audio data-role="remote-media" autoplay></audio>
-    <audio data-role="local-media" muted></audio>
   </main>
 
   <script type="module" src="./app.js"></script>

@@ -242,7 +242,7 @@ function matchesAccelerator(event: KeyboardEvent, accelerator: string) {
       ? !!(await desktop.isDevMode())
       : false;
     const mountConfig = desktopConfig.mount || {};
-    const appTitle = mountConfig.title || "VPhone";
+    const appTitle = mountConfig.title || "VPhoneSoft";
     if (titleEl) titleEl.textContent = appTitle;
     document.title = appTitle;
 
@@ -260,9 +260,12 @@ function matchesAccelerator(event: KeyboardEvent, accelerator: string) {
 
     window.__VPhoneDesktopWidget = mounted;
 
+    // Bind media inside the phone shell (includes remote video + local PiP <video>).
+    // Do not query document-wide — orphaned host <audio> tags would steal bindings.
     mounted.sdk.bindAudioElements?.({
-      remoteEl: document.querySelector("[data-role='remote-media']"),
-      localEl: document.querySelector("[data-role='local-media']")
+      remoteEl: panel.querySelector("[data-role='remote-media']"),
+      remoteVideoEl: panel.querySelector("[data-role='remote-video']"),
+      localEl: panel.querySelector("[data-role='local-media']")
     });
 
     const phoneRoot = panel.querySelector("#Phone");

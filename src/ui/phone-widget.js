@@ -44,6 +44,18 @@ function recentDirectionSvg(statusClass) {
   return `<svg class="recentCallSvg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="${paths[kind]}"/></svg>`;
 }
 
+/** Backspace key icon (Flaticon 7691897 style) — sized for dial/DTMF input row. */
+function backspaceIconSvg(size = 20) {
+  const s = Number(size) || 20;
+  return `<svg class="dialBackspaceIcon" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9.05 3.5h11.2C21.55 3.5 22.5 4.45 22.5 5.75v12.5c0 1.3-.95 2.25-2.25 2.25H9.05c-.55 0-1.08-.2-1.5-.55L1.6 13.3a1.75 1.75 0 0 1 0-2.6l5.95-6.65c.42-.35.95-.55 1.5-.55Zm2.55 4.2a.9.9 0 0 0-1.27 1.28L12.42 12l-2.09 2.02a.9.9 0 1 0 1.27 1.28L13.7 13.27l2.09 2.03a.9.9 0 0 0 1.27-1.28L14.97 12l2.09-2.02a.9.9 0 1 0-1.27-1.28L13.7 10.73l-2.1-2.03Z"/></svg>`;
+}
+
+/** Settings gear icon (Flaticon 3524659 style) — in-call device settings. */
+function settingsIconSvg(size = 16) {
+  const s = Number(size) || 16;
+  return `<svg class="vphoneSettingsIcon" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94l-.36-2.54A.48.48 0 0 0 14 3h-4a.48.48 0 0 0-.48.41l-.36 2.54c-.58.22-1.12.53-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.64 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.76 14.52a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.38.3.59.22l2.39-.96c.5.41 1.04.72 1.62.94l.36 2.54c.05.24.25.41.48.41h4c.23 0 .43-.17.48-.41l.36-2.54c.58-.22 1.12-.53 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>`;
+}
+
 const FALLBACK_TEXT = {
   en: {
     refreshRegistration: "Refresh Registration",
@@ -51,6 +63,10 @@ const FALLBACK_TEXT = {
     settings: "Settings",
     language: "Language",
     audioVideo: "Audio / Video",
+    callFeatures: "Calls",
+    enableVideoCalling: "Video calling",
+    enableTransfer: "Call transfer",
+    enableConference: "Conference",
     speaker: "Speaker:",
     ringDevice: "Ring Device:",
     microphone: "Microphone:",
@@ -85,7 +101,7 @@ const FALLBACK_TEXT = {
     noContacts: "No contacts yet",
     noRecentCalls: "No call history yet",
     addContactCta: "Add new contact",
-    addContactAction: "Add",
+    addContactAction: "Add contact",
     deleteCallLog: "Delete this log",
     extensionShort: "Ext",
     copyNumber: "Copy",
@@ -165,7 +181,7 @@ const FALLBACK_TEXT = {
     addContactTitle: "Add contact",
     namePlaceholder: "e.g. John Smith",
     numberPlaceholder: "e.g. 0901234567",
-    blindTransfer: "Direct transfer",
+    blindTransfer: "Transfer call",
     attendedTransfer: "Ask first",
     completeTransfer: "Complete Transfer",
     call: "Call",
@@ -174,7 +190,7 @@ const FALLBACK_TEXT = {
     deviceSettings: "Device Settings",
     sendDtmf: "Send DTMF",
     close: "Close",
-    transferSearchPlaceholder: "Enter number or name...",
+    transferSearchPlaceholder: "Enter number to transfer",
     dtmfPlaceholder: "Enter digits..."
   },
   vi: {
@@ -183,6 +199,10 @@ const FALLBACK_TEXT = {
     settings: "Cài đặt",
     language: "Ngôn ngữ",
     audioVideo: "Âm thanh / Video",
+    callFeatures: "Cuộc gọi",
+    enableVideoCalling: "Gọi video",
+    enableTransfer: "Chuyển cuộc gọi",
+    enableConference: "Hội nghị",
     speaker: "Loa:",
     ringDevice: "Thiết bị chuông:",
     microphone: "Micro:",
@@ -217,7 +237,7 @@ const FALLBACK_TEXT = {
     noContacts: "Chưa có liên hệ",
     noRecentCalls: "Chưa có lịch sử cuộc gọi",
     addContactCta: "Thêm liên hệ mới",
-    addContactAction: "Thêm",
+    addContactAction: "Thêm danh bạ",
     deleteCallLog: "Xóa log này",
     extensionShort: "Máy nhánh",
     copyNumber: "Sao chép",
@@ -297,10 +317,10 @@ const FALLBACK_TEXT = {
     addContactTitle: "Thêm danh bạ",
     namePlaceholder: "vd: Nguyễn Văn A",
     numberPlaceholder: "vd: 0901234567",
-    blindTransfer: "Chuyển trực tiếp",
+    blindTransfer: "Chuyển cuộc gọi",
     attendedTransfer: "Chuyển có trao đổi",
     completeTransfer: "Hoàn tất chuyển",
-    transferSearchPlaceholder: "Nhập số hoặc tên...",
+    transferSearchPlaceholder: "Nhập số cần chuyển",
     call: "Gọi",
     cancelCall: "Hủy gọi",
     joinConferenceCall: "Tham gia hội nghị",
@@ -317,6 +337,10 @@ const LEGACY_LANG_KEYS = {
   settings: "settings",
   language: "language",
   audioVideo: "audio_video",
+  callFeatures: "call_features",
+  enableVideoCalling: "enable_video_calling",
+  enableTransfer: "enable_transfer",
+  enableConference: "enable_conference",
   speaker: "speaker",
   ringDevice: "ring_device",
   microphone: "microphone",
@@ -536,6 +560,7 @@ class DomRenderer {
       numberInput: root.querySelector("#dialText") || root.querySelector("#txtFindBuddy"),
       remoteMedia: root.querySelector("[data-role='remote-media']"),
       remoteVideo: root.querySelector("[data-role='remote-video']"),
+      remoteVideoPaused: root.querySelector("[data-role='remote-video-paused']"),
       localMedia: root.querySelector("[data-role='local-media']"),
       mediaLayer: root.querySelector("#vphoneMediaLayer"),
       phoneShell: root.querySelector("#Phone"),
@@ -619,14 +644,18 @@ class DomRenderer {
       const el = this.refs.localMedia;
       if (!el) return;
       try {
-        const preview = videoOnlyPreviewStream(stream) || stream;
-        el.srcObject = preview;
-        el.style.display = hasVideo ? "" : "none";
-        playInline(el);
+        const nextTrack = latestLiveVideoTrack(stream);
+        if (nextTrack) {
+          bindLocalPipElement(el, nextTrack);
+          playInline(el);
+        }
+        // Keep last frame during flip gaps (no live track yet) — never display:none mid-call.
+        // Caller refreshes visibility; only clearMedia / hold hide the PiP.
+        if (nextTrack) el.style.display = "";
       } catch {
         el._vphoneDebugStream = stream;
       }
-      // Never clear hasVideoCall from an audio-only attach (warm mic).
+      // Never clear hasVideoCall from an audio-only attach.
       if (hasVideo) this.setVideoCallActive(true);
       return;
     }
@@ -634,7 +663,7 @@ class DomRenderer {
     const videoEl = this.refs.remoteVideo;
     if (audioEl) {
       try {
-        audioEl.srcObject = stream;
+        if (audioEl.srcObject !== stream) audioEl.srcObject = stream;
         playInline(audioEl);
       } catch {
         audioEl._vphoneDebugStream = stream;
@@ -643,7 +672,7 @@ class DomRenderer {
     if (videoEl) {
       try {
         if (hasVideo) {
-          videoEl.srcObject = stream;
+          if (videoEl.srcObject !== stream) videoEl.srcObject = stream;
           videoEl.style.display = "";
           playInline(videoEl);
         }
@@ -660,13 +689,34 @@ class DomRenderer {
     if (this.refs.mediaLayer) {
       this.refs.mediaLayer.setAttribute("aria-hidden", active ? "false" : "true");
     }
+    if (!active) this.setRemoteVideoPaused(false);
+  }
+
+  /**
+   * Gray overlay over remote video when frames are absent/stalled (hold sendrecv,
+   * peer camera off, or waiting for first frame). Does not rely on hiding <video>
+   * (CSS forces display:block during hasVideoCall). No text label — gray only.
+   */
+  setRemoteVideoPaused(paused) {
+    const layer = this.refs.mediaLayer;
+    const overlay = this.refs.remoteVideoPaused
+      || this.root.querySelector?.("[data-role='remote-video-paused']");
+    if (layer) layer.classList.toggle("isRemoteVideoPaused", !!paused);
+    if (overlay) {
+      overlay.hidden = !paused;
+      overlay.setAttribute("aria-hidden", paused ? "false" : "true");
+    }
   }
 
   clearMedia() {
     this.setVideoCallActive(false);
+    this.setRemoteVideoPaused(false);
+    clearLocalPipElement(this.refs.localMedia);
     for (const el of [this.refs.remoteMedia, this.refs.remoteVideo, this.refs.localMedia]) {
       if (!el) continue;
-      try { el.srcObject = null; } catch { /* ignore */ }
+      if (el !== this.refs.localMedia) {
+        try { el.srcObject = null; } catch { /* ignore */ }
+      }
       if (el !== this.refs.remoteMedia && el.style) {
         el.style.display = "none";
         el.style.opacity = "";
@@ -770,19 +820,60 @@ class DomRenderer {
         <div id="vphoneMediaLayer" class="vphoneMediaLayer" aria-hidden="true">
           <audio data-role="remote-media" autoplay playsinline></audio>
           <video data-role="remote-video" class="vphoneRemoteVideo" autoplay playsinline muted disablePictureInPicture disableRemotePlayback webkit-playsinline style="display:none"></video>
-          <video data-role="local-media" class="vphoneLocalVideo vphoneVideoPip" autoplay muted playsinline disablePictureInPicture disableRemotePlayback webkit-playsinline style="display:none"></video>
+          <div class="vphoneRemoteVideoPaused" data-role="remote-video-paused" hidden aria-hidden="true"></div>
         </div>
+        <!-- PiP must be outside #vphoneMediaLayer (z-index 3) or actionArea (z-index 12)
+             covers it and mute/button reflows make the preview vanish. -->
+        <video data-role="local-media" class="vphoneLocalVideo vphoneVideoPip" autoplay muted playsinline disablePictureInPicture disableRemotePlayback webkit-playsinline style="display:none"></video>
       </div>
     `;
   }
 }
 
-/** PiP must not share the mic track — mute on audio freezes some browsers' <video>. */
-function videoOnlyPreviewStream(stream) {
+/**
+ * Bind a local PiP preview that is isolated from the PC/GUM track.
+ * Uses track.clone() so stop()/mute on the send track does not kill the preview
+ * (Chromium freezes or blanks <video> when the shared track ends or mic is gated).
+ */
+function bindLocalPipElement(el, sourceTrack) {
+  if (!el || !sourceTrack || typeof MediaStream === "undefined") return false;
+  try {
+    if (
+      el._vphonePipSourceId === sourceTrack.id
+      && el.srcObject
+      && !(el.srcObject.getAudioTracks?.()?.length)
+      && el.srcObject.getVideoTracks?.()?.[0]?.readyState === "live"
+    ) {
+      el.style.display = "";
+      void el.play?.().catch?.(() => {});
+      return true;
+    }
+    try { el._vphonePipClone?.stop?.(); } catch { /* ignore */ }
+    const clone = typeof sourceTrack.clone === "function" ? sourceTrack.clone() : sourceTrack;
+    el._vphonePipClone = clone !== sourceTrack ? clone : null;
+    el._vphonePipSourceId = sourceTrack.id;
+    el.srcObject = new MediaStream([clone]);
+    el.style.display = "";
+    void el.play?.().catch?.(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearLocalPipElement(el) {
+  if (!el) return;
+  // Only stop the PiP clone — never stop() srcObject tracks (may be the live send track).
+  try { el._vphonePipClone?.stop?.(); } catch { /* ignore */ }
+  el._vphonePipClone = null;
+  el._vphonePipSourceId = "";
+  try { el.srcObject = null; } catch { /* ignore */ }
+}
+
+/** Newest live video track from a local stream (for PiP / flip). */
+function latestLiveVideoTrack(stream) {
   const tracks = stream?.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
-  if (!tracks.length || typeof MediaStream === "undefined") return null;
-  // Prefer the newest live video track (after flip both may briefly exist).
-  return new MediaStream([tracks[tracks.length - 1]]);
+  return tracks.length ? tracks[tracks.length - 1] : null;
 }
 
 function buildCallerDisplay(number, contactName, callerIdName) {
@@ -864,6 +955,8 @@ export class PhoneUI {
     this.contacts = this.#loadContactsFromStorage();
     this.recents = this.#loadRecentsFromStorage();
     this.#applySavedAudioPreferences();
+    void this.#preferPhysicalCameraIfNeeded();
+    this.#startMediaPermissionWatch();
     this.profileMenu = null;
     this.returnTab = "dialpad";
     this.activeCall = null;
@@ -898,7 +991,7 @@ export class PhoneUI {
         this.#stopRingtone();
         return this.sdk.hangup();
       },
-      onMute: () => this.sdk.mute(),
+      onMute: () => this.sdk.mute?.(true),
       onHold: () => this.toggleHold(),
       onReconnect: () => this.#reconnectLastCall(),
       onTransfer: () => this.#transferCall(),
@@ -1043,15 +1136,30 @@ export class PhoneUI {
         if (local?.style) local.style.display = "none";
       }
       this.#renderActiveCall();
+      if (this.activeCall?.video) {
+        try {
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          if (remote) {
+            this.renderer.attachMedia("remote", remote);
+            this.#watchRemoteVideo(remote);
+          }
+          void this.renderer.refs?.remoteVideo?.play?.().catch?.(() => {});
+        } catch { /* ignore */ }
+      }
       this.#startCallTimer();
+      this.#startCallAudioMeters();
       this.renderer.setStatus(this.#t("connected"));
     });
     this.sdk.on("call-ended", () => {
       this.#stopRingtone();
       this.#stopCallTimer();
+      this.#stopCallAudioMeters();
       this.notifications.clear();
       this.#saveRecentFromCurrentCall();
       this.#restoreIdleUi();
+      // Drop in-call device overrides; next call uses Settings again.
+      try { this.sdk?.core?.media?.clearCallDeviceOverrides?.(); } catch { /* ignore */ }
+      this.#applySavedAudioPreferences();
       const regState = this.sdk.getRegistrationState?.() || {};
       this.renderer.setRegistrationState({
         ...regState,
@@ -1077,27 +1185,51 @@ export class PhoneUI {
       const unmute = this.root.querySelector("#line-1-btn-Unmute");
       if (mute) mute.style.display = muted ? "none" : "";
       if (unmute) unmute.style.display = muted ? "" : "none";
-      // Do not touch local <video> srcObject on mute — PiP uses a video-only stream.
-      this.#syncVideoCallButtons(false);
+      if (muted) this.#zeroMicMeter();
     });
     this.sdk.on("hold-changed", ({ onHold, pending } = {}) => {
       this.#syncVideoCallButtons(!!pending);
       if (!pending) {
         this.renderer.setStatus(onHold ? this.#t("onHold") : this.#t("resumed"));
+        // Hold renegotiation can reshuffle tracks — force rebind local + remote.
+        this.#refreshLocalVideoPreview(true);
+        try {
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          if (remote) this.renderer.attachMedia("remote", remote);
+        } catch { /* ignore */ }
+        if (onHold) {
+          this.#zeroMicMeter();
+          if (this.activeCall?.video) this.#setRemoteVideoPausedUi(true);
+        } else if (this.activeCall?.video) {
+          this.#setRemoteVideoPausedUi(false);
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          // Reset remote <video> sink on resume so Chromium decodes new post-hold keyframes.
+          try {
+            const videoEl = this.renderer.refs?.remoteVideo;
+            if (videoEl && remote) {
+              videoEl.srcObject = null;
+              videoEl.srcObject = remote;
+              void videoEl.play?.().catch?.(() => {});
+            }
+          } catch { /* ignore */ }
+          this.#watchRemoteVideo(remote);
+          this.#ensureLocalPipAlive({ rebind: true });
+        }
       }
     });
     this.sdk.on("local-stream", (stream) => {
-      if (this.activeCall?.video && this.activeCall?.cameraEnabled === false) {
-        const el = this.renderer.refs?.localMedia;
-        if (el) {
-          try { el.srcObject = null; } catch { /* ignore */ }
-          el.style.display = "none";
-        }
-        return;
-      }
+      // Mid camera-switch: do not re-clone PiP from a half-released stream
+      // (that re-lights the previous cam in the browser permission chip).
+      if (this.sdk?.core?._videoSwitchInProgress) return;
+      // Keep PiP bound even when camera is "off" (enabled=false) so turning it
+      // back on does not require a new track — only hide via CSS in refresh.
       this.renderer.attachMedia("local", stream);
+      this.#refreshLocalVideoPreview(false);
     });
-    this.sdk.on("remote-stream", (stream) => this.renderer.attachMedia("remote", stream));
+    this.sdk.on("remote-stream", (stream) => {
+      this.renderer.attachMedia("remote", stream);
+      this.#watchRemoteVideo(stream);
+    });
     this.sdk.on("registration-changed", ({ online, user, error, status } = {}) => {
       const displayUser = this.#registrationDisplayUser(user);
       if (displayUser && displayUser !== "default") this.profileUserID = displayUser;
@@ -1106,7 +1238,10 @@ export class PhoneUI {
       if (this.#statusHoldActive()) return;
       if (online) {
         this.renderer.setStatus(this.dialpadToggles.dnd ? this.#t("doNotDisturb") : this.#t("online"));
-        void this.sdk.warmMedia?.({ audio: true, video: false });
+        // Permission prompt only — never warm mid-call (would stopLocalStream / freeze video).
+        if (!this.activeCall && !this.sdk?.core?.session) {
+          void this.sdk.warmMedia?.({ audio: true, video: false });
+        }
       } else if (status === "register-failed" || error) {
         const errText = String(error || this.renderer.lastRegistrationError || "").trim();
         this.renderer.setStatus(errText || this.#t("registerFailed"));
@@ -1197,6 +1332,7 @@ export class PhoneUI {
 
     // Keep getUserMedia in the same turn as the click (user activation).
     try {
+      if (wantVideo) await this.#preferPhysicalCameraIfNeeded();
       await this.#requestMediaForCall({ video: wantVideo, constraints: options.constraints });
     } catch (err) {
       this.#showMediaError(err, "Call failed");
@@ -1350,6 +1486,7 @@ export class PhoneUI {
   async #answerCall(options = {}) {
     this.#invalidateIncomingProbe();
     this.#stopRingtone();
+    if (options.video) await this.#preferPhysicalCameraIfNeeded();
     const wantVideo = !!options.video;
     const voiceAnswerOnVideoCall = !wantVideo && !!this.activeCall?.video;
     if (voiceAnswerOnVideoCall) {
@@ -1379,6 +1516,15 @@ export class PhoneUI {
       await this.sdk.answer(options);
       if (wantVideo) {
         this.#setLocalCameraEnabled(true);
+        this.#refreshLocalVideoPreview(true);
+        try {
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          if (remote) {
+            this.renderer.attachMedia("remote", remote);
+            this.#watchRemoteVideo(remote);
+          }
+          void this.renderer.refs?.remoteVideo?.play?.().catch?.(() => {});
+        } catch { /* ignore */ }
       } else if (voiceAnswerOnVideoCall) {
         const local = this.renderer.refs?.localMedia;
         if (local?.style) local.style.display = "none";
@@ -1399,7 +1545,8 @@ export class PhoneUI {
   async #probeCameraUsable() {
     try {
       const devices = await this.sdk.listDevices?.() || await this.sdk.core?.media?.listDevices?.() || [];
-      const cams = (devices || []).filter((d) => d.kind === "videoinput" && d.deviceId);
+      // Do not require deviceId here — browsers leave deviceId="" until camera permission is granted.
+      const cams = (devices || []).filter((d) => d.kind === "videoinput");
       if (!cams.length) return false;
     } catch {
       // Fall through to GUM probe.
@@ -1473,8 +1620,11 @@ export class PhoneUI {
     menu.style.top = `${Math.max(10, Math.min(topBase, maxTop))}px`;
 
     const outsideClick = (event) => {
-      if (anchor && anchor.contains(event.target)) return;
-      if (this.profileMenu && !this.profileMenu.contains(event.target)) this.#closeProfileMenu();
+      const path = typeof event.composedPath === "function" ? event.composedPath() : null;
+      if (anchor && (anchor.contains(event.target) || (path && path.includes(anchor)))) return;
+      if (this.profileMenu && !this.profileMenu.contains(event.target) && !(path && path.includes(this.profileMenu))) {
+        this.#closeProfileMenu();
+      }
     };
     const escapeKey = (event) => {
       if (event.key === "Escape") this.#closeProfileMenu();
@@ -1629,9 +1779,16 @@ export class PhoneUI {
         <div class="UiText">${escapeHtml(this.#t("sipPassword"))}: ${requiredMark}</div>
         <div><input id="Configure_Account_Password" class="UiInputText" type="password" value="" autocomplete="new-password" placeholder="${escapeHtml(this.config.Password || readStorageValue("Password") ? "••••••••" : "")}"></div>
       </div>`;
+    const videoCallingOn = this.#getBoolConfig("EnableVideoCalling", false);
+    const transferOn = this.#getBoolConfig("EnableTransfer", true);
     const settingsHtml = isSettings ? `
-      <div class="UiTextHeading"><i class="fa fa-video-camera UiTextHeadingIcon" style="background-color:#208e3c"></i> ${escapeHtml(this.#t("audioVideo"))}</div>
-      <div id="Audio_Video_Html">
+      <div class="UiTextHeading settingsSectionCollapsed" data-settings-section="call-features" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-phone UiTextHeadingIcon" style="background-color:#2563eb"></i> ${escapeHtml(this.#t("callFeatures"))}</div>
+      <div id="Call_Features_Html" data-settings-body="call-features" hidden>
+        <div><input type="checkbox" id="Settings_EnableVideoCalling"${videoCallingOn ? " checked" : ""}><label for="Settings_EnableVideoCalling"> ${escapeHtml(this.#t("enableVideoCalling"))}</label></div>
+        <div><input type="checkbox" id="Settings_EnableTransfer"${transferOn ? " checked" : ""}><label for="Settings_EnableTransfer"> ${escapeHtml(this.#t("enableTransfer"))}</label></div>
+      </div>
+      <div class="UiTextHeading settingsSectionCollapsed" data-settings-section="audio-video" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-video-camera UiTextHeadingIcon" style="background-color:#208e3c"></i> ${escapeHtml(this.#t("audioVideo"))}</div>
+      <div id="Audio_Video_Html" data-settings-body="audio-video" hidden>
         <div class="UiText">${escapeHtml(this.#t("speaker"))}</div>
         <div><select id="playbackSrc" style="width:100%">${deviceOptions(spk, "(Default Speaker)", selectedSpeaker)}</select></div>
         <div class="Settings_VolumeOutput_Container"><div id="Settings_SpeakerOutput" class="Settings_VolumeOutput"></div></div>
@@ -1645,11 +1802,11 @@ export class PhoneUI {
         <div><input type="checkbox" id="Settings_AutoGainControl"${agcOn ? " checked" : ""}><label for="Settings_AutoGainControl"> ${escapeHtml(this.#t("autoGainControl"))}</label></div>
         <div><input type="checkbox" id="Settings_EchoCancellation"${echoOn ? " checked" : ""}><label for="Settings_EchoCancellation"> ${escapeHtml(this.#t("echoCancellation"))}</label></div>
         <div><input type="checkbox" id="Settings_NoiseSuppression"${noiseOn ? " checked" : ""}><label for="Settings_NoiseSuppression"> ${escapeHtml(this.#t("noiseSuppression"))}</label></div>
-        ${this.enableVideoCalling ? `<div class="UiText">${escapeHtml(this.#t("camera"))}</div><div><select id="previewVideoSrc" style="width:100%">${deviceOptions(cam, "(Default Camera)", selectedCam)}</select></div>` : ""}
+        ${videoCallingOn ? `<div class="UiText">${escapeHtml(this.#t("camera"))}</div><div><select id="previewVideoSrc" style="width:100%">${deviceOptions(cam, "(Default Camera)", selectedCam)}</select></div>` : ""}
       </div>` : "";
     const languageHtml = (isSettings || isLanguage) ? `
-      <div class="UiTextHeading"><i class="fa fa-language UiTextHeadingIcon" style="background-color:#6b7280"></i> ${escapeHtml(this.#t("language"))}</div>
-      <div id="Language_Html">
+      <div class="UiTextHeading settingsSectionCollapsed" data-settings-section="language" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-language UiTextHeadingIcon" style="background-color:#6b7280"></i> ${escapeHtml(this.#t("language"))}</div>
+      <div id="Language_Html" data-settings-body="language" hidden>
         <div class="UiText">${escapeHtml(this.#t("language"))}:</div>
         <div><select id="Settings_Language" class="UiInputText">${languageOptions.map(([value, label]) => `<option value="${escapeHtml(value)}"${value === currentLanguage ? " selected" : ""}>${escapeHtml(label)}</option>`).join("")}</select></div>
       </div>` : "";
@@ -1665,7 +1822,42 @@ export class PhoneUI {
         </div>
       </div>`, { coverTabs: true });
     this.#bindConfigPanel(mode);
+    this.#bindSettingsSectionToggles();
     this.renderer.setStatus(title);
+  }
+
+  #bindSettingsSectionToggles() {
+    const form = this.root.querySelector(".configExtensionForm");
+    if (!form) return;
+    const headings = form.querySelectorAll(".UiTextHeading[data-settings-section]");
+    headings.forEach((heading) => {
+      const sectionId = heading.getAttribute("data-settings-section");
+      const body = form.querySelector(`[data-settings-body="${sectionId}"]`);
+      if (!body) return;
+      const apply = (collapsed) => {
+        heading.classList.toggle("settingsSectionCollapsed", collapsed);
+        heading.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        body.hidden = !!collapsed;
+      };
+      // Default collapsed; restore last open/closed state for this session.
+      const remembered = this._settingsSectionCollapsed?.[sectionId];
+      apply(remembered === undefined ? true : !!remembered);
+      const toggle = () => {
+        const next = !heading.classList.contains("settingsSectionCollapsed");
+        if (!this._settingsSectionCollapsed) this._settingsSectionCollapsed = {};
+        this._settingsSectionCollapsed[sectionId] = next;
+        apply(next);
+      };
+      heading.addEventListener("click", (event) => {
+        event.preventDefault();
+        toggle();
+      });
+      heading.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        toggle();
+      });
+    });
   }
 
   #bindConfigPanel(mode) {
@@ -1708,8 +1900,22 @@ export class PhoneUI {
       message: this.#t("confirmResetSettings"),
       confirmText: this.#t("resetSettings"),
       onConfirm: async () => {
-        ["AudioOutputId", "AudioSrcId", "RingOutputId", "VideoSrcId", "Language", "NoiseSuppression", "EchoCancellation", "AutoGainControl", "DialpadToggles"].forEach((key) => this.localDB?.removeItem(key));
+        [
+          "AudioOutputId",
+          "AudioSrcId",
+          "RingOutputId",
+          "VideoSrcId",
+          "Language",
+          "NoiseSuppression",
+          "EchoCancellation",
+          "AutoGainControl",
+          "DialpadToggles",
+          "EnableVideoCalling",
+          "EnableTransfer"
+        ].forEach((key) => this.localDB?.removeItem(key));
         this.language = this.#normalizeLanguage(this.config.Language || "vi");
+        this.enableVideoCalling = this.#getBoolConfig("EnableVideoCalling", false);
+        this.enableTransfer = this.#getBoolConfig("EnableTransfer", true);
         this.dialpadToggles = this.#loadDialpadToggles();
         this.#applyDialpadTogglesUi();
         this.#applySavedAudioPreferences();
@@ -1815,12 +2021,33 @@ export class PhoneUI {
       this.localDB.setItem("NoiseSuppression", checked("#Settings_NoiseSuppression") ? "1" : "0");
       this.localDB.setItem("EchoCancellation", checked("#Settings_EchoCancellation") ? "1" : "0");
       this.localDB.setItem("AutoGainControl", checked("#Settings_AutoGainControl") ? "1" : "0");
+
+      const featureFlags = {
+        EnableVideoCalling: checked("#Settings_EnableVideoCalling"),
+        EnableTransfer: checked("#Settings_EnableTransfer")
+      };
+      for (const [key, on] of Object.entries(featureFlags)) {
+        this.config[key] = on;
+        try { this.localDB.setItem(key, on ? "1" : "0"); } catch { /* ignore */ }
+      }
+      this.enableVideoCalling = featureFlags.EnableVideoCalling;
+      this.enableTransfer = featureFlags.EnableTransfer;
+
+      try {
+        this.sdk.configure?.(featureFlags);
+      } catch { /* ignore */ }
+
       this.#applySavedAudioPreferences();
       try {
         await this.#switchSelectedDevice("audiooutput", "#playbackSrc");
         await this.#switchSelectedDevice("audioinput", "#microphoneSrc");
+        await this.#switchSelectedDevice("videoinput", "#previewVideoSrc");
       } catch {
         // Device apply is best-effort; values remain persisted.
+      }
+      // Refresh dialpad so video button / feature chrome match toggles.
+      if ((this.activeTab || this.returnTab || "dialpad") === "dialpad") {
+        this.#renderDialpad();
       }
     }
     if (mode === "settings" || mode === "language") {
@@ -1864,24 +2091,58 @@ export class PhoneUI {
     }
   }
 
-  #refreshLocalVideoPreview() {
+  #ensureLocalPipAlive({ rebind = false } = {}) {
+    if (!this.activeCall?.video || this.sdk.isOnHold?.()) return;
+    const local = this.renderer.refs?.localMedia;
+    const stream = this.sdk?.core?.media?.localStream;
+    if (!local || !stream) return;
+    const nextTrack = latestLiveVideoTrack(stream);
+    if (!nextTrack) {
+      // Keep last frozen frame visible during flip/GUM gap.
+      if (local.style.display === "none") local.style.display = "";
+      return;
+    }
+    try {
+      if (rebind) {
+        local._vphonePipSourceId = "";
+      }
+      bindLocalPipElement(local, nextTrack);
+    } catch { /* ignore */ }
+  }
+
+  #refreshLocalVideoPreview(force = false) {
     const stream = this.sdk?.core?.media?.localStream;
     const local = this.renderer.refs?.localMedia;
     if (!local || !stream) return;
-    const hasLiveVideo = !!stream.getVideoTracks?.().some((t) => t.readyState === "live");
+    const nextTrack = latestLiveVideoTrack(stream);
+    const hasLiveVideo = !!nextTrack;
     const camOn = this.#isLocalCameraEnabled();
-    const hidePip = !!this.activeCall?.video && this.activeCall?.cameraEnabled === false;
+    const onHold = !!this.sdk.isOnHold?.();
+    const inVideoCall = !!this.activeCall?.video;
+    // Only hide PiP on hold (or after call). Flip/mute gaps keep the frame.
+    const hidePip = inVideoCall ? onHold : !hasLiveVideo;
     try {
-      const preview = videoOnlyPreviewStream(stream);
-      if (preview) {
-        const cur = local.srcObject;
-        const curId = cur?.getVideoTracks?.()?.[0]?.id;
-        const nextId = preview.getVideoTracks()?.[0]?.id;
-        if (curId !== nextId) local.srcObject = preview;
+      // Camera off: blank <video> so CSS gray shows. Disabled tracks paint black
+      // frames above background; inset box-shadow cannot cover replaced media.
+      if (!hidePip && !camOn && inVideoCall) {
+        local.classList.add("isLocalCameraOff");
+        local.style.display = "";
+        local.style.opacity = "1";
+        try { local._vphonePipClone?.stop?.(); } catch { /* ignore */ }
+        local._vphonePipClone = null;
+        local._vphonePipSourceId = "";
+        try { local.srcObject = null; } catch { /* ignore */ }
+        return;
       }
-      local.style.display = hasLiveVideo && !hidePip ? "" : "none";
-      local.style.opacity = camOn ? "1" : "0.35";
-      void local.play?.().catch?.(() => {});
+      if (nextTrack) {
+        if (force) local._vphonePipSourceId = "";
+        bindLocalPipElement(local, nextTrack);
+      }
+      // Do not clear srcObject when tracks are briefly gone (stop-then-GUM flip).
+      local.style.display = hidePip ? "none" : "";
+      local.classList.toggle("isLocalCameraOff", false);
+      local.style.opacity = "1";
+      if (!hidePip) void local.play?.().catch?.(() => {});
     } catch { /* ignore */ }
   }
 
@@ -1929,8 +2190,7 @@ export class PhoneUI {
       camOff.style.display = camOn ? "none" : "";
       camOff.disabled = camDisabled;
     }
-    const local = this.renderer.refs?.localMedia;
-    if (local?.style) local.style.opacity = camOn ? "1" : "0.35";
+    this.#refreshLocalVideoPreview(false);
     this.#syncHoldButtons(onHold, pending);
   }
 
@@ -1944,101 +2204,25 @@ export class PhoneUI {
     this.activeCall = { ...(this.activeCall || {}), cameraWasOnBeforeHold: camOn };
     await this.#runHoldAction(async () => {
       await this.sdk.hold();
-      this.#setLocalCameraEnabled(false);
+      // Do not flip cameraEnabled/localVideoEnabled — hold already gates senders.
+      // Remember prior cam state only for resume restore.
+      this.#refreshLocalVideoPreview(false);
+      this.#syncVideoCallButtons(false);
     });
   }
 
   async #resumeVideoCall() {
-    const restore = !!this.activeCall?.cameraWasOnBeforeHold;
+    const restore = this.activeCall?.cameraWasOnBeforeHold !== false;
     await this.#runHoldAction(async () => {
       await this.sdk.resume();
-      if (restore) this.#setLocalCameraEnabled(true);
+      if (!restore || this.sdk?.core?.localVideoEnabled === false) {
+        this.#setLocalCameraEnabled(!!restore);
+      } else {
+        this.activeCall = { ...(this.activeCall || {}), cameraEnabled: true };
+        this.#syncVideoCallButtons(false);
+      }
+      this.#refreshLocalVideoPreview(false);
     });
-  }
-
-  async #flipVideoCamera() {
-    if (this.sdk.isOnHold?.()) return;
-    if (typeof this.sdk.switchDevice !== "function" && !this.sdk?.core?.media?.mediaDevices) {
-      return;
-    }
-    const flip = this.root.querySelector(".callVideoFlip");
-    const stream = this.sdk?.core?.media?.localStream;
-    const currentTrack = stream?.getVideoTracks?.().find((t) => t.readyState === "live") || null;
-    const camEnabled = this.#isLocalCameraEnabled();
-    const devices = await this.#getDevices();
-    const cams = devices.filter((d) => d.kind === "videoinput" && d.deviceId);
-    if (flip) flip.style.display = cams.length >= 2 || currentTrack ? "" : "none";
-
-    try {
-      // Prefer deviceId rotation when the browser exposes 2+ cameras.
-      if (cams.length >= 2 && typeof this.sdk.switchDevice === "function") {
-        const currentId = currentTrack?.getSettings?.()?.deviceId
-          || this.sdk?.core?.media?.preferredDeviceIds?.videoinput
-          || "";
-        let idx = cams.findIndex((d) => d.deviceId === currentId);
-        if (idx < 0) idx = 0;
-        const next = cams[(idx + 1) % cams.length];
-        if (next?.deviceId) {
-          await this.sdk.switchDevice("videoinput", next.deviceId);
-          this.#setLocalCameraEnabled(camEnabled);
-          return;
-        }
-      }
-
-      // Fallback: toggle facingMode (typical mobile front/back).
-      const facing = String(currentTrack?.getSettings?.()?.facingMode || "user");
-      const nextFacing = facing === "environment" ? "user" : "environment";
-      const media = this.sdk?.core?.media;
-      if (!media?.mediaDevices?.getUserMedia || !stream) {
-        this.renderer.setStatus(this.#t("mediaPermissionFailed"));
-        return;
-      }
-      const nextStream = await media.mediaDevices.getUserMedia({
-        audio: false,
-        video: { facingMode: { ideal: nextFacing } }
-      });
-      const [nextVideo] = nextStream.getVideoTracks();
-      for (const track of nextStream.getAudioTracks()) {
-        try { track.stop(); } catch { /* ignore */ }
-      }
-      if (!nextVideo) {
-        for (const track of nextStream.getTracks()) track.stop();
-        return;
-      }
-      stream.addTrack(nextVideo);
-      // Update PiP immediately with the new track (don't wait for PC replaceTrack).
-      this.renderer.attachMedia("local", stream);
-      const pc = this.sdk?.core?.session?.sessionDescriptionHandler?.peerConnection;
-      const sender = pc?.getSenders?.().find((s) => s.track?.kind === "video");
-      let replaced = false;
-      if (sender?.replaceTrack) {
-        try {
-          await sender.replaceTrack(nextVideo);
-          replaced = true;
-        } catch {
-          replaced = false;
-        }
-      } else if (!pc) {
-        replaced = true;
-      }
-      if (!replaced) {
-        try { stream.removeTrack(nextVideo); } catch { /* ignore */ }
-        try { nextVideo.stop(); } catch { /* ignore */ }
-        this.renderer.attachMedia("local", stream);
-        this.renderer.setStatus(this.#t("mediaPermissionFailed"));
-        return;
-      }
-      media.preferredDeviceIds.videoinput = nextVideo.getSettings?.()?.deviceId || "";
-      if (currentTrack) {
-        try { stream.removeTrack(currentTrack); } catch { /* ignore */ }
-        try { currentTrack.stop(); } catch { /* ignore */ }
-      }
-      media.emit?.("local-stream", stream);
-      this.renderer.attachMedia("local", stream);
-      this.#setLocalCameraEnabled(camEnabled);
-    } catch (err) {
-      this.renderer.setStatus(`Camera switch failed: ${String(err?.message || err)}`);
-    }
   }
 
   async #runHoldAction(action) {
@@ -2115,9 +2299,146 @@ export class PhoneUI {
     if (tabBar) tabBar.style.display = visible ? "" : "none";
   }
 
+  #setRemoteVideoPausedUi(paused) {
+    this.renderer.setRemoteVideoPaused?.(!!paused);
+  }
+
+  #stopRemoteVideoWatch() {
+    const state = this._remoteVideoWatch;
+    this._remoteVideoWatch = null;
+    if (!state) return;
+    if (state.timer) {
+      try { clearTimeout(state.timer); } catch { /* ignore */ }
+    }
+    if (state.raf) {
+      try {
+        const videoEl = this.renderer.refs?.remoteVideo;
+        if (videoEl && typeof videoEl.cancelVideoFrameCallback === "function" && state.raf) {
+          videoEl.cancelVideoFrameCallback(state.raf);
+        } else {
+          cancelAnimationFrame(state.raf);
+        }
+      } catch { /* ignore */ }
+    }
+    for (const track of state.tracks || []) {
+      try { track.removeEventListener?.("mute", state.onMute); } catch { /* ignore */ }
+      try { track.removeEventListener?.("unmute", state.onUnmute); } catch { /* ignore */ }
+      try { track.removeEventListener?.("ended", state.onEnded); } catch { /* ignore */ }
+    }
+  }
+
+  /**
+   * Gray overlay on *remote* video when peer cam is off / track ends / no track.
+   * Driven by mute/unmute/ended only — NOT by "still image" / frame stall timers
+   * (a quiet scene must not go gray, and we never stop sending for stillness).
+   */
+  #watchRemoteVideo(stream) {
+    this.#stopRemoteVideoWatch();
+    if (!this.activeCall?.video) {
+      this.#setRemoteVideoPausedUi(false);
+      return;
+    }
+    if (this.sdk.isOnHold?.()) {
+      this.#setRemoteVideoPausedUi(true);
+      return;
+    }
+
+    const videoTracks = stream?.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
+    if (!videoTracks.length) {
+      this.#setRemoteVideoPausedUi(true);
+      return;
+    }
+
+    const videoEl = this.renderer.refs?.remoteVideo;
+    const state = {
+      tracks: videoTracks.slice(),
+      timer: 0,
+      raf: 0,
+      lastFrameAt: 0,
+      lastVideoFrames: -1,
+      onMute: null,
+      onUnmute: null,
+      onEnded: null
+    };
+    const remoteMuted = () => state.tracks.some((t) => !t || t.readyState !== "live" || !!t.muted);
+    const showPaused = (paused) => this.#setRemoteVideoPausedUi(!!paused);
+    state.onMute = () => showPaused(true);
+    state.onUnmute = () => {
+      if (remoteMuted()) showPaused(true);
+      else showPaused(false);
+    };
+    state.onEnded = () => showPaused(true);
+    this._remoteVideoWatch = state;
+
+    for (const track of state.tracks) {
+      try { track.addEventListener("mute", state.onMute); } catch { /* ignore */ }
+      try { track.addEventListener("unmute", state.onUnmute); } catch { /* ignore */ }
+      try { track.addEventListener("ended", state.onEnded); } catch { /* ignore */ }
+    }
+
+    // Optimistic gray until first live unmuted frame.
+    showPaused(true);
+
+    const markFrame = () => {
+      if (this._remoteVideoWatch !== state) return;
+      state.lastFrameAt = Date.now();
+      if (remoteMuted()) {
+        showPaused(true);
+        return;
+      }
+      showPaused(false);
+    };
+
+    // Poll mute flag + frame stall (>700ms without decoded frames when peer turns cam off).
+    const tickMute = () => {
+      if (this._remoteVideoWatch !== state) return;
+      const frameStalled = state.lastFrameAt > 0 && (Date.now() - state.lastFrameAt > 700);
+      if (remoteMuted() || frameStalled) showPaused(true);
+      state.timer = setTimeout(tickMute, 250);
+    };
+    state.timer = setTimeout(tickMute, 250);
+
+    if (videoEl && typeof videoEl.requestVideoFrameCallback === "function") {
+      const onFrame = () => {
+        if (this._remoteVideoWatch !== state) return;
+        markFrame();
+        try {
+          state.raf = videoEl.requestVideoFrameCallback(onFrame);
+        } catch { /* ignore */ }
+      };
+      try {
+        state.raf = videoEl.requestVideoFrameCallback(onFrame);
+      } catch { /* ignore */ }
+    } else if (videoEl) {
+      const poll = () => {
+        if (this._remoteVideoWatch !== state) return;
+        try {
+          const quality = typeof videoEl.getVideoPlaybackQuality === "function"
+            ? videoEl.getVideoPlaybackQuality()
+            : null;
+          const total = quality && typeof quality.totalVideoFrames === "number"
+            ? quality.totalVideoFrames
+            : null;
+          if (total != null) {
+            if (total > state.lastVideoFrames) {
+              state.lastVideoFrames = total;
+              markFrame();
+            }
+          } else if (videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+            markFrame();
+          }
+        } catch { /* ignore */ }
+        state.raf = requestAnimationFrame(poll);
+      };
+      state.raf = requestAnimationFrame(poll);
+    }
+  }
+
   /** Leave call/config overlay and restore header + bottom tabs. */
   #restoreIdleUi() {
     this.#invalidateIncomingProbe();
+    this.#stopRemoteVideoWatch();
+    this.#stopCallAudioMeters();
     this.callConnected = false;
     this.activeCall = null;
     this.currentCallLog = null;
@@ -2255,142 +2576,272 @@ export class PhoneUI {
       </div>`, { coverTabs: true });
   }
 
+  /**
+   * Shared in-call control bar (audio ≈ video). Conference is hidden from widget UI.
+   * Flip removed — use device settings (call-scoped) instead.
+   * Order: numpad → camera? → mute → hold → transfer? → devices → hangup.
+   */
+  #incallControlBarHtml({ video = false } = {}) {
+    const camHtml = video ? `
+          <button type="button" class="vphoneVideoCtrlBtn callVideoCam" title="${escapeHtml(this.#t("camera"))}">
+            <i class="fa fa-video-camera"></i>
+          </button>
+          <button type="button" class="vphoneVideoCtrlBtn callVideoCamOff isOn" title="${escapeHtml(this.#t("camera"))}" style="display:none">
+            <i class="fa fa-video-camera" style="opacity:0.45"></i>
+          </button>` : "";
+    const transferHtml = this.enableTransfer ? `
+          <button id="line-1-btn-Transfer" type="button" class="vphoneVideoCtrlBtn callTransfer" title="${escapeHtml(this.#t("transferCall"))}" aria-label="${escapeHtml(this.#t("transferCall"))}">
+            <i class="fa fa-exchange"></i>
+          </button>
+          <button id="line-1-btn-CancelTransfer" type="button" class="vphoneVideoCtrlBtn callCancelTransfer isOn" title="${escapeHtml(this.#t("cancelTransfer"))}" aria-label="${escapeHtml(this.#t("cancelTransfer"))}" style="display:none">
+            <i class="fa fa-exchange"></i>
+          </button>` : "";
+    // Hide Conference from widget UI — viewport too small (spec 2026-12-06).
+    return `
+        <div class="vphoneInCallControlBar vphoneVideoCallControls" data-incall-bar="1">
+          <button id="line-1-btn-ShowNumpad" type="button" class="vphoneVideoCtrlBtn callDtmf" title="${escapeHtml(this.#t("keypad"))}" aria-label="${escapeHtml(this.#t("keypad"))}">
+            <i class="fa fa-th"></i>
+          </button>
+          ${camHtml}
+          <button id="line-1-btn-Mute" type="button" class="vphoneVideoCtrlBtn callMute" title="${escapeHtml(this.#t("mute"))}" aria-label="${escapeHtml(this.#t("mute"))}">
+            <i class="fa fa-microphone"></i>
+          </button>
+          <button id="line-1-btn-Unmute" type="button" class="vphoneVideoCtrlBtn callUnmute isOn" title="${escapeHtml(this.#t("unmute"))}" aria-label="${escapeHtml(this.#t("unmute"))}" style="display:none">
+            <i class="fa fa-microphone-slash"></i>
+          </button>
+          <button id="line-1-btn-Hold" type="button" class="vphoneVideoCtrlBtn callHold${video ? " callVideoHold vphoneVideoHold" : ""}" title="${escapeHtml(this.#t("holdCall"))}" aria-label="${escapeHtml(this.#t("holdCall"))}">
+            <i class="fa fa-pause"></i>
+          </button>
+          <button id="line-1-btn-Unhold" type="button" class="vphoneVideoCtrlBtn callResume${video ? " callVideoResume vphoneVideoHold" : ""} isOn" title="${escapeHtml(this.#t("resumeCall"))}" aria-label="${escapeHtml(this.#t("resumeCall"))}" style="display:none">
+            <i class="fa fa-play"></i>
+          </button>
+          ${transferHtml}
+          <button id="line-1-btn-settings" type="button" class="vphoneVideoCtrlBtn callDeviceSettings" title="${escapeHtml(this.#t("deviceSettings"))}" aria-label="${escapeHtml(this.#t("deviceSettings"))}">
+            ${settingsIconSvg(16)}
+          </button>
+          <button id="line-1-btn-End" type="button" class="vphoneVideoCtrlBtn vphoneVideoCtrlHangup hangupButton callHangup" title="${escapeHtml(this.#t("endCall"))}">
+            <i class="fa fa-phone" style="transform: rotate(135deg);"></i>
+          </button>
+        </div>`;
+  }
+
+  #incallTabPanelsHtml({ video = false } = {}) {
+    const transferPanel = this.enableTransfer ? `
+            <div id="line-1-Transfer" class="vphoneInCallTabPanel transferPopupPanel" data-incall-tab="transfer" style="display:none">
+              <div class="vphoneInCallOverlayCard transferPopupCard">
+                <div class="transferSearch"><input id="line-1-txt-FindTransferBuddy" type="text" inputmode="tel" autocomplete="off" placeholder="${escapeHtml(this.#t("transferSearchPlaceholder"))}"></div>
+                <div class="transferButtonRow">
+                  <button id="line-1-btn-blind-transfer" class="transferActionButton callBlindTransfer"><span>${escapeHtml(this.#t("blindTransfer"))}</span></button>
+                </div>
+                <div id="line-1-transfer-status" class="callStatus" style="margin-top:10px; display:none">...</div>
+              </div>
+            </div>` : "";
+    return `
+            <div class="vphoneInCallTabHost">
+              <div id="line-1-Dtmf" class="vphoneDtmfCard vphoneInCallTabPanel" data-incall-tab="numpad" style="display:none">
+                <div class="vphoneDtmfDisplay">
+                  <input id="line-1-dtmf-input" type="text" readonly inputmode="none" autocomplete="off" placeholder="${escapeHtml(this.#t("dtmfPlaceholder"))}">
+                  <button type="button" id="line-1-dtmf-delete" class="vphoneDtmfBackspace" aria-label="Backspace">${backspaceIconSvg(18)}</button>
+                </div>
+                <div class="vphoneDtmfGrid">
+                  ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((digit) => `<button type="button" class="vphoneDtmfKey callDtmfDigit" data-dtmf-digit="${escapeHtml(digit)}">${escapeHtml(digit)}</button>`).join("")}
+                </div>
+              </div>
+              <div id="line-1-InCallDevices" class="vphoneInCallTabPanel vphoneInCallDevicesPanel" data-incall-tab="devices" style="display:none">
+                <div class="vphoneInCallOverlayCard">
+                  <div class="vphoneInCallDevicesBody" data-role="incall-devices-body"></div>
+                </div>
+              </div>
+              ${transferPanel}
+            </div>`;
+  }
+
+  #setInCallTab(tabId) {
+    this._inCallTab = tabId || null;
+    const host = this.root.querySelector(".vphoneInCallTabHost");
+    const panels = this.root.querySelectorAll("[data-incall-tab]");
+    for (const panel of panels) {
+      const id = panel.getAttribute("data-incall-tab");
+      const open = !!this._inCallTab && id === this._inCallTab;
+      panel.style.display = open ? (id === "numpad" ? "flex" : "block") : "none";
+    }
+    if (host) host.classList.toggle("isTabOpen", !!this._inCallTab);
+    const mark = (sel, on) => {
+      const el = this.root.querySelector(sel);
+      if (el) el.classList.toggle("isTabActive", !!on);
+    };
+    mark(".callDtmf", this._inCallTab === "numpad");
+    mark(".callDeviceSettings", this._inCallTab === "devices");
+    mark(".callTransfer", this._inCallTab === "transfer");
+    if (this._inCallTab === "devices") void this.#fillInCallDevicesPanel();
+    else this.#closeInCallDeviceMenus();
+    if (this._inCallTab === "numpad") {
+      this.root.querySelector("#line-1-dtmf-input")?.focus();
+    }
+    this.#syncInCallOverlayState();
+  }
+
+  #incallSelectedDeviceId(kind) {
+    try {
+      const effective = this.sdk?.core?.media?.effectiveDeviceId?.(kind);
+      if (effective) return String(effective);
+    } catch { /* ignore */ }
+    if (kind === "audioinput") return this.#getDbItem("AudioSrcId", "");
+    if (kind === "audiooutput") return this.#getDbItem("AudioOutputId", "");
+    if (kind === "videoinput") return this.#getDbItem("VideoSrcId", "");
+    return "";
+  }
+
+  #shortDeviceLabel(text, max = 34) {
+    const raw = String(text || "").trim();
+    if (raw.length <= max) return raw;
+    return `${raw.slice(0, Math.max(0, max - 1))}…`;
+  }
+
+  async #fillInCallDevicesPanel() {
+    const body = this.root.querySelector("[data-role='incall-devices-body']");
+    if (!body) return;
+    const devices = await this.#getDevices();
+    const video = !!this.activeCall?.video;
+    const kinds = [
+      ["audioinput", this.#t("microphone") || "Microphone"],
+      ["audiooutput", this.#t("speaker") || "Speaker"]
+    ];
+    if (video) kinds.push(["videoinput", this.#t("camera") || "Camera"]);
+    // Keep raw deviceIds in memory — HTML attributes can mangle long Chrome IDs.
+    this._incallDeviceChoices = Object.create(null);
+    const sections = kinds.map(([kind, label]) => {
+      const rows = devices.filter((d) => d.kind === kind && d.deviceId);
+      const selectedId = this.#incallSelectedDeviceId(kind);
+      const selected = rows.find((d) => d.deviceId === selectedId) || rows[0] || null;
+      const selectedLabel = selected ? (selected.label || selected.deviceId) : label;
+      const items = rows.length
+        ? rows.map((d, index) => {
+          const full = d.label || d.deviceId;
+          const choiceKey = `${kind}:${index}`;
+          this._incallDeviceChoices[choiceKey] = {
+            kind,
+            deviceId: String(d.deviceId),
+            label: full
+          };
+          const active = selected && d.deviceId === selected.deviceId ? " isSelected" : "";
+          return `<button type="button" class="vphoneInCallDeviceOption${active}" data-device-choice="${escapeHtml(choiceKey)}" title="${escapeHtml(full)}">${escapeHtml(this.#shortDeviceLabel(full))}</button>`;
+        }).join("")
+        : `<div class="vphoneInCallDeviceEmpty">${escapeHtml(label)}</div>`;
+      return `<div class="vphoneInCallDeviceSection" data-device-kind="${escapeHtml(kind)}">
+        <div class="vphoneInCallDeviceSectionTitle">${escapeHtml(label)}</div>
+        <div class="vphoneInCallDeviceDropdown">
+          <button type="button" class="vphoneInCallDeviceSelect" data-device-kind="${escapeHtml(kind)}" title="${escapeHtml(selectedLabel)}" aria-haspopup="listbox" aria-expanded="false">
+            <span class="vphoneInCallDeviceSelectLabel">${escapeHtml(this.#shortDeviceLabel(selectedLabel))}</span>
+            <span class="vphoneInCallDeviceSelectCaret" aria-hidden="true"></span>
+          </button>
+          <div class="vphoneInCallDeviceMenu" role="listbox" hidden>${items}</div>
+        </div>
+      </div>`;
+    }).join("");
+    body.innerHTML = sections || `<div class="vphoneInCallDeviceEmpty">${escapeHtml(this.#t("deviceSettings"))}</div>`;
+  }
+
+  #closeInCallDeviceMenus(except = null) {
+    const menus = this.root.querySelectorAll(".vphoneInCallDeviceDropdown.isOpen");
+    for (const drop of menus) {
+      if (except && drop === except) continue;
+      drop.classList.remove("isOpen");
+      const trigger = drop.querySelector(".vphoneInCallDeviceSelect");
+      const menu = drop.querySelector(".vphoneInCallDeviceMenu");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+    }
+  }
+
+  async #applyInCallDeviceChoice(kind, deviceId, label = "") {
+    if (!kind || !deviceId) {
+      this.renderer.setStatus("Switch failed: missing device");
+      return;
+    }
+    try {
+      if (kind === "videoinput") {
+        // Stop PiP clone first — clones keep the old camera active in the browser chip.
+        clearLocalPipElement(this.refs?.localMedia);
+        try {
+          this.sdk?.core?.bindAudioElements?.({
+            remoteEl: this.refs?.remoteMedia || null,
+            remoteVideoEl: this.refs?.remoteVideo || null,
+            localEl: this.refs?.localMedia || null
+          });
+        } catch { /* ignore */ }
+        this.renderer.setStatus("Releasing camera…");
+      }
+      if (typeof this.sdk?.switchDevice !== "function") {
+        throw new Error("switchDevice unavailable");
+      }
+      await this.sdk.switchDevice(kind, deviceId, { persist: false });
+      if (kind === "videoinput") {
+        this.#ensureLocalPipAlive({ rebind: true });
+        const liveId = this.sdk?.core?.media?.localStream
+          ?.getVideoTracks?.()
+          ?.find((t) => t.readyState === "live")
+          ?.getSettings?.()?.deviceId || "";
+        if (liveId && liveId !== deviceId) {
+          throw new Error("Camera still on previous device");
+        }
+      }
+      this.renderer.setStatus(label ? `Using ${this.#shortDeviceLabel(label, 28)}` : `Switched ${kind}`);
+      const drop = this.root.querySelector(`.vphoneInCallDeviceDropdown .vphoneInCallDeviceSelect[data-device-kind="${kind}"]`)?.closest(".vphoneInCallDeviceDropdown");
+      if (drop) {
+        const trigger = drop.querySelector(".vphoneInCallDeviceSelect");
+        const text = label || deviceId;
+        if (trigger) {
+          trigger.setAttribute("title", text);
+          const span = trigger.querySelector(".vphoneInCallDeviceSelectLabel");
+          if (span) span.textContent = this.#shortDeviceLabel(text);
+        }
+        for (const opt of drop.querySelectorAll(".vphoneInCallDeviceOption")) {
+          const key = opt.getAttribute("data-device-choice") || "";
+          const choice = this._incallDeviceChoices?.[key];
+          opt.classList.toggle("isSelected", !!(choice && choice.deviceId === deviceId));
+        }
+      }
+    } catch (err) {
+      this.renderer.setStatus(`Switch failed: ${String(err?.message || err)}`);
+      if (kind === "videoinput") this.#ensureLocalPipAlive({ rebind: true });
+      // Refresh list / selected label after failed camera open.
+      if (this._inCallTab === "devices") void this.#fillInCallDevicesPanel();
+    }
+  }
+
   #renderActiveCall() {
     if (this.activeCall?.video) return this.#renderActiveVideoCall();
     const caller = this.#resolveCallPeer(
       this.activeCall?.number || this.activeCall?.target || this.activeCall?.from || "Connected",
       { displayName: this.activeCall?.displayName || "" }
     );
+    this._inCallTab = null;
     this.#showActionPanel(`
-      <div class="vphoneCallScreen" data-call-state="active">
-        <div class="vphoneCallCard vphoneCallCardActive">
+      <div class="vphoneCallScreen vphoneInCallShell" data-call-state="active">
+        <div class="vphoneInCallShellTop">
           ${this.#callPeerHtml(caller)}
           <div id="callDuration" class="vphoneCallTimer">00:00</div>
-          <div class="vphoneInCallPanel">
-            <div class="vphoneInCallMain">
-              <div class="vphoneInCallGrid">
-                <button id="line-1-btn-Mute" type="button" class="vphoneInCallBtn callMute" title="${escapeHtml(this.#t("mute"))}" aria-label="${escapeHtml(this.#t("mute"))}">
-                  <i class="fa fa-microphone"></i>
-                </button>
-                <button id="line-1-btn-Unmute" type="button" class="vphoneInCallBtn callUnmute isOn" title="${escapeHtml(this.#t("unmute"))}" aria-label="${escapeHtml(this.#t("unmute"))}" style="display:none">
-                  <i class="fa fa-microphone-slash"></i>
-                </button>
-                <button id="line-1-btn-Hold" type="button" class="vphoneInCallBtn callHold" title="${escapeHtml(this.#t("holdCall"))}" aria-label="${escapeHtml(this.#t("holdCall"))}">
-                  <i class="fa fa-pause"></i>
-                </button>
-                <button id="line-1-btn-Unhold" type="button" class="vphoneInCallBtn callResume isOn" title="${escapeHtml(this.#t("resumeCall"))}" aria-label="${escapeHtml(this.#t("resumeCall"))}" style="display:none">
-                  <i class="fa fa-play"></i>
-                </button>
-                ${this.enableTransfer ? `<button id="line-1-btn-Transfer" type="button" class="vphoneInCallBtn callTransfer" title="${escapeHtml(this.#t("transferCall"))}" aria-label="${escapeHtml(this.#t("transferCall"))}">
-                  <i class="fa fa-exchange"></i>
-                </button>
-                <button id="line-1-btn-CancelTransfer" type="button" class="vphoneInCallBtn callCancelTransfer isOn" title="${escapeHtml(this.#t("cancelTransfer"))}" aria-label="${escapeHtml(this.#t("cancelTransfer"))}" style="display:none">
-                  <i class="fa fa-exchange"></i>
-                </button>` : `<span></span>`}
-                <button id="line-1-btn-ShowNumpad" type="button" class="vphoneInCallBtn callDtmf" title="${escapeHtml(this.#t("keypad"))}" aria-label="${escapeHtml(this.#t("keypad"))}">
-                  <i class="fa fa-th"></i>
-                </button>
-                ${this.enableConference ? `<button id="line-1-btn-Conference" type="button" class="vphoneInCallBtn callConference" title="${escapeHtml(this.#t("conferenceCall"))}" aria-label="${escapeHtml(this.#t("conferenceCall"))}">
-                  <i class="fa fa-users"></i>
-                </button>
-                <button id="line-1-btn-CancelConference" type="button" class="vphoneInCallBtn callCancelConference isOn" title="${escapeHtml(this.#t("cancelConference"))}" aria-label="${escapeHtml(this.#t("cancelConference"))}" style="display:none">
-                  <i class="fa fa-users"></i>
-                </button>` : `<span></span>`}
-                <button id="line-1-btn-settings" type="button" class="vphoneInCallBtn callDeviceSettings" title="${escapeHtml(this.#t("speakerphone"))}" aria-label="${escapeHtml(this.#t("speakerphone"))}">
-                  <i class="fa fa-volume-up"></i>
-                </button>
-              </div>
-            </div>
-            ${this.enableTransfer ? `<div id="line-1-Transfer" class="vphoneInCallOverlay transferPopupPanel" style="display:none">
-              <div class="vphoneInCallOverlayCard transferPopupCard">
-                <div class="vphoneInCallOverlayHeader transferPopupTitle">
-                  <span class="vphoneInCallOverlayTitle"><i class="fa fa-exchange"></i><span>${escapeHtml(this.#t("transferCall"))}</span></span>
-                  <button type="button" class="vphoneInCallOverlayClose callCloseOverlay" title="${escapeHtml(this.#t("close"))}"><i class="fa fa-times"></i></button>
-                </div>
-                <span class="searchClean transferSearch"><input id="line-1-txt-FindTransferBuddy" type="text" autocomplete="none" placeholder="${escapeHtml(this.#t("transferSearchPlaceholder"))}"></span>
-                <div class="transferButtonRow">
-                  <button id="line-1-btn-blind-transfer" class="transferActionButton callBlindTransfer"><i class="fa fa-reply" style="transform: rotateY(180deg)"></i><span>${escapeHtml(this.#t("blindTransfer"))}</span></button>
-                </div>
-                <div id="line-1-transfer-status" class="callStatus" style="margin-top:10px; display:none">...</div>
-              </div>
-            </div>` : ""}
-            ${this.enableConference ? `<div id="line-1-Conference" class="vphoneInCallOverlay transferPopupPanel conferencePopupPanel" style="display:none">
-              <div class="vphoneInCallOverlayCard transferPopupCard conferencePopupCard">
-                <div class="vphoneInCallOverlayHeader transferPopupTitle">
-                  <span class="vphoneInCallOverlayTitle"><i class="fa fa-users"></i><span>${escapeHtml(this.#t("conferenceCall"))}</span></span>
-                  <button type="button" class="vphoneInCallOverlayClose callCloseOverlay" title="${escapeHtml(this.#t("close"))}"><i class="fa fa-times"></i></button>
-                </div>
-                <span class="searchClean transferSearch"><input id="line-1-txt-FindConferenceBuddy" type="text" autocomplete="none" placeholder="${escapeHtml(this.#t("transferSearchPlaceholder"))}"></span>
-                <div class="transferButtonRow">
-                  <button id="line-1-btn-conference-dial" class="transferActionButton callConferenceDial"><i class="fa fa-phone"></i><span>${escapeHtml(this.#t("call"))}</span></button>
-                  <button id="line-1-btn-cancel-conference-dial" class="transferActionButton transferCancelButton callCancelConference" style="display:none"><i class="fa fa-phone" style="transform: rotate(135deg);"></i><span>${escapeHtml(this.#t("cancelCall"))}</span></button>
-                  <button id="line-1-btn-join-conference-call" class="transferActionButton" style="display:none"><i class="fa fa-users"></i><span>${escapeHtml(this.#t("joinConferenceCall"))}</span></button>
-                </div>
-                <div id="line-1-conference-status" class="callStatus" style="margin-top:10px; display:none">...</div>
-              </div>
-            </div>` : ""}
-            <div id="line-1-Dtmf" class="vphoneDtmfCard" style="display:none">
-              <div class="vphoneDtmfHeader">
-                <div class="vphoneDtmfTitle"><i class="fa fa-th"></i><span>${escapeHtml(this.#t("keypad"))}</span></div>
-                <button type="button" class="vphoneDtmfClose callCloseOverlay callCloseDtmf" title="${escapeHtml(this.#t("close"))}" aria-label="${escapeHtml(this.#t("close"))}">&#x2715;</button>
-              </div>
-              <div class="vphoneDtmfDisplay">
-                <input id="line-1-dtmf-input" type="text" readonly inputmode="none" autocomplete="off" placeholder="${escapeHtml(this.#t("dtmfPlaceholder"))}">
-                <button type="button" id="line-1-dtmf-delete" class="vphoneDtmfBackspace" aria-label="Backspace">&#x232B;</button>
-              </div>
-              <div class="vphoneDtmfGrid">
-                ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((digit) => `<button type="button" class="vphoneDtmfKey callDtmfDigit" data-dtmf-digit="${escapeHtml(digit)}">${escapeHtml(digit)}</button>`).join("")}
-              </div>
-            </div>
-            <div class="vphoneInCallHangupRow">
-              <button id="line-1-btn-End" type="button" class="vphoneCallActionBtn vphoneCallActionReject hangupButton callHangup" title="${escapeHtml(this.#t("endCall"))}">
-                <span class="vphoneCallActionIcon"><i class="fa fa-phone" style="transform: rotate(135deg);"></i></span>
-              </button>
-            </div>
-          </div>
+          ${this.#callAudioMetersHtml()}
         </div>
+        ${this.#incallTabPanelsHtml({ video: false })}
+        ${this.#incallControlBarHtml({ video: false })}
       </div>`, { coverTabs: true });
   }
 
   #renderActiveVideoCall() {
     const caller = this.#peerForActiveCall("");
-    // cameraWasOnBeforeHold on activeCall — coupled on hold/resume in Task 3.
-    const showFlip = this._videoInputCount == null || this._videoInputCount >= 2;
-    const flipHidden = showFlip ? "" : "display:none";
     this.renderer.setVideoCallActive(true);
-    void this.#cacheVideoInputCount();
+    this._inCallTab = null;
     this.#showActionPanel(`
-      <div class="vphoneVideoCallScreen" data-call-state="active">
-        <div class="vphoneVideoCallTop">
+      <div class="vphoneVideoCallScreen vphoneInCallShell" data-call-state="active">
+        <div class="vphoneVideoCallTop vphoneInCallShellTop">
           ${this.#callPeerHtml(caller)}
           <div id="callDuration" class="vphoneCallTimer">00:00</div>
+          ${this.#callAudioMetersHtml()}
         </div>
-        <div class="vphoneVideoCallControls">
-          <button type="button" class="vphoneVideoCtrlBtn callVideoCam" title="${escapeHtml(this.#t("camera"))}">
-            <i class="fa fa-video-camera"></i>
-          </button>
-          <button type="button" class="vphoneVideoCtrlBtn callVideoCamOff isOn" title="${escapeHtml(this.#t("camera"))}" style="display:none">
-            <i class="fa fa-video-camera" style="opacity:0.45"></i>
-          </button>
-          <button id="line-1-btn-Mute" type="button" class="vphoneVideoCtrlBtn callMute" title="${escapeHtml(this.#t("mute"))}">
-            <i class="fa fa-microphone"></i>
-          </button>
-          <button id="line-1-btn-Unmute" type="button" class="vphoneVideoCtrlBtn callUnmute isOn" title="${escapeHtml(this.#t("unmute"))}" style="display:none">
-            <i class="fa fa-microphone-slash"></i>
-          </button>
-          <button type="button" class="vphoneVideoCtrlBtn callVideoHold vphoneVideoHold callHold" title="${escapeHtml(this.#t("holdCall"))}">
-            <i class="fa fa-pause"></i>
-          </button>
-          <button type="button" class="vphoneVideoCtrlBtn callVideoResume vphoneVideoHold callResume isOn" title="${escapeHtml(this.#t("resumeCall"))}" style="display:none">
-            <i class="fa fa-play"></i>
-          </button>
-          <button type="button" class="vphoneVideoCtrlBtn callVideoFlip" title="${escapeHtml(this.#t("camera"))}" style="${flipHidden}">
-            <i class="fa fa-refresh"></i>
-          </button>
-          <button type="button" class="vphoneVideoCtrlBtn vphoneVideoCtrlHangup callHangup" title="${escapeHtml(this.#t("endCall"))}">
-            <i class="fa fa-phone" style="transform: rotate(135deg);"></i>
-          </button>
-        </div>
+        ${this.#incallTabPanelsHtml({ video: true })}
+        ${this.#incallControlBarHtml({ video: true })}
       </div>`, { coverTabs: true });
     this.#syncVideoCallButtons(false);
   }
@@ -2399,12 +2850,140 @@ export class PhoneUI {
     try {
       const devices = await this.#getDevices();
       const cams = devices.filter((d) => d.kind === "videoinput");
-      this._videoInputCount = cams.length;
-      const flip = this.root.querySelector(".callVideoFlip");
-      if (flip) flip.style.display = cams.length >= 2 ? "" : "none";
+      const camsWithId = cams.filter((d) => d.deviceId);
+      this._videoInputDevices = camsWithId.length ? camsWithId : cams;
+      this._videoInputCount = Math.max(cams.length, camsWithId.length);
     } catch {
       /* ignore */
     }
+  }
+
+  #callAudioMetersHtml() {
+    return `<div class="vphoneCallAudioMeters" aria-hidden="true">
+      <span class="vphoneCallMeter" title="${escapeHtml(this.#t("microphone"))}">
+        <i class="fa fa-microphone"></i>
+        <span class="meterContainer"><span class="meterLevel" id="vphoneMicMeter" style="height:0%"></span></span>
+      </span>
+      <span class="vphoneCallMeter" title="${escapeHtml(this.#t("speaker"))}">
+        <i class="fa fa-volume-up"></i>
+        <span class="meterContainer"><span class="meterLevel" id="vphoneSpkMeter" style="height:0%"></span></span>
+      </span>
+    </div>`;
+  }
+
+  #startCallAudioMeters() {
+    this.#stopCallAudioMeters();
+    if (typeof window === "undefined") return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const micEl = this.root.querySelector("#vphoneMicMeter");
+    const spkEl = this.root.querySelector("#vphoneSpkMeter");
+    if (!micEl && !spkEl) return;
+
+    let ctx;
+    try { ctx = new Ctx(); } catch { return; }
+    const state = {
+      ctx,
+      raf: 0,
+      micAnalyser: null,
+      spkAnalyser: null,
+      micSource: null,
+      spkSource: null
+    };
+    this._callAudioMeters = state;
+
+    try {
+      // Prefer GUM track for the meter — after mute, PC sender track is null
+      // (replaceTrack) while the capture track still exists for enabled gating.
+      const stream = this.sdk?.core?.media?.localStream;
+      const gumAudio = stream?.getAudioTracks?.().find((t) => t.readyState === "live");
+      const saved = this.sdk?.core?._mutedAudioTrack;
+      const track = (gumAudio?.readyState === "live" ? gumAudio : null)
+        || (saved?.kind === "audio" && saved.readyState === "live" ? saved : null);
+      state.micTrack = track || null;
+      if (track && micEl) {
+        state.micSource = ctx.createMediaStreamSource(new MediaStream([track]));
+        state.micAnalyser = ctx.createAnalyser();
+        state.micAnalyser.fftSize = 256;
+        state.micAnalyser.smoothingTimeConstant = 0.7;
+        state.micSource.connect(state.micAnalyser);
+      }
+    } catch { /* ignore */ }
+
+    try {
+      // Prefer remote MediaStream tracks — avoids hijacking <audio> via createMediaElementSource.
+      const remote = this.renderer.refs?.remoteMedia;
+      const remoteStream = remote?.srcObject;
+      const remoteTrack = remoteStream?.getAudioTracks?.().find((t) => t.readyState === "live");
+      if (remoteTrack && spkEl) {
+        state.spkSource = ctx.createMediaStreamSource(new MediaStream([remoteTrack]));
+        state.spkAnalyser = ctx.createAnalyser();
+        state.spkAnalyser.fftSize = 256;
+        state.spkAnalyser.smoothingTimeConstant = 0.7;
+        state.spkSource.connect(state.spkAnalyser);
+      }
+    } catch { /* ignore */ }
+
+    const levelFrom = (analyser) => {
+      if (!analyser) return 0;
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 1) sum += data[i];
+      const avg = sum / Math.max(1, data.length);
+      return Math.max(0, Math.min(100, Math.round((avg / 180) * 100)));
+    };
+
+    const tick = () => {
+      if (!this._callAudioMeters) return;
+      const muted = !!(this.sdk?.core?.isMuted
+        || (typeof this.sdk?.isMuted === "function" ? this.sdk.isMuted() : this.sdk?.isMuted)
+        || this.sdk?.core?.isOnHold
+        || this.sdk?.isOnHold?.());
+      // When muted/hold, force mic bar to 0 — proves mute to the user and avoids
+      // WebAudio still reporting levels from a track that should not be sent.
+      if (micEl) {
+        if (muted) {
+          micEl.style.height = "0%";
+        } else {
+          const trackLive = state.micTrack;
+          const gated = trackLive && trackLive.enabled === false;
+          micEl.style.height = gated ? "0%" : `${levelFrom(state.micAnalyser)}%`;
+        }
+      }
+      if (spkEl) spkEl.style.height = `${levelFrom(state.spkAnalyser)}%`;
+      state.raf = requestAnimationFrame(tick);
+    };
+
+    void (async () => {
+      try {
+        if (ctx.state === "suspended") await ctx.resume();
+      } catch { /* ignore */ }
+      tick();
+    })();
+  }
+
+  #zeroMicMeter() {
+    const micEl = this.root?.querySelector?.("#vphoneMicMeter");
+    if (micEl) micEl.style.height = "0%";
+  }
+
+  #stopCallAudioMeters() {
+    const state = this._callAudioMeters;
+    this._callAudioMeters = null;
+    if (!state) return;
+    if (state.raf) {
+      try { cancelAnimationFrame(state.raf); } catch { /* ignore */ }
+    }
+    try { state.micSource?.disconnect?.(); } catch { /* ignore */ }
+    try { state.spkSource?.disconnect?.(); } catch { /* ignore */ }
+    try { state.micAnalyser?.disconnect?.(); } catch { /* ignore */ }
+    try { state.spkAnalyser?.disconnect?.(); } catch { /* ignore */ }
+    try { state.ctx?.close?.(); } catch { /* ignore */ }
+    const micEl = this.root?.querySelector?.("#vphoneMicMeter");
+    const spkEl = this.root?.querySelector?.("#vphoneSpkMeter");
+    if (micEl) micEl.style.height = "0%";
+    if (spkEl) spkEl.style.height = "0%";
   }
 
   #startCallTimer() {
@@ -2465,6 +3044,24 @@ export class PhoneUI {
     return true;
   }
 
+  #isEditableKeyTarget(target) {
+    if (!(target instanceof Element)) return false;
+    const el = target.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']");
+    if (!el) return false;
+    if (el instanceof HTMLInputElement) {
+      const type = String(el.type || "text").toLowerCase();
+      if (["button", "checkbox", "radio", "submit", "reset", "file", "hidden", "image"].includes(type)) {
+        return false;
+      }
+      // DTMF display is readonly — still allow hardware digits to append/send.
+      if (el.id === "line-1-dtmf-input") return false;
+      return !el.disabled && !el.readOnly;
+    }
+    if (el instanceof HTMLTextAreaElement) return !el.disabled && !el.readOnly;
+    if (el instanceof HTMLSelectElement) return !el.disabled;
+    return true;
+  }
+
   #bindDtmfKeyboard() {
     if (this._dtmfKeyboardBound) return;
     this._dtmfKeyboardBound = true;
@@ -2472,6 +3069,8 @@ export class PhoneUI {
       "keydown",
       (event) => {
         if (!this.callConnected) return;
+        // Transfer / devices / other fields: do not steal digits into DTMF/numpad.
+        if (this.#isEditableKeyTarget(event.target)) return;
         const key = String(event.key || "");
         if (key === "Backspace" && this.#isDtmfPanelOpen()) {
           event.preventDefault();
@@ -2496,6 +3095,31 @@ export class PhoneUI {
     this.root.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      const deviceOption = target.closest(".vphoneInCallDeviceOption");
+      if (deviceOption) {
+        const choiceKey = deviceOption.getAttribute("data-device-choice") || "";
+        const choice = this._incallDeviceChoices?.[choiceKey] || null;
+        const kind = choice?.kind || "";
+        const deviceId = choice?.deviceId || "";
+        const label = choice?.label || deviceOption.getAttribute("title") || deviceOption.textContent || "";
+        this.#closeInCallDeviceMenus();
+        void this.#applyInCallDeviceChoice(kind, deviceId, label);
+        return;
+      }
+      const deviceTrigger = target.closest(".vphoneInCallDeviceSelect");
+      if (deviceTrigger) {
+        const drop = deviceTrigger.closest(".vphoneInCallDeviceDropdown");
+        const menu = drop?.querySelector(".vphoneInCallDeviceMenu");
+        const willOpen = !!drop && !drop.classList.contains("isOpen");
+        this.#closeInCallDeviceMenus(willOpen ? drop : null);
+        if (drop && menu) {
+          drop.classList.toggle("isOpen", willOpen);
+          menu.hidden = !willOpen;
+          deviceTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        }
+        return;
+      }
+      if (!target.closest(".vphoneInCallDeviceDropdown")) this.#closeInCallDeviceMenus();
       // Digit keys before .callDtmf (open keypad) so clicks never reopen-only.
       const digitBtn = target.closest(".callDtmfDigit");
       if (digitBtn) {
@@ -2528,7 +3152,19 @@ export class PhoneUI {
       }
       if (target.closest(".callReject") || target.closest(".callHangup")) {
         this.#invalidateIncomingProbe();
-        try { this.sdk.hangup(); } catch { /* ignore */ }
+        this.#stopRingtone();
+        const incomingEarly = this.activeCall?.direction === "incoming" && !this.callConnected;
+        try {
+          if (incomingEarly && typeof this.sdk.reject === "function") {
+            // Explicit Decline for inbound ring — do not rely on hangup cancel/reject ordering.
+            void Promise.resolve(this.sdk.reject({ statusCode: 603, reasonPhrase: "Decline" }))
+              .catch(() => {
+                try { this.sdk.hangup?.(); } catch { /* ignore */ }
+              });
+          } else {
+            this.sdk.hangup();
+          }
+        } catch { /* ignore */ }
         // Ensure UI tears down even if SIP cancel/bye is slow or silent.
         if (this.root.querySelector(".vphoneCallScreen, .vphoneVideoCallScreen")) {
           this.#restoreIdleUi();
@@ -2536,19 +3172,22 @@ export class PhoneUI {
         return;
       }
       if (target.closest(".callMute")) {
-        this.sdk.mute();
+        // Force mute (do not toggle) — avoids desync with optimistic UI.
+        this.sdk.mute?.(true);
         const mute = this.root.querySelector("#line-1-btn-Mute");
         const unmute = this.root.querySelector("#line-1-btn-Unmute");
         if (mute) mute.style.display = "none";
         if (unmute) unmute.style.display = "";
+        this.#ensureLocalPipAlive({ rebind: true });
         return;
       }
       if (target.closest(".callUnmute")) {
-        this.sdk.unmute();
+        this.sdk.unmute?.();
         const mute = this.root.querySelector("#line-1-btn-Mute");
         const unmute = this.root.querySelector("#line-1-btn-Unmute");
         if (mute) mute.style.display = "";
         if (unmute) unmute.style.display = "none";
+        this.#ensureLocalPipAlive({ rebind: true });
         return;
       }
       if (target.closest(".callVideoHold")) {
@@ -2571,61 +3210,24 @@ export class PhoneUI {
         this.#toggleVideoCamera();
         return;
       }
-      if (target.closest(".callVideoFlip")) {
-        void this.#flipVideoCamera();
-        return;
-      }
       if (target.closest(".callTransfer")) {
-        const panel = this.root.querySelector("#line-1-Transfer");
-        if (panel && panel.style.display !== "none") {
-          this.#hideTransferPanel();
-        } else {
-          this.#showTransferPanel();
-        }
+        this.#setInCallTab(this._inCallTab === "transfer" ? null : "transfer");
         return;
       }
       if (target.closest(".callCancelTransfer")) {
-        this.#hideTransferPanel();
+        this.#setInCallTab(null);
         return;
       }
       if (target.closest(".callBlindTransfer") || target.closest(".callAttendedTransfer")) {
         this.#submitTransferFromPanel();
         return;
       }
-      if (target.closest(".callConference")) {
-        const panel = this.root.querySelector("#line-1-Conference");
-        if (panel && panel.style.display !== "none") {
-          this.#hideConferencePanel();
-        } else {
-          this.#showConferencePanel();
-        }
-        return;
-      }
-      if (target.closest(".callCancelConference")) {
-        this.#hideConferencePanel();
-        return;
-      }
-      if (target.closest(".callConferenceDial")) {
-        this.#submitConferenceFromPanel();
-        return;
-      }
       if (target.closest(".callDtmf")) {
-        this.#showDtmfPanel();
-        return;
-      }
-      if (target.closest(".callCloseOverlay") || target.closest(".callCloseDtmf")) {
-        this.#hideTransferPanel();
-        this.#hideConferencePanel();
-        this.#hideDtmfPanel();
+        this.#setInCallTab(this._inCallTab === "numpad" ? null : "numpad");
         return;
       }
       if (target.closest(".callDeviceSettings")) {
-        const anchor = target.closest(".callDeviceSettings");
-        if (this.profileMenu && this.profileMenu.getAttribute("data-role") === "incall-device-menu") {
-          this.#closeProfileMenu();
-        } else {
-          this.#openInCallDeviceMenu(anchor);
-        }
+        this.#setInCallTab(this._inCallTab === "devices" ? null : "devices");
         return;
       }
       if (target.closest(".callPresentSrc")) {
@@ -2649,14 +3251,16 @@ export class PhoneUI {
 
   #syncInCallOverlayState() {
     const transferOpen = this.#isPanelVisible(this.root.querySelector("#line-1-Transfer"));
-    const conferenceOpen = this.#isPanelVisible(this.root.querySelector("#line-1-Conference"));
+    const devicesOpen = this.#isPanelVisible(this.root.querySelector("#line-1-InCallDevices"));
     const dtmfOpen = this.#isPanelVisible(this.root.querySelector("#line-1-Dtmf"));
-    const fullOverlay = transferOpen || conferenceOpen;
-    const host = this.root.querySelector(".vphoneInCallPanel");
+    const fullOverlay = transferOpen || devicesOpen;
+    const host = this.root.querySelector(".vphoneInCallShell")
+      || this.root.querySelector(".vphoneInCallPanel");
     const card = this.root.querySelector(".vphoneCallCardActive");
     if (host) {
       host.classList.toggle("isOverlayOpen", fullOverlay);
       host.classList.toggle("isDtmfOpen", dtmfOpen);
+      host.classList.toggle("isTabOpen", !!(this._inCallTab));
     }
     if (card) {
       card.classList.toggle("isOverlayOpen", fullOverlay);
@@ -2665,33 +3269,18 @@ export class PhoneUI {
   }
 
   #showTransferPanel() {
-    this.#hideConferencePanel();
-    this.#hideDtmfPanel();
     this.#closeProfileMenu();
-    const panel = this.root.querySelector("#line-1-Transfer");
-    const transfer = this.root.querySelector("#line-1-btn-Transfer");
-    if (panel) panel.style.display = "flex";
-    if (transfer) {
-      transfer.style.display = "";
-      transfer.classList.add("toggleOn");
-    }
-    const cancel = this.root.querySelector("#line-1-btn-CancelTransfer");
-    if (cancel) cancel.style.display = "none";
-    this.#syncInCallOverlayState();
+    this.#setInCallTab("transfer");
     this.root.querySelector("#line-1-txt-FindTransferBuddy")?.focus();
   }
 
   #hideTransferPanel() {
-    const panel = this.root.querySelector("#line-1-Transfer");
-    const transfer = this.root.querySelector("#line-1-btn-Transfer");
-    const cancel = this.root.querySelector("#line-1-btn-CancelTransfer");
-    if (panel) panel.style.display = "none";
-    if (transfer) {
-      transfer.style.display = "";
-      transfer.classList.remove("toggleOn");
+    if (this._inCallTab === "transfer") this.#setInCallTab(null);
+    else {
+      const panel = this.root.querySelector("#line-1-Transfer");
+      if (panel) panel.style.display = "none";
+      this.#syncInCallOverlayState();
     }
-    if (cancel) cancel.style.display = "none";
-    this.#syncInCallOverlayState();
   }
 
   #submitTransferFromPanel() {
@@ -2747,19 +3336,17 @@ export class PhoneUI {
   }
 
   #showDtmfPanel() {
-    this.#hideTransferPanel();
-    this.#hideConferencePanel();
     this.#closeProfileMenu();
-    const panel = this.root.querySelector("#line-1-Dtmf");
-    if (panel) panel.style.display = "flex";
-    this.#syncInCallOverlayState();
-    this.root.querySelector("#line-1-dtmf-input")?.focus();
+    this.#setInCallTab("numpad");
   }
 
   #hideDtmfPanel() {
-    const panel = this.root.querySelector("#line-1-Dtmf");
-    if (panel) panel.style.display = "none";
-    this.#syncInCallOverlayState();
+    if (this._inCallTab === "numpad") this.#setInCallTab(null);
+    else {
+      const panel = this.root.querySelector("#line-1-Dtmf");
+      if (panel) panel.style.display = "none";
+      this.#syncInCallOverlayState();
+    }
   }
 
   async #openInCallDeviceMenu(anchor) {
@@ -2786,7 +3373,8 @@ export class PhoneUI {
       const action = item.getAttribute("data-menu-action") || "";
       if (!action.startsWith("device:")) return;
       const [, kind, deviceId] = action.split(":");
-      this.sdk.switchDevice?.(kind, deviceId);
+      // In-call menu: apply to this call only (Settings unchanged).
+      this.sdk.switchDevice?.(kind, deviceId, { persist: false });
       this.#closeProfileMenu();
       this.renderer.setStatus(`Switched ${kind}`);
     });
@@ -2802,8 +3390,11 @@ export class PhoneUI {
     menu.style.top = `${Math.max(10, Math.min(topBase, Math.max(10, hostRect.height - height - 10)))}px`;
 
     const outsideClick = (event) => {
-      if (anchor && anchor.contains(event.target)) return;
-      if (this.profileMenu && !this.profileMenu.contains(event.target)) this.#closeProfileMenu();
+      const path = typeof event.composedPath === "function" ? event.composedPath() : null;
+      if (anchor && (anchor.contains(event.target) || (path && path.includes(anchor)))) return;
+      if (this.profileMenu && !this.profileMenu.contains(event.target) && !(path && path.includes(this.profileMenu))) {
+        this.#closeProfileMenu();
+      }
     };
     const escapeKey = (event) => {
       if (event.key === "Escape") this.#closeProfileMenu();
@@ -2851,8 +3442,11 @@ export class PhoneUI {
     menu.style.top = `${Math.max(10, Math.min(topBase, Math.max(10, hostRect.height - height - 10)))}px`;
 
     const outsideClick = (event) => {
-      if (anchor && anchor.contains(event.target)) return;
-      if (this.profileMenu && !this.profileMenu.contains(event.target)) this.#closeProfileMenu();
+      const path = typeof event.composedPath === "function" ? event.composedPath() : null;
+      if (anchor && (anchor.contains(event.target) || (path && path.includes(anchor)))) return;
+      if (this.profileMenu && !this.profileMenu.contains(event.target) && !(path && path.includes(this.profileMenu))) {
+        this.#closeProfileMenu();
+      }
     };
     const escapeKey = (event) => {
       if (event.key === "Escape") this.#closeProfileMenu();
@@ -3018,14 +3612,40 @@ export class PhoneUI {
     this.#applyDialpadTogglesUi({ announce: true, changedKey: key });
   }
 
+  /** Soft keyboard suppression only on touch UIs — Electron/desktop must stay clickable. */
+  #dialInputSuppressesSoftKeyboard() {
+    if (typeof window !== "undefined" && window.VPhoneDesktop) return false;
+    const shell = this.root?.getAttribute?.("data-phone-shell")
+      || this.root?.querySelector?.("#Phone")?.getAttribute?.("data-phone-shell")
+      || "";
+    if (shell === "embedded") return false;
+    try {
+      if (typeof window !== "undefined" && window.matchMedia) {
+        if (window.matchMedia("(pointer: coarse)").matches) return true;
+        if (window.matchMedia("(hover: none)").matches) return true;
+      }
+    } catch { /* ignore */ }
+    return false;
+  }
+
+  #applyDialInputKeyboardMode(dialText) {
+    if (!dialText) return;
+    if (this.#dialInputSuppressesSoftKeyboard()) {
+      // Digits come from the on-screen pad — keep OS soft keyboard closed on mobile.
+      dialText.setAttribute("inputmode", "none");
+      dialText.setAttribute("readonly", "");
+    } else {
+      dialText.setAttribute("inputmode", "tel");
+      dialText.removeAttribute("readonly");
+    }
+  }
+
   #bindDialpadInputState() {
     const dialText = this.root.querySelector("#dialText");
     if (!dialText) return;
     dialText.setAttribute("maxlength", String(this.#maxDidLength()));
-    // Digits come from the on-screen pad — keep OS soft keyboard closed on mobile.
-    dialText.setAttribute("inputmode", "none");
-    dialText.setAttribute("readonly", "");
     dialText.setAttribute("autocomplete", "off");
+    this.#applyDialInputKeyboardMode(dialText);
     if (dialText.dataset.vphoneInputBound === "1") {
       dialText.value = this.#clampDialValue(dialText.value);
       this.#syncDialDeleteKeyState();
@@ -3033,16 +3653,20 @@ export class PhoneUI {
     }
     dialText.dataset.vphoneInputBound = "1";
     dialText.addEventListener("focus", () => {
-      // Re-assert on focus; some WebViews clear readonly/inputmode after navigation.
-      dialText.setAttribute("inputmode", "none");
-      dialText.setAttribute("readonly", "");
+      // Re-assert on focus; some WebViews clear inputmode after navigation.
+      this.#applyDialInputKeyboardMode(dialText);
     });
     dialText.addEventListener("input", () => {
       dialText.value = this.#clampDialValue(dialText.value);
       this.#syncDialDeleteKeyState();
     });
+    dialText.addEventListener("paste", (event) => {
+      event.preventDefault();
+      const text = event.clipboardData?.getData?.("text") || "";
+      dialText.value = this.#clampDialValue(`${dialText.value || ""}${text}`);
+      this.#syncDialDeleteKeyState();
+    });
     dialText.addEventListener("keydown", (event) => {
-      // Hardware keyboard still works while readonly (soft keyboard stays hidden).
       if (/^[0-9*#]$/.test(event.key)) {
         event.preventDefault();
         if (String(dialText.value || "").length >= this.#maxDidLength()) return;
@@ -3136,8 +3760,8 @@ export class PhoneUI {
       <div class="dialScreenMobile">
         <div class="dialInputRow">
           <span class="dialInputSpacer" aria-hidden="true"></span>
-          <input id="dialText" class="dialTextInput" type="text" inputmode="none" readonly autocomplete="off" value="" data-role="number-input" placeholder="" maxlength="${this.#maxDidLength()}" aria-label="Number">
-          <button type="button" id="dialDeleteKey" class="roundButtons dialDeleteBtn" aria-label="Backspace"><i class="fa fa-long-arrow-left"></i></button>
+          <input id="dialText" class="dialTextInput" type="text" inputmode="tel" autocomplete="off" value="" data-role="number-input" placeholder="" maxlength="${this.#maxDidLength()}" aria-label="Number">
+          <button type="button" id="dialDeleteKey" class="roundButtons dialDeleteBtn" aria-label="Backspace">${backspaceIconSvg(20)}</button>
         </div>
         <table class="dialPadGrid" cellspacing="8" cellpadding="0">
           <tr>
@@ -3382,10 +4006,11 @@ export class PhoneUI {
         <div class="recentCallExpanded" style="display:${r.expanded ? "block" : "none"}">
           ${r.number ? `<div class="recentExpandedNumber" style="user-select:text">${escapeHtml(r.number)}</div>` : ""}
           <div class="recentExpandedActions">
-            <button type="button" class="recentTextAction recentActionCall"${r.number ? "" : " disabled"}><i class="fa fa-phone"></i><span>${escapeHtml(this.#t("callAction"))}</span></button>
-            ${showAddContact ? `<button type="button" class="recentTextAction recentActionAdd"><i class="fa fa-user-plus"></i><span>${escapeHtml(this.#t("addContactAction"))}</span></button>` : ""}
-            <button type="button" class="recentTextAction recentActionCopy"${r.number ? "" : " disabled"}><i class="fa fa-clone"></i><span>${escapeHtml(this.#t("copyNumber"))}</span></button>
-            <button type="button" class="recentTextAction recentActionDelete"><i class="fa fa-trash"></i><span>${escapeHtml(this.#t("delete"))}</span></button>
+            <button type="button" class="recentTextAction recentActionCall" title="${escapeHtml(this.#t("audioCall"))}" aria-label="${escapeHtml(this.#t("audioCall"))}"${r.number ? "" : " disabled"}><i class="fa fa-phone"></i></button>
+            ${this.enableVideoCalling ? `<button type="button" class="recentTextAction recentActionVideo" title="${escapeHtml(this.#t("videoCall"))}" aria-label="${escapeHtml(this.#t("videoCall"))}"${r.number ? "" : " disabled"}><i class="fa fa-video-camera"></i></button>` : ""}
+            ${showAddContact ? `<button type="button" class="recentTextAction recentActionAdd" title="${escapeHtml(this.#t("addContactAction"))}" aria-label="${escapeHtml(this.#t("addContactAction"))}"><i class="fa fa-user-plus"></i></button>` : ""}
+            <button type="button" class="recentTextAction recentActionCopy" title="${escapeHtml(this.#t("copyNumber"))}" aria-label="${escapeHtml(this.#t("copyNumber"))}"${r.number ? "" : " disabled"}><i class="fa fa-clone"></i></button>
+            <button type="button" class="recentTextAction recentActionDelete" title="${escapeHtml(this.#t("delete"))}" aria-label="${escapeHtml(this.#t("delete"))}"><i class="fa fa-trash"></i></button>
           </div>
           <div class="recentTimeline">${timeline}</div>
         </div>
@@ -3438,16 +4063,19 @@ export class PhoneUI {
           }
           this.#showToast(this.#t("numberCopied"));
           if (copyBtn instanceof HTMLElement) {
-            const label = copyBtn.querySelector("span");
-            const prev = label?.textContent || this.#t("copyNumber");
-            if (label) label.textContent = this.#t("numberCopied");
             copyBtn.classList.add("isCopied");
-            window.setTimeout(() => {
-              if (label) label.textContent = prev;
-              copyBtn.classList.remove("isCopied");
-            }, 1600);
+            window.setTimeout(() => copyBtn.classList.remove("isCopied"), 1600);
           }
         });
+        return;
+      }
+      if (target.closest(".recentActionVideo")) {
+        event.stopPropagation();
+        if (!item.number || !this.enableVideoCalling) return;
+        this.#switchTab("dialpad");
+        const dial = this.root.querySelector("#dialText");
+        if (dial) dial.value = item.number;
+        void this.call({ video: true });
         return;
       }
       if (target.closest(".recentActionCall")) {
@@ -3612,6 +4240,122 @@ export class PhoneUI {
     }
   }
 
+  /** Watch browser mic/camera permission + device list; resync Settings selection. */
+  #startMediaPermissionWatch() {
+    if (this._mediaPermissionWatchStarted || typeof navigator === "undefined") return;
+    this._mediaPermissionWatchStarted = true;
+    const resync = () => {
+      void this.#resyncMediaDevicesFromBrowser();
+    };
+    try {
+      const md = navigator.mediaDevices;
+      if (md?.addEventListener) md.addEventListener("devicechange", resync);
+      else if (md) md.ondevicechange = resync;
+    } catch { /* ignore */ }
+    for (const name of ["microphone", "camera"]) {
+      try {
+        const q = navigator.permissions?.query?.({ name });
+        if (q && typeof q.then === "function") {
+          void q.then((status) => {
+            if (!status) return;
+            try { status.addEventListener?.("change", resync); } catch { /* ignore */ }
+            try { status.onchange = resync; } catch { /* ignore */ }
+          }).catch(() => {});
+        }
+      } catch { /* ignore */ }
+    }
+  }
+
+  #pickResyncedDeviceId(kind, devices, savedId) {
+    const list = (devices || []).filter((d) => d.kind === kind && d.deviceId);
+    if (!list.length) return savedId || "";
+    if (savedId && list.some((d) => d.deviceId === savedId)) return savedId;
+    if (kind === "videoinput") {
+      const virtualRe = /virtual|obs|manycam|snap\s*camera|iriun|epoccam|nvidia\s*broadcast|droidcam|mmhmm|xsplit/i;
+      const physical = list.find((d) => !virtualRe.test(String(d.label || "")));
+      return (physical || list[0]).deviceId;
+    }
+    return list[0].deviceId;
+  }
+
+  #refreshOpenSettingsDeviceSelects(devices) {
+    const mic = devices.filter((d) => d.kind === "audioinput");
+    const cam = devices.filter((d) => d.kind === "videoinput");
+    const spk = devices.filter((d) => d.kind === "audiooutput");
+    const fill = (selector, items, selectedId, fallback) => {
+      const el = this.root.querySelector(selector);
+      if (!el) return;
+      const rows = items.length ? items : [{ deviceId: "", label: fallback }];
+      el.innerHTML = rows.map((d) => {
+        const selected = selectedId && d.deviceId === selectedId ? " selected" : "";
+        return `<option value="${escapeHtml(d.deviceId)}"${selected}>${escapeHtml(d.label || d.deviceId || fallback)}</option>`;
+      }).join("");
+    };
+    fill("#microphoneSrc", mic, this.#getDbItem("AudioSrcId", ""), "(Default Microphone)");
+    fill("#previewVideoSrc", cam, this.#getDbItem("VideoSrcId", ""), "(Default Camera)");
+    fill("#playbackSrc", spk, this.#getDbItem("AudioOutputId", ""), "(Default Speaker)");
+    fill("#ringDevice", spk, this.#getDbItem("RingOutputId", ""), "(Default Ring Device)");
+  }
+
+  /**
+   * Refresh device lists and resync Settings selection from browser-granted devices.
+   * Never replaceTrack / flip mid-call.
+   */
+  async #resyncMediaDevicesFromBrowser() {
+    if (this._mediaResyncBusy) return;
+    this._mediaResyncBusy = true;
+    try {
+      const devices = await this.#getDevices();
+      const cams = devices.filter((d) => d.kind === "videoinput" && d.deviceId);
+      this._videoInputDevices = cams;
+      this._videoInputCount = cams.length;
+
+      const nextMic = this.#pickResyncedDeviceId("audioinput", devices, this.#getDbItem("AudioSrcId", ""));
+      const nextCam = this.#pickResyncedDeviceId("videoinput", devices, this.#getDbItem("VideoSrcId", ""));
+      const nextSpk = this.#pickResyncedDeviceId("audiooutput", devices, this.#getDbItem("AudioOutputId", ""));
+
+      const writeIfChanged = (key, value) => {
+        if (!value || !this.localDB) return;
+        const prev = this.#getDbItem(key, "");
+        if (prev === value) return;
+        try { this.localDB.setItem(key, value); } catch { /* ignore */ }
+      };
+      writeIfChanged("AudioSrcId", nextMic);
+      writeIfChanged("VideoSrcId", nextCam);
+      writeIfChanged("AudioOutputId", nextSpk);
+
+      const inCall = !!(this.activeCall || this.sdk?.core?.session);
+      // During a call keep live tracks; only refresh saved prefs for the next call.
+      if (!inCall) this.#applySavedAudioPreferences();
+
+      this.#refreshOpenSettingsDeviceSelects(devices);
+    } catch {
+      /* ignore */
+    } finally {
+      this._mediaResyncBusy = false;
+    }
+  }
+
+  /** When no saved camera, prefer a physical device over OBS/virtual cams. */
+  async #preferPhysicalCameraIfNeeded() {
+    const saved = this.#getDbItem("VideoSrcId", "");
+    if (saved) return;
+    const media = this.sdk?.core?.media;
+    if (!media?.preferredDeviceIds) return;
+    if (media.preferredDeviceIds.videoinput) return;
+    try {
+      const devices = await this.#getDevices();
+      const cams = (devices || []).filter((d) => d.kind === "videoinput" && d.deviceId);
+      if (!cams.length) return;
+      const virtualRe = /virtual|obs|manycam|snap\s*camera|iriun|epoccam|nvidia\s*broadcast|droidcam|mmhmm|xsplit/i;
+      const physical = cams.find((d) => !virtualRe.test(String(d.label || "")));
+      const pick = physical || cams[0];
+      if (pick?.deviceId) media.preferredDeviceIds.videoinput = pick.deviceId;
+    } catch {
+      // ignore
+    }
+  }
+
   #resolveRingtoneUrl() {
     const media = this.config.MediaConfig || {};
     if (media.ringtone) return String(media.ringtone);
@@ -3768,6 +4512,17 @@ export class PhoneUI {
     return FALLBACK_TEXT[fallbackLang]?.[key] || FALLBACK_TEXT.en[key] || key;
   }
 
+  async setLanguage(language) {
+    const lang = this.#normalizeLanguage(language);
+    this.language = lang;
+    try { this.localDB?.setItem?.("Language", lang); } catch { /* ignore */ }
+    await this.#loadLanguagePack(lang);
+    this.#applyLanguageToStaticLabels();
+    if (!this.activeCall && !this.root.querySelector(".configExtensionScreen")) {
+      this.#renderTabContent(this.activeTab || "dialpad");
+    }
+  }
+
   #applyLanguageToStaticLabels() {
     const setTitle = (selector, key) => {
       const el = this.root.querySelector(selector);
@@ -3782,6 +4537,13 @@ export class PhoneUI {
     this.renderer.statusRegisterFailedLabel = this.#t("registerFailedShort");
     this.renderer.statusDndLabel = this.#t("doNotDisturb");
     this.renderer.dndActive = !!this.dialpadToggles.dnd;
+    const regState = this.sdk.getRegistrationState?.();
+    if (regState) {
+      this.renderer.setRegistrationState({
+        ...regState,
+        user: this.#registrationDisplayUser(regState.user)
+      });
+    }
     setDataLabel("#tab-dialpad", "dialpad");
     setDataLabel("#tab-recents", "recents");
     setDataLabel("#tab-contacts", "contacts");
@@ -3847,6 +4609,17 @@ export class PhoneUI {
   }
 
   #getBoolConfig(itemIndex, defaultValue) {
+    // User Settings overrides host defaults when the key was saved locally.
+    if (this.localDB) {
+      try {
+        const raw = this.localDB.getItem(itemIndex);
+        if (raw !== null && raw !== undefined && raw !== "") {
+          return raw === true || raw === 1 || raw === "1" || raw === "true";
+        }
+      } catch {
+        // fall through to config / default
+      }
+    }
     if (this.config[itemIndex] !== undefined) {
       const configured = this.config[itemIndex];
       return configured === true || configured === 1 || configured === "1" || configured === "true";
@@ -4353,6 +5126,9 @@ export function createPhoneWidget({ root, config = {}, deps = {} } = {}) {
     const next = normalizePhoneConfig(partial && typeof partial === "object" ? partial : {});
     Object.assign(ui.config, next);
     try { sdk.configure?.(next); } catch { /* ignore */ }
+    if (partial && typeof partial === "object" && partial.Language != null) {
+      try { await ui.setLanguage(next.Language); } catch { /* ignore */ }
+    }
     // Respect intentional unregister (offline): update memory only until host/user registers again.
     if (sdk.core?._intentionallyUnregistered) return;
     try {

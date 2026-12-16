@@ -313,8 +313,8 @@ export class PhoneSDK {
     return this.core.hangup();
   }
 
-  mute() {
-    return this.core.mute();
+  mute(forceMuted) {
+    return this.core.mute(forceMuted);
   }
 
   unmute() {
@@ -323,6 +323,10 @@ export class PhoneSDK {
 
   toggleMute() {
     return this.core.toggleMute();
+  }
+
+  isMuted() {
+    return !!this.core.isMuted;
   }
 
   isOnHold() {
@@ -355,8 +359,8 @@ export class PhoneSDK {
     return this.core.sendDTMF(digits, options);
   }
 
-  switchDevice(kind, deviceId) {
-    return this.core.switchDevice(kind, deviceId);
+  switchDevice(kind, deviceId, options) {
+    return this.core.switchDevice(kind, deviceId, options);
   }
 
   toggleRegistration() {

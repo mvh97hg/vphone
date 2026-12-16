@@ -201,6 +201,7 @@ export function installTabLeader(sdk, options = {}) {
 
   async function unlockLeaderAudio() {
     if (role !== "leader" || typeof window === "undefined") return;
+    // warmMedia no-ops while a session is active (must not kill in-call GUM).
     try {
       await originals.warmMedia?.call(sdk, { audio: true, video: false });
     } catch {

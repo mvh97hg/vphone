@@ -21,18 +21,35 @@ function parseEmbedConfig() {
   return normalizePhoneConfig(merged);
 }
 
-const config = {
-  AppMode: "embedded",
-  phoneShell: "embedded",
-  ...compactPhoneConfig(parseEmbedConfig())
-};
+if (typeof window !== "undefined") {
+  window.__VPhoneMountWidget = ({ root: targetRoot, config: targetConfig } = {}) => {
+    const mountConfig = {
+      AppMode: "embedded",
+      phoneShell: "embedded",
+      ...compactPhoneConfig(normalizePhoneConfig(targetConfig || {}))
+    };
+    const mountRoot = targetRoot || document.getElementById("Phone") || document.body;
+    if (mountRoot && mountRoot.setAttribute) {
+      mountRoot.setAttribute("data-phone-shell", "embedded");
+    }
+    return createPhoneWidget({ root: mountRoot, config: mountConfig });
+  };
+}
 
-const root = document.getElementById("Phone") || document.body;
-if (root && root.setAttribute) {
-  root.setAttribute("data-phone-shell", "embedded");
+if (typeof window === "undefined" || !window.__VPhoneEmbedSkipAutoBoot) {
+  const config = {
+    AppMode: "embedded",
+    phoneShell: "embedded",
+    ...compactPhoneConfig(parseEmbedConfig())
+  };
+
+  const root = document.getElementById("Phone") || document.body;
+  if (root && root.setAttribute) {
+    root.setAttribute("data-phone-shell", "embedded");
+  }
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.remove("phoneStandaloneApp");
+    document.body.classList.add("phoneEmbeddedApp");
+  }
+  window.__VPhoneWidget = createPhoneWidget({ root, config });
 }
-if (typeof document !== "undefined" && document.body) {
-  document.body.classList.remove("phoneStandaloneApp");
-  document.body.classList.add("phoneEmbeddedApp");
-}
-window.__VPhoneWidget = createPhoneWidget({ root, config });

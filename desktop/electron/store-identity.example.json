@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy to store-identity.json and paste values from Partner Center → Product identity. Reserve Store name: VPhoneSoft. Do not commit store-identity.json if it contains your private publisher CN.",
+  "identityName": "Hungmv.VPhoneSoft",
+  "publisher": "CN=C6F24B68-94FC-4E4B-9D58-1A52AF6860E9",
+  "publisherDisplayName": "Hungmv",
+  "applicationId": "VPhoneSoft",
+  "displayName": "VPhoneSoft",
+  "languages": ["en-US", "vi-VN"]
+}

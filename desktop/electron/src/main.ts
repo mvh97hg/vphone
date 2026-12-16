@@ -18,7 +18,8 @@ const rendererPath = path.join(__dirname, "renderer", "index.html");
 const configPath = path.join(__dirname, "config.json");
 const packageJsonPath = path.join(__dirname, "package.json");
 // Bump when Windows shells keep a stale Electron taskbar icon for the old AUMID.
-const DESKTOP_APP_ID = "com.vphone.softphone";
+// Do not reuse Electron's default id — that pins the Electron atom icon in the taskbar.
+const DESKTOP_APP_ID = "Hungmv.VPhoneSoft";
 let logFilePath = null;
 let mainWindow = null;
 let tray = null;
@@ -37,12 +38,33 @@ function isDesktopDevMode() {
   return !app.isPackaged;
 }
 
-app.setName("VPhone");
-// Windows taskbar/jump-list icon is keyed by AUMID — set before ready so the
-// shell does not keep a stale Electron association from an earlier run.
-if (process.platform === "win32") {
+app.setName("VPhoneSoft");
+
+/** True when running inside an AppX/MSIX package (Store or sideload). */
+function isWindowsAppxPackage() {
+  if (process.platform !== "win32") return false;
+  if (process.windowsStore) return true;
+  try {
+    const exe = String(process.execPath || "");
+    if (/\\WindowsApps\\/i.test(exe)) return true;
+    if (/\\Program Files\\WindowsApps\\/i.test(exe)) return true;
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
+function applyWindowsAppUserModelId() {
+  if (process.platform !== "win32") return;
+  // AppX already has a package AUMID + VisualElements logos. Overriding with a
+  // custom id makes Windows fall back to a stale Electron taskbar icon.
+  if (isWindowsAppxPackage()) return;
   app.setAppUserModelId(DESKTOP_APP_ID);
 }
+
+// Windows taskbar/jump-list icon is keyed by AUMID — set before ready so the
+// shell does not keep a stale Electron association from an earlier run.
+applyWindowsAppUserModelId();
 
 if (process.env.VPHONE_DESKTOP_USER_DATA) {
   app.setPath("userData", process.env.VPHONE_DESKTOP_USER_DATA);
@@ -341,7 +363,7 @@ function getDesktopAppTitle(config) {
     config && config.mount && config.mount.title
       ? String(config.mount.title).trim()
       : "";
-  return title || "VPhone";
+  return title || "VPhoneSoft";
 }
 function resolveDesktopIconPath(config, keyName, defaultRelativePath) {
   const iconFallbackKeys = ["icon", "appIcon"];
@@ -788,12 +810,10 @@ async function requestMediaAccess() {
 function createWindow(desktopConfig) {
   const appTitle = getDesktopAppTitle(desktopConfig);
   app.setName(appTitle);
-  if (process.platform === "win32") {
-    app.setAppUserModelId(DESKTOP_APP_ID);
-  }
+  applyWindowsAppUserModelId();
 
-  // Slightly larger than phoneFrame250 (250x425) + titlebar so keypad/settings fit fully
-  const windowWidth = 270;
+  // Match phoneFrame250 shell (280x457) + titlebar chrome
+  const windowWidth = 300;
   const windowHeight = 485;
   const windowIcon = getDesktopWindowIcon(desktopConfig);
   mainWindow = new BrowserWindow({
@@ -891,8 +911,21 @@ function createWindow(desktopConfig) {
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    try {
+      const parsed = new URL(String(url || ""));
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        void shell.openExternal(parsed.toString());
+      }
+    } catch {
+      // Ignore malformed / unsupported URLs
+    }
     return { action: "deny" };
+  });
+
+  mainWindow.webContents.on("will-navigate", (event, url) => {
+    if (!/^file:\/\//i.test(String(url || ""))) {
+      event.preventDefault();
+    }
   });
 
   cachedShortcutConfig = parseGlobalShortcutConfig(
@@ -984,7 +1017,7 @@ function createTray(desktopConfig, appTitle) {
 
   const trayMenu = Menu.buildFromTemplate([
     {
-      label: "Mở VPhone",
+      label: "Mở VPhoneSoft",
       click: () => focusMainWindow("tray-open"),
     },
     {
@@ -1014,7 +1047,7 @@ function createTray(desktopConfig, appTitle) {
     },
   ]);
 
-  tray.setToolTip(appTitle || "VPhone");
+  tray.setToolTip(appTitle || "VPhoneSoft");
   tray.setContextMenu(trayMenu);
   tray.on("click", () => focusMainWindow("tray-click"));
 }
@@ -1179,9 +1212,7 @@ function closeMainWindow() {
 }
 
 app.whenReady().then(() => {
-  if (process.platform === "win32") {
-    app.setAppUserModelId(DESKTOP_APP_ID);
-  }
+  applyWindowsAppUserModelId();
   configurePermissions();
 
   ipcMain.handle("vphone-desktop:get-config", () => loadDesktopConfig());

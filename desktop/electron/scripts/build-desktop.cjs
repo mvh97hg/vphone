@@ -64,16 +64,26 @@ async function main() {
       fs.rmSync(path.join(langTarget, entry), { force: true });
     }
   }
+  const embeddedLangPacks = {};
   for (const code of buildLanguages) {
     const src = path.join(langSource, `${code}.json`);
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, path.join(langTarget, `${code}.json`));
+      try {
+        embeddedLangPacks[code] = JSON.parse(fs.readFileSync(src, "utf8"));
+      } catch { /* ignore */ }
     }
   }
 
-  const pad2 = (value) => String(value).padStart(2, "0");
   const now = new Date();
-  const buildVersion = `${pad2(now.getFullYear() % 100)}.${pad2(now.getMonth() + 1)}.${pad2(now.getDate())}`;
+  const buildNum = now.getDate() * 2000 + now.getHours() * 60 + now.getMinutes();
+  const fallbackVer = `${now.getFullYear() % 100}.${now.getMonth() + 1}.${buildNum}.0`;
+  let pkg = {};
+  try {
+    pkg = JSON.parse(fs.readFileSync(path.join(desktopRoot, "package.json"), "utf8"));
+  } catch { /* ignore */ }
+  const pkgBuildNum = pkg.build && pkg.build.buildNumber ? String(pkg.build.buildNumber).trim() : "";
+  const buildVersion = pkg.version && pkgBuildNum ? `${pkg.version}.${pkgBuildNum}` : fallbackVer;
   const buildDefines = {
     __VPHONE_BUILD_VERSION__: JSON.stringify(buildVersion)
   };
@@ -110,6 +120,9 @@ async function main() {
     format: "esm",
     target: "es2020",
     define: buildDefines,
+    banner: {
+      js: `globalThis.__VPhoneLangPacks = globalThis.__VPhoneLangPacks || ${JSON.stringify(embeddedLangPacks)};`
+    },
     logLevel: "info"
   });
   console.log(`[build-desktop] SIP User-Agent: VPhone/${buildVersion}`);

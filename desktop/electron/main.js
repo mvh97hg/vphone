@@ -17,7 +17,7 @@ var {
 var rendererPath = path.join(__dirname, "renderer", "index.html");
 var configPath = path.join(__dirname, "config.json");
 var packageJsonPath = path.join(__dirname, "package.json");
-var DESKTOP_APP_ID = "com.vphone.softphone";
+var DESKTOP_APP_ID = "Hungmv.VPhoneSoft";
 var logFilePath = null;
 var mainWindow = null;
 var tray = null;
@@ -33,10 +33,24 @@ function isDesktopDevMode() {
   if (flag === "1" || flag === "true" || flag === "yes") return true;
   return !app.isPackaged;
 }
-app.setName("VPhone");
-if (process.platform === "win32") {
+app.setName("VPhoneSoft");
+function isWindowsAppxPackage() {
+  if (process.platform !== "win32") return false;
+  if (process.windowsStore) return true;
+  try {
+    const exe = String(process.execPath || "");
+    if (/\\WindowsApps\\/i.test(exe)) return true;
+    if (/\\Program Files\\WindowsApps\\/i.test(exe)) return true;
+  } catch {
+  }
+  return false;
+}
+function applyWindowsAppUserModelId() {
+  if (process.platform !== "win32") return;
+  if (isWindowsAppxPackage()) return;
   app.setAppUserModelId(DESKTOP_APP_ID);
 }
+applyWindowsAppUserModelId();
 if (process.env.VPHONE_DESKTOP_USER_DATA) {
   app.setPath("userData", process.env.VPHONE_DESKTOP_USER_DATA);
 }
@@ -288,7 +302,7 @@ function loadDesktopConfig() {
 }
 function getDesktopAppTitle(config) {
   const title = config && config.mount && config.mount.title ? String(config.mount.title).trim() : "";
-  return title || "VPhone";
+  return title || "VPhoneSoft";
 }
 function resolveDesktopIconPath(config, keyName, defaultRelativePath) {
   const iconFallbackKeys = ["icon", "appIcon"];
@@ -659,10 +673,8 @@ async function requestMediaAccess() {
 function createWindow(desktopConfig) {
   const appTitle = getDesktopAppTitle(desktopConfig);
   app.setName(appTitle);
-  if (process.platform === "win32") {
-    app.setAppUserModelId(DESKTOP_APP_ID);
-  }
-  const windowWidth = 270;
+  applyWindowsAppUserModelId();
+  const windowWidth = 300;
   const windowHeight = 485;
   const windowIcon = getDesktopWindowIcon(desktopConfig);
   mainWindow = new BrowserWindow({
@@ -743,8 +755,19 @@ function createWindow(desktopConfig) {
     writeLog("error", "Renderer process gone", details);
   });
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    try {
+      const parsed = new URL(String(url || ""));
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        void shell.openExternal(parsed.toString());
+      }
+    } catch {
+    }
     return { action: "deny" };
+  });
+  mainWindow.webContents.on("will-navigate", (event, url) => {
+    if (!/^file:\/\//i.test(String(url || ""))) {
+      event.preventDefault();
+    }
   });
   cachedShortcutConfig = parseGlobalShortcutConfig(
     desktopConfig && desktopConfig.phone && desktopConfig.phone.KeyboardShortcuts
@@ -814,7 +837,7 @@ function createTray(desktopConfig, appTitle) {
   const autoEnabled = getAutoLaunchEnabled();
   const trayMenu = Menu.buildFromTemplate([
     {
-      label: "M\u1EDF VPhone",
+      label: "M\u1EDF VPhoneSoft",
       click: () => focusMainWindow("tray-open")
     },
     {
@@ -843,7 +866,7 @@ function createTray(desktopConfig, appTitle) {
       }
     }
   ]);
-  tray.setToolTip(appTitle || "VPhone");
+  tray.setToolTip(appTitle || "VPhoneSoft");
   tray.setContextMenu(trayMenu);
   tray.on("click", () => focusMainWindow("tray-click"));
 }
@@ -992,9 +1015,7 @@ function closeMainWindow() {
   return true;
 }
 app.whenReady().then(() => {
-  if (process.platform === "win32") {
-    app.setAppUserModelId(DESKTOP_APP_ID);
-  }
+  applyWindowsAppUserModelId();
   configurePermissions();
   ipcMain.handle("vphone-desktop:get-config", () => loadDesktopConfig());
   ipcMain.handle(

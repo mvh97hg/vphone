@@ -9,10 +9,10 @@ function pad2(value) {
 
 /** @param {Date} [date] */
 export function formatBuildVersion(date = new Date()) {
-  const yy = pad2(date.getFullYear() % 100);
-  const mm = pad2(date.getMonth() + 1);
-  const dd = pad2(date.getDate());
-  return `${yy}.${mm}.${dd}`;
+  const yy = date.getFullYear() % 100;
+  const mm = date.getMonth() + 1;
+  const build = date.getDate() * 2000 + date.getHours() * 60 + date.getMinutes();
+  return `${yy}.${mm}.${build}.0`;
 }
 
 // esbuild `define` injects a string literal; fallback is today's date for raw source.

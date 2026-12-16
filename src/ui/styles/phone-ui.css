@@ -63,13 +63,21 @@ body.phoneEmbeddedApp {
     margin-bottom: 7px;
     cursor: pointer;
     padding-bottom: 3px;
+    user-select: none;
 }
 .UiTextHeading::before{
-    content: "\f078";
+    content: "\f078"; /* fa-chevron-down — expanded */
     font-family: FontAwesome;
     font-size: 14px;
     margin-right: 3px;
     float: right;
+    transition: transform 0.15s ease;
+}
+.UiTextHeading.settingsSectionCollapsed::before{
+    content: "\f054"; /* fa-chevron-right — collapsed */
+}
+.configExtensionForm [data-settings-body][hidden]{
+    display: none !important;
 }
 .UiTextHeadingIcon{
     padding: 3px;
@@ -468,24 +476,51 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    background: #0b1220;
+    background: var(--app-bg, #f1f5f9);
+    z-index: 1;
+}
+/* Covers frozen/absent remote frames without fighting display:block !important. */
+.vphoneRemoteVideoPaused {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: none;
+    background: var(--app-bg, #f1f5f9);
+    pointer-events: none;
+}
+.vphoneMediaLayer.isRemoteVideoPaused .vphoneRemoteVideoPaused {
+    display: flex;
 }
 .vphoneLocalVideo,
 .vphoneVideoPip {
     position: absolute;
     right: 10px;
     top: 52px;
-    width: 28%;
+    /* Fixed box — height:auto collapsed to 0 when Chromium stalled decode on mute. */
+    width: 84px;
+    height: 112px;
+    min-width: 84px;
+    min-height: 112px;
     max-width: 96px;
-    height: auto;
     max-height: 120px;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: 12px;
     border: 2px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 8px 18px rgba(15, 39, 68, 0.28);
-    background: #111827;
-    z-index: 3;
+    background: var(--app-bg, #f1f5f9);
+    z-index: 60;
+    pointer-events: none;
+    transform: translateZ(0);
+}
+/* Camera off: solid gray preview frame (same tone as remote paused overlay).
+   JS clears srcObject so black disabled-track frames do not cover this fill. */
+.vphoneLocalVideo.isLocalCameraOff,
+.vphoneVideoPip.isLocalCameraOff {
+    background: var(--app-bg, #f1f5f9) !important;
+    box-shadow: 0 8px 18px rgba(15, 39, 68, 0.28);
+    opacity: 1 !important;
+    border-color: rgba(255, 255, 255, 0.55);
 }
 .pageContainer.hasVideoCall .vphoneRemoteVideo {
     position: absolute;
@@ -495,9 +530,11 @@ body {
     object-fit: cover;
 }
 /* Video call: action overlay must stay transparent. phoneModalOpen+configOverlayPane
-   otherwise forces background:#fff !important and hides #vphoneMediaLayer beneath. */
+   otherwise forces background:#fff !important and hides #vphoneMediaLayer beneath.
+   Specificity must beat .phoneFrame250.phoneModalOpen #actionArea.configOverlayPane. */
 .pageContainer.hasVideoCall #actionArea,
-.pageContainer.phoneFrame250.phoneModalOpen.hasVideoCall #actionArea.configOverlayPane {
+.pageContainer.phoneFrame250.phoneModalOpen.hasVideoCall #actionArea.configOverlayPane,
+.pageContainer.phoneFrame250.hasVideoCall #actionArea.configOverlayPane {
     position: absolute !important;
     inset: 0 !important;
     top: 0 !important;
@@ -509,7 +546,7 @@ body {
     flex: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    /* Above #mobileTopBar (z-index 8) so name/timer are not half-covered. */
+    /* Above #mobileTopBar (z-index 8) so name/timer are not half-covered; below PiP (60). */
     z-index: 12 !important;
     background: transparent !important;
     overflow: hidden !important;
@@ -522,11 +559,29 @@ body {
 .pageContainer.hasVideoCall #vphoneMediaLayer {
     z-index: 3;
     display: block;
+    background: var(--app-bg, #f1f5f9);
 }
-.pageContainer.hasVideoCall .vphoneRemoteVideo,
+.pageContainer.hasVideoCall .vphoneRemoteVideo {
+    display: block !important;
+}
+/* Local PiP lives outside mediaLayer — above actionArea (12) and configOverlay (45). */
 .pageContainer.hasVideoCall .vphoneLocalVideo,
 .pageContainer.hasVideoCall .vphoneVideoPip {
-    display: block !important;
+    z-index: 60 !important;
+    pointer-events: none;
+    /* Do not force display — JS hides on hold; forcing block fought inline none recovery. */
+}
+.vphoneInCallShell {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background: var(--app-bg, #f1f5f9);
+}
+.vphoneCallScreen.vphoneInCallShell {
+    background: var(--app-bg, #f1f5f9);
 }
 .vphoneVideoCallScreen {
     position: absolute;
@@ -539,16 +594,28 @@ body {
     background: transparent;
     min-height: 100%;
 }
+.vphoneVideoCallScreen.vphoneInCallShell {
+    background: transparent;
+}
 .vphoneVideoCallScreen .vphoneVideoCallTop,
-.vphoneVideoCallScreen .vphoneVideoCallControls {
+.vphoneVideoCallScreen .vphoneInCallShellTop,
+.vphoneVideoCallScreen .vphoneVideoCallControls,
+.vphoneVideoCallScreen .vphoneInCallControlBar,
+.vphoneVideoCallScreen .vphoneInCallTabHost {
     pointer-events: auto;
 }
+.vphoneInCallShellTop,
 .vphoneVideoCallTop {
-    padding: 18px 48px 28px 14px; /* right pad clears local PiP */
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: 12px 48px 10px 12px; /* right pad clears local PiP; keep thin for video space */
+    background: linear-gradient(180deg, rgba(148, 163, 184, 0.45) 0%, rgba(148, 163, 184, 0) 100%);
     text-align: center;
     flex: 0 0 auto;
 }
+.vphoneCallScreen .vphoneInCallShellTop {
+    padding: 22px 12px 10px;
+    background: transparent;
+}
+.vphoneInCallShellTop .vphoneCallPeer,
 .vphoneVideoCallTop .vphoneCallPeer {
     margin-top: 0;
     font-size: 20px;
@@ -556,50 +623,271 @@ body {
     line-height: 1.25;
     word-break: break-word;
 }
+.vphoneCallScreen .vphoneInCallShellTop .vphoneCallPeer {
+    font-size: 24px;
+    color: #0f2744;
+}
+.vphoneInCallShellTop .vphoneCallPeerSub,
 .vphoneVideoCallTop .vphoneCallPeerSub {
     margin-top: 2px;
     font-size: 12px;
 }
+.vphoneInCallShellTop .vphoneCallPeer,
+.vphoneInCallShellTop .vphoneCallPeerSub,
+.vphoneInCallShellTop .vphoneCallStatus,
+.vphoneInCallShellTop .vphoneCallTimer,
 .vphoneVideoCallTop .vphoneCallPeer,
 .vphoneVideoCallTop .vphoneCallPeerSub,
 .vphoneVideoCallTop .vphoneCallStatus,
 .vphoneVideoCallTop .vphoneCallTimer {
-    color: #ffffff;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    color: #0f2744;
+    text-shadow: none;
 }
-.vphoneVideoCallControls {
+.vphoneInCallShellTop .vphoneCallPeerSub,
+.vphoneInCallShellTop .vphoneCallStatus,
+.vphoneInCallShellTop .vphoneCallTimer,
+.vphoneVideoCallTop .vphoneCallPeerSub,
+.vphoneVideoCallTop .vphoneCallStatus,
+.vphoneVideoCallTop .vphoneCallTimer {
+    color: #5b6b82;
+}
+.vphoneVideoCallControls,
+.vphoneInCallControlBar {
+    /* One compact row — shared audio/video in-call bar. */
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: 10px 14px;
-    padding: 20px 12px 16px;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 100%);
+    gap: 5px;
+    padding: 8px 6px 12px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: linear-gradient(0deg, rgba(148, 163, 184, 0.45) 0%, rgba(148, 163, 184, 0) 100%);
+    flex: 0 0 auto;
+}
+.vphoneCallScreen .vphoneInCallControlBar {
+    background: transparent;
+    padding: 8px 6px 12px;
+}
+.vphoneInCallTabHost {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    pointer-events: auto;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 0 8px;
+}
+.vphoneInCallTabHost:not(.isTabOpen) {
+    flex: 1 1 auto;
+    padding: 0 8px;
+}
+.vphoneInCallTabPanel {
+    flex: 0 1 auto;
+    max-height: 100%;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(15, 39, 68, 0.08);
+    box-sizing: border-box;
+    align-self: stretch;
+}
+.vphoneInCallDevicesPanel {
+    overflow: visible;
+}
+.vphoneInCallDevicesPanel .vphoneInCallOverlayCard {
+    padding: 10px;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+}
+.vphoneInCallDeviceSection {
+    margin-bottom: 10px;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+.vphoneInCallDeviceSection:last-child {
+    margin-bottom: 0;
+}
+.vphoneInCallDeviceSectionTitle {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.vphoneInCallDeviceDropdown {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+.vphoneInCallDeviceSelect {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #0f172a;
+    text-align: left;
+    cursor: pointer;
+}
+.vphoneInCallDeviceSelectLabel {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vphoneInCallDeviceSelectCaret {
+    flex: 0 0 auto;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #64748b;
+}
+.vphoneInCallDeviceDropdown.isOpen .vphoneInCallDeviceSelect {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+.vphoneInCallDeviceDropdown.isOpen .vphoneInCallDeviceSelectCaret {
+    border-top: 0;
+    border-bottom: 5px solid #64748b;
+}
+.vphoneInCallDeviceMenu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 4px);
+    top: auto;
+    z-index: 40;
+    max-height: 140px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 -8px 18px rgba(15, 39, 68, 0.14);
+}
+.vphoneInCallDeviceOption {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #0f172a;
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.3;
+    padding: 8px 10px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vphoneInCallDeviceOption:hover,
+.vphoneInCallDeviceOption.isSelected {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+.vphoneInCallTabHost.isTabOpen:has(.vphoneInCallDevicesPanel:not([style*="display: none"])) {
+    overflow: visible;
+}
+.vphoneInCallDeviceEmpty {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 6px 0;
+}
+.vphoneVideoCtrlBtn.isTabActive,
+.vphoneVideoCtrlBtn.callDtmf.isTabActive,
+.vphoneVideoCtrlBtn.callDeviceSettings.isTabActive,
+.vphoneVideoCtrlBtn.callTransfer.isTabActive {
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+.vphoneSettingsIcon {
+    display: block;
 }
 .vphoneVideoCallControlsSingle {
     justify-content: center;
 }
 .vphoneVideoCtrlBtn {
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    flex: 0 0 32px;
     border-radius: 50%;
     border: none;
     background: rgba(255, 255, 255, 0.92);
     color: #1f2937;
-    font-size: 18px;
+    font-size: 13px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    box-sizing: border-box;
+    padding: 0;
+    line-height: 1;
+}
+.vphoneVideoCtrlBtn:disabled {
+    opacity: 0.45;
+    cursor: default;
 }
 .vphoneVideoCtrlBtn.isOn {
     background: rgba(239, 68, 68, 0.92);
     color: #fff;
 }
-.vphoneVideoCtrlHangup {
+.vphoneVideoCtrlHangup,
+.vphoneInCallControlBar .hangupButton,
+.vphoneInCallControlBar .vphoneVideoCtrlHangup {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: 32px !important;
+    flex: 0 0 32px !important;
+    line-height: 1 !important;
     background: #ef4444;
     color: #fff;
+    border-radius: 50%;
+    padding: 0 !important;
 }
 .pageContainer.hasVideoCall .vphoneCallCard,
 .pageContainer.hasVideoCall .vphoneCallCardActive {
@@ -607,15 +895,24 @@ body {
     z-index: 4;
     background: transparent;
 }
-.pageContainer.hasVideoCall .vphoneCallPeer,
-.pageContainer.hasVideoCall .vphoneCallPeerSub,
-.pageContainer.hasVideoCall .vphoneCallStatus,
-.pageContainer.hasVideoCall .vphoneCallTimer {
-    color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallPeer,
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallPeerSub,
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallStatus,
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallTimer,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallPeer,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallPeerSub,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallStatus,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallTimer {
+    color: #0f2744;
+    text-shadow: none;
 }
-.pageContainer.hasVideoCall .vphoneInCallPanel {
-    background: rgba(255, 255, 255, 0.92);
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallPeerSub,
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallStatus,
+.pageContainer.hasVideoCall .vphoneInCallShellTop .vphoneCallTimer,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallPeerSub,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallStatus,
+.pageContainer.hasVideoCall .vphoneVideoCallTop .vphoneCallTimer {
+    color: #5b6b82;
 }
 
 .smallFlag {
@@ -1526,6 +1823,44 @@ input[type=range]{
     border-radius: 2px;
 }
 
+.vphoneCallAudioMeters {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    margin: 4px auto 0;
+}
+.vphoneCallMeter {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 4px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1;
+}
+.vphoneCallMeter .meterContainer {
+    height: 16px;
+    width: 5px;
+    border-color: #cbd5e1;
+    background: #e2e8f0;
+}
+.vphoneVideoCallTop .vphoneCallAudioMeters {
+    margin-top: 4px;
+}
+.vphoneCallMeter .meterLevel {
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+}
+.vphoneInCallShellTop .vphoneCallMeter,
+.vphoneVideoCallTop .vphoneCallMeter {
+    color: #64748b;
+    text-shadow: none;
+}
+.vphoneInCallShellTop .vphoneCallMeter .meterContainer,
+.vphoneVideoCallTop .vphoneCallMeter .meterContainer {
+    border-color: #cbd5e1;
+    background: #e2e8f0;
+}
+
 .sendImagePreview {
     padding-top: 2px;
     padding-bottom: 8px;
@@ -1766,7 +2101,7 @@ input[type=range]{
     justify-content: center;
     align-items: center;
     gap: 10px;
-    max-width: 250px;
+    max-width: 100%;
 }
 .CallControlRowPrimary,
 .CallControlRowSecondary{
@@ -2181,6 +2516,11 @@ input[type=range]{
     border: none;
     background-color: transparent;
     outline-style: none;
+    /* body/phone-panel use user-select:none — keep dial field focusable/pasteable */
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
+    pointer-events: auto;
 }
 .dialButtons{
     font-size: 18px; 
@@ -2364,13 +2704,21 @@ input[type=range]{
     box-shadow: 0 5px 12px rgba(20, 38, 68, 0.08);
 }
 .pageContainer.phoneFrame250 .hangupButton {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    min-height: 48px;
-    line-height: 48px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    line-height: 32px;
     background: #ef4444;
     color: #ffffff;
+}
+.pageContainer.phoneFrame250 .vphoneInCallControlBar .hangupButton,
+.pageContainer.phoneFrame250 .vphoneInCallControlBar .vphoneVideoCtrlHangup {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    line-height: 1 !important;
 }
 
 /* Legacy transfer/conference float above call controls (standalone shell). */
@@ -2411,14 +2759,15 @@ div[id$="-Conference"]{
 
 .transferPopupCard {
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     margin: 0;
-    padding: 12px;
+    padding: 12px 10px 14px;
     box-sizing: border-box;
     border-radius: 12px;
     background: #ffffff;
     border: 1px solid rgba(130, 148, 177, 0.35);
     box-shadow: none;
+    overflow: hidden;
 }
 
 .transferPopupTitle {
@@ -2435,31 +2784,54 @@ div[id$="-Conference"]{
     display: flex;
     align-items: center;
     width: 100%;
+    max-width: 100%;
     margin-bottom: 10px;
     background: #f6f8fc;
     border: 1px solid var(--border, #d9e0ec);
+    border-radius: 8px;
+    padding: 0;
+    box-sizing: border-box;
+}
+.transferSearch:before {
+    content: none !important;
+    display: none !important;
 }
 
 .transferSearch INPUT {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    margin: 0 !important;
+    border: none !important;
+    outline: none;
     background: transparent;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 13px;
 }
 
 .transferButtonRow {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 2px;
+    padding-bottom: 2px;
+    box-sizing: border-box;
 }
 
 .transferActionButton {
     flex: 1 1 100%;
-    min-height: 38px;
+    min-height: 40px;
+    height: 40px;
+    max-width: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 0;
     border-radius: 8px;
     border: 1px solid var(--border, #d9e0ec);
     background: #edf2fa;
@@ -2467,6 +2839,15 @@ div[id$="-Conference"]{
     font-size: 12px;
     font-weight: 700;
     line-height: 1.15;
+    box-sizing: border-box;
+    padding: 0 12px;
+}
+.transferActionButton .fa {
+    display: none;
+}
+.vphoneInCallTabPanel.transferPopupPanel {
+    min-height: 128px;
+    padding-bottom: 6px;
 }
 
 .transferCancelButton {
@@ -2494,7 +2875,7 @@ div[id$="-Conference"]{
     overflow: hidden !important;
 }
 .dtmfDialpadDialog.ui-dialog {
-    width: 250px !important;
+    width: 280px !important;
     height: 392px !important;
     max-width: calc(100vw - 16px) !important;
     max-height: calc(100vh - 16px) !important;
@@ -2743,7 +3124,7 @@ div[id$="-Conference"]{
 
     /* ===== MOBILE PHONE APP LOOK (LIGHT + RESPONSIVE) ===== */
     :root {
-        --app-bg: #f5f7fb;
+        --app-bg: #f1f5f9;
         --surface: #ffffff;
         --text-primary: #1d2533;
         --text-muted: #6f7d93;
@@ -2771,7 +3152,7 @@ div[id$="-Conference"]{
         box-shadow: none !important;
     }
     .pageContainer.phoneFrame250 {
-        --phone-shell-width: 250px;
+        --phone-shell-width: 280px;
         --phone-shell-height: 457px;
         --phone-shell-padding: 4px;
         --dial-button-size: 48px;
@@ -2788,13 +3169,15 @@ div[id$="-Conference"]{
         --border: #d7dfed;
         --ring: #edf1f9;
 
-        width: 250px;
-        min-width: 250px;
-        max-width: 250px !important;
+        width: 280px;
+        min-width: 280px;
+        max-width: 280px !important;
         height: 457px;
         min-height: 457px;
         max-height: 457px;
         border-radius: 0;
+        overflow: hidden;
+        box-sizing: border-box;
     }
     .pageContainer.phoneStandalone.phoneFrame250 {
         border-radius: 18px;
@@ -3331,6 +3714,9 @@ div[id$="-Conference"]{
         color: #475569;
         border: 0 !important;
         box-shadow: none !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
     }
     .pageContainer.phoneFrame250 #dialDeleteKey {
         grid-column: 3;
@@ -3338,13 +3724,23 @@ div[id$="-Conference"]{
         height: 40px;
         min-width: 40px;
         min-height: 40px;
-        line-height: 40px;
+        line-height: 1;
         padding: 0;
         visibility: hidden;
         font-size: 16px;
     }
     .pageContainer.phoneFrame250 #dialDeleteKey.hasDigits {
         visibility: visible;
+    }
+    .dialBackspaceIcon {
+        width: 20px;
+        height: 20px;
+        display: block;
+        flex: 0 0 auto;
+    }
+    .vphoneDtmfBackspace .dialBackspaceIcon {
+        width: 18px;
+        height: 18px;
     }
     .dialScreenMobile .dialButtons {
         color: #1e293b;
@@ -3836,9 +4232,9 @@ div[id$="-Conference"]{
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
-        align-items: stretch;
+        align-items: center;
         justify-content: space-between;
-        gap: 4px;
+        gap: 6px;
         width: 100%;
         box-sizing: border-box;
     }
@@ -3846,39 +4242,40 @@ div[id$="-Conference"]{
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
         flex: 1 1 0;
-        min-width: 0;
+        min-width: 32px;
+        width: 32px;
+        height: 32px;
         min-height: 32px;
-        padding: 6px 4px;
+        padding: 0;
         border-radius: 8px;
         border: 1px solid transparent;
         background: #ffffff;
         color: #334155;
-        font-size: 10px;
-        font-weight: 600;
         cursor: pointer;
         text-align: center;
-        white-space: nowrap;
-    }
-    .recentTextAction span {
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
     .recentTextAction .fa {
-        width: 12px;
+        width: auto;
         flex: 0 0 auto;
         text-align: center;
-        font-size: 12px;
+        font-size: 14px;
+        line-height: 1;
     }
     .recentActionCall {
         background: #edf4ff;
         color: #2d6dff;
         border-color: #d5e2fb;
     }
-    .recentActionCall:disabled {
+    .recentActionCall:disabled,
+    .recentActionVideo:disabled {
         opacity: 0.45;
         cursor: default;
+    }
+    .recentActionVideo {
+        background: #edf4ff;
+        color: #2d6dff;
+        border-color: #d5e2fb;
     }
     .recentActionAdd {
         background: #ffffff;
@@ -4393,7 +4790,7 @@ div[id$="-Conference"]{
         flex-direction: column;
         padding: 0;
         box-sizing: border-box;
-        background: #ffffff;
+        background: var(--app-bg, #f1f5f9);
     }
     .vphoneCallCard {
         flex: 1 1 auto;
@@ -4403,14 +4800,14 @@ div[id$="-Conference"]{
         align-items: center;
         justify-content: space-between;
         padding: 36px 16px 28px;
-        background: #ffffff;
+        background: var(--app-bg, #f1f5f9);
         box-sizing: border-box;
     }
     .vphoneCallCardActive {
         padding: 22px 12px 12px;
         justify-content: flex-start;
         gap: 10px;
-        background: #f4f7fb;
+        background: var(--app-bg, #f1f5f9);
     }
     .vphoneCallPeer {
         margin-top: 12px;
@@ -4563,19 +4960,29 @@ div[id$="-Conference"]{
     }
     .vphoneDtmfCard {
         width: 100%;
+        max-width: 100%;
         flex: 1 1 auto;
         min-height: 0;
         display: none;
         flex-direction: column;
         flex-wrap: nowrap;
         gap: 4px;
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        border: 0;
-        box-shadow: none;
+        padding: 8px 6px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 20px rgba(15, 39, 68, 0.08);
         box-sizing: border-box;
         overflow: hidden;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .vphoneInCallTabPanel.vphoneDtmfCard {
+        margin: 0 0 8px;
+        width: 100%;
+        max-width: 100%;
+        flex: 0 1 auto;
+        align-self: stretch;
     }
     .vphoneInCallPanel.isDtmfOpen .vphoneDtmfCard {
         display: flex !important;
@@ -4649,6 +5056,9 @@ div[id$="-Conference"]{
         background: transparent;
         color: #64748b;
         font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
         padding: 2px 4px;
         line-height: 1;
@@ -4671,15 +5081,15 @@ div[id$="-Conference"]{
         overflow: hidden;
     }
     .vphoneDtmfKey {
-        width: min(34px, 100%);
-        height: min(34px, 100%);
+        width: min(32px, 100%);
+        height: min(32px, 100%);
         aspect-ratio: 1;
         max-width: 100%;
         border: 0;
         border-radius: 999px;
         background: #f1f5f9;
         color: #1e293b;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
@@ -4688,6 +5098,7 @@ div[id$="-Conference"]{
         padding: 0;
         margin: 0;
         transition: background 0.15s ease, transform 0.05s ease;
+        box-sizing: border-box;
     }
     .vphoneDtmfKey:hover {
         background: #e2e8f0;
@@ -4790,20 +5201,20 @@ div[id$="-Conference"]{
         box-shadow: none;
     }
     .pageContainer.phoneFrame250 .vphoneInCallHangupRow .hangupButton {
-        width: 56px;
-        height: 56px;
-        min-width: 56px;
-        min-height: 56px;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        min-height: 32px;
         border-radius: 999px;
         background: #ef4444;
         color: #ffffff;
-        line-height: 56px;
+        line-height: 1;
         padding: 0;
     }
     .pageContainer.phoneFrame250 #actionArea:has(.vphoneCallScreen) {
         padding: 0 !important;
         overflow: hidden !important;
-        background: #ffffff !important;
+        background: var(--app-bg, #f1f5f9) !important;
     }
     .pageContainer.phoneFrame250 #bottomTabBar {
         border-top: 1px solid #e6ebf3;
@@ -4833,12 +5244,13 @@ div[id$="-Conference"]{
         position: relative;
         display: flex;
         flex-direction: column;
-        width: 250px;
+        width: 280px;
         height: 457px;
-        max-width: 250px;
-        background: #f6f8fc;
+        max-width: 280px;
+        background: var(--app-bg, #f1f5f9);
         overflow: hidden;
         border-radius: 14px;
+        box-sizing: border-box;
     }
     .phoneHeaderBar {
         flex: 0 0 auto;

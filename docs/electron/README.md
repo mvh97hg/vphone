@@ -4,8 +4,7 @@ Electron desktop app with a native renderer UI. Call control still uses the shar
 
 ## What It Does
 
-- Builds a TypeScript renderer (`renderer/src`) onto `PhoneSDK` — dialpad, recents, contacts, in-call, settings.
-- Does **not** copy or mount `src/ui/phone-widget.js`.
+- Builds a TypeScript renderer (`renderer/src`) that mounts shared `src/ui/phone-widget.js` + `PhoneSDK` — dialpad, recents, contacts, in-call, settings.
 - Vendors SIP.js locally (`vendor/sip-0.21.2.min.js`) instead of loading CDN on startup.
 - Uses local-only keyboard shortcuts while the window is focused. Global answer/hangup is registered only during an incoming or active call when the window is not focused.
 - Grants microphone, camera, notification, and screen-capture permissions through Electron.
@@ -260,8 +259,27 @@ Platform-specific:
 npm run dist:win
 npm run dist:nsis
 npm run dist:portable
+npm run dist:appx
+npm run dist:store
 npm run dist:mac
 ```
+
+Local test signing (self-signed, personal PCs only):
+
+```bash
+pnpm run cert:dev
+pnpm run package:dev-signed
+```
+
+**AppX local install** (sideload) — Store `.appx` from `dist:store` is unsigned and will not install:
+
+```bash
+pnpm run cert:dev          # once: create + trust CN=VPhone Dev Test
+pnpm run dist:appx:sideload
+Add-AppxPackage -Path .\release\VPhoneSoft-Sideload.appx
+```
+
+Turn on **Developer Mode** (or allow sideloading trusted apps) if Windows blocks the install. Publisher in the sideload package is `CN=VPhone Dev Test` (must match the cert) — not the Partner Center Store publisher.
 
 Windows installer behavior:
 
@@ -277,6 +295,60 @@ Windows installer behavior:
 Artifacts:
 - Portable: `desktop/electron/release/VPhone-<version>-win/`
 - NSIS: `desktop/electron/release/VPhone-Setup-<version>.exe`
+- Microsoft Store: `desktop/electron/release/*.appx` / `*.appxupload` (see below)
+
+## Microsoft Store (AppX / MSIX listing)
+
+electron-builder **26.x** builds the Store package with the **AppX** target (`.appx` / `.appxupload`). Partner Center “MSIX or PWA app” accepts that upload. A native **MSIX** electron-builder target needs v27+; `pnpm run dist:msix` explains that and points you to `dist:appx`.
+
+### Partner Center (individual account)
+
+1. Finish developer registration / ID verification at [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com).
+2. **New product** → **MSIX or PWA app** → reserve name **`VPhoneSoft`**.
+3. Open **Product management → Product identity** and copy:
+   - `Package/Identity/Name` → `identityName` (often like `XXXX.VPhoneSoft`)
+   - `Package/Identity/Publisher` → `publisher` (must start with `CN=`)
+   - `Package/Properties/PublisherDisplayName` → `publisherDisplayName`
+
+Store listing / Start menu display name is **VPhoneSoft**. The Windows executable stays `VPhone.exe` (`executableName`).
+
+### Configure identity in the repo
+
+```bash
+cd desktop/electron
+copy store-identity.example.json store-identity.json
+```
+
+Edit `store-identity.json` with the three Partner Center values. Keep `displayName` as `VPhoneSoft` and `applicationId` as `VPhoneSoft` unless Partner Center requires otherwise.  
+`store-identity.json` is gitignored.
+
+### Build Store upload package
+
+```bash
+cd desktop/electron
+pnpm run dist:store
+# same as: pnpm run dist:appx
+```
+
+Output (upload this file in Partner Center → Packages):
+
+- `desktop/electron/release/_pack-<version>/VPhone-<version>.appx`
+- Script also prints the full path when the build succeeds.
+
+Notes:
+
+- Do **not** set `CSC_LINK` for Store builds — Microsoft re-signs on submission. The script clears local signing env vars.
+- To **install/test AppX on this PC**, use `pnpm run dist:appx:sideload` (signed with `CN=VPhone Dev Test`). Store packages will not sideload.
+- Do **not** drag the `__appx-x64` folder (only staging XML/mapping). Upload the `.appx` file.
+- If build fails with `Language '[en-US,vi-VN]'`, ensure `appx.languages` is a JSON array in `package.json` / `store-identity.json` (the store script writes this correctly).
+- Upload the generated `.appx` (or `.appxupload` if produced) in the Partner Center submission **Packages** step.
+- Store listing still needs screenshots, description, **privacy policy URL**, age rating, pricing/availability, and a justification for `runFullTrust` (Electron).
+- Privacy policy draft (VI+EN): `docs/privacy/privacy.html` and `docs/privacy/privacy.txt`. Host the HTML on HTTPS (e.g. GitHub Pages) and paste that URL into Partner Center.
+
+### After first publish
+
+- Prefer Store updates over a separate private auto-updater to avoid conflicting update channels.
+- Bump version via the normal `set:version:build` flow before each `dist:store`.
 
 Sensitive config packaging note:
 

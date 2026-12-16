@@ -19,9 +19,9 @@ export const PHONE_CONFIG_DEFAULTS = Object.freeze({
   MaxDidLength: 24
 });
 
-/** Fixed floating/inline panel size — matches UI phoneFrame250. */
+/** Fixed floating/inline panel size — matches UI phoneFrame250 shell. */
 export const PHONE_UI_FRAME_SIZE = Object.freeze({
-  width: "250px",
+  width: "280px",
   height: "457px"
 });
 

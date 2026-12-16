@@ -1,8 +1,9 @@
 {
   "name": "vphone",
-  "version": "26.12.2",
+  "version": "26.12.14903",
   "private": true,
-  "description": "VPhone - VoIP softphone application",
+  "description": "VPhoneSoft - VoIP softphone application",
+  "author": "VPhoneSoft",
   "main": "main.js",
   "scripts": {
     "set:version:build": "node scripts/set-build-version.cjs",
@@ -10,10 +11,17 @@
     "start": "pnpm run build:desktop && electron .",
     "test:register": "node scripts/register-smoke.cjs",
     "package": "pnpm run set:version:build && pnpm run build:desktop && electron-builder --win --dir && node scripts/finalize-dir-portable.cjs",
+    "package:dev-signed": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-dev-signed.ps1",
+    "dist:appx:sideload": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-appx-sideload.ps1",
+    "cert:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-dev-cert.ps1",
+    "cert:trust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/trust-dev-cert.ps1",
     "dist": "pnpm run package",
     "dist:win": "pnpm run package",
     "dist:portable": "pnpm run package",
     "dist:nsis": "pnpm run set:version:build && pnpm run build:desktop && electron-builder --win nsis && node scripts/finalize-dir-portable.cjs --nsis",
+    "dist:appx": "node scripts/build-store-package.cjs --target=appx",
+    "dist:msix": "node scripts/build-store-package.cjs --target=msix",
+    "dist:store": "node scripts/build-store-package.cjs --target=appx",
     "dist:mac": "pnpm run set:version:build && pnpm run build:desktop && electron-builder --mac"
   },
   "vphone": {
@@ -23,9 +31,9 @@
     ],
     "desktop": {
       "mount": {
-        "width": "270px",
+        "width": "280px",
         "height": "457px",
-        "title": "VPhone",
+        "title": "VPhoneSoft",
         "showStatus": false,
         "windowIcon": "icons/win/icon.ico",
         "trayIcon": "icons/win/icon.ico"
@@ -39,16 +47,16 @@
   },
   "build": {
     "appId": "com.vphone.softphone",
-    "productName": "VPhone",
+    "productName": "VPhoneSoft",
     "executableName": "VPhone",
-    "copyright": "Copyright © 2026 VPhone",
+    "copyright": "Copyright © 2026 VPhoneSoft",
     "asar": true,
     "npmRebuild": false,
     "buildDependenciesFromSource": false,
     "afterPack": "scripts/after-pack.cjs",
     "afterSign": "scripts/after-sign.cjs",
     "directories": {
-      "output": "release/_pack-26.12.02.1036",
+      "output": "release/_pack-26.12.14903.0",
       "buildResources": "build"
     },
     "icon": "icon.ico",
@@ -84,10 +92,22 @@
       ],
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "artifactName": "VPhone-Setup-26.12.02.1036.${ext}"
+      "artifactName": "VPhone-Setup-26.12.14903.0.${ext}"
     },
     "portable": {
-      "artifactName": "VPhone-26.12.02.1036-win"
+      "artifactName": "VPhone-26.12.14903.0-win"
+    },
+    "appx": {
+      "applicationId": "VPhoneSoft",
+      "displayName": "VPhoneSoft",
+      "identityName": "Hungmv.VPhoneSoft",
+      "publisher": "CN=C6F24B68-94FC-4E4B-9D58-1A52AF6860E9",
+      "publisherDisplayName": "Hungmv",
+      "languages": [
+        "en-US",
+        "vi-VN"
+      ],
+      "setBuildNumber": true
     },
     "asarUnpack": [
       "icons/**",
@@ -118,13 +138,16 @@
     "extraMetadata": {
       "main": "main.js"
     },
-    "artifactName": "VPhone-26.12.02.1036.${ext}"
+    "artifactName": "VPhone-26.12.14903.0.${ext}",
+    "buildVersion": "26.12.14903.0",
+    "buildNumber": "0"
   },
   "devDependencies": {
     "electron": "^41.2.1",
     "electron-builder": "^26.0.12",
     "esbuild": "^0.25.12",
     "playwright": "^1.60.0",
+    "pngjs": "^7.0.0",
     "resedit": "^3.1.0"
   },
   "pnpm": {

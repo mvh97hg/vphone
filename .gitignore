@@ -12,6 +12,11 @@ Thumbs.db
 .playwright-mcp/
 .env
 .certs/
+desktop/electron/certs/*.pfx
+desktop/electron/certs/*.p12
+desktop/electron/store-identity.json
+*.pfx
+*.p12
 _tmp_*
 *.tmp
 *.temp

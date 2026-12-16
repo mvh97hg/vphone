@@ -8,20 +8,21 @@ function pad2(value) {
   return String(value).padStart(2, "0");
 }
 
-function buildVersion(now) {
-  const year = pad2(now.getFullYear() % 100);
-  const month = pad2(now.getMonth() + 1);
-  const day = pad2(now.getDate());
-  const hour = pad2(now.getHours());
-  const minute = pad2(now.getMinutes());
-  return `${year}.${month}.${day}.${hour}${minute}`;
-}
-
 function buildSemver(now) {
   const year = now.getFullYear() % 100;
   const month = now.getMonth() + 1;
-  const day = now.getDate();
-  return `${year}.${month}.${day}`;
+  // Pack day + HH:mm into Build (<= 63439 < 65535) so each minute is unique
+  // while keeping Revision=0 (required by Microsoft Store Partner Center).
+  const build = now.getDate() * 2000 + now.getHours() * 60 + now.getMinutes();
+  return `${year}.${month}.${build}`;
+}
+
+function buildRevision() {
+  return "0";
+}
+
+function buildVersion(now) {
+  return `${buildSemver(now)}.${buildRevision()}`;
 }
 
 function main() {
@@ -30,9 +31,14 @@ function main() {
   const now = new Date();
   const displayVersion = buildVersion(now);
   const semverVersion = buildSemver(now);
+  const revision = buildRevision(now);
 
   pkg.version = semverVersion;
   pkg.build = pkg.build || {};
+  pkg.build.buildNumber = revision;
+  pkg.build.buildVersion = `${semverVersion}.${revision}`;
+  pkg.build.appx = pkg.build.appx || {};
+  pkg.build.appx.setBuildNumber = true;
   // Unique staging under release/ per build (no separate dist/).
   // finalize renames win-unpacked -> release/VPhone-<ver>-win.
   pkg.build.directories = pkg.build.directories || {};
@@ -46,7 +52,7 @@ function main() {
   pkg.build.portable.artifactName = `VPhone-${displayVersion}-win`;
 
   fs.writeFileSync(packageJsonPath, `${JSON.stringify(pkg, null, 2)}\n`, "utf8");
-  console.log(`[set-build-version] app version: ${semverVersion}`);
+  console.log(`[set-build-version] app version: ${semverVersion}.${revision}`);
   console.log(`[set-build-version] artifact version: ${displayVersion}`);
   console.log(
     `[set-build-version] pack staging: ${pkg.build.directories.output}`

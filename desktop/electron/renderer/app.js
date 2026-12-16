@@ -1,3 +1,4 @@
+globalThis.__VPhoneLangPacks = globalThis.__VPhoneLangPacks || {"en":{"dialpad":"Dialpad","recents":"Recents","contacts":"Contacts","create_group":"Create Group","add_contact":"Add Contact","add_someone":"Add Someone","find_someone":"Find someone...","refresh_registration":"Refresh Registration","configure_extension":"Configure Extension","mobile_phone_title":"Phone","mobile_tab_dialpad":"Dialpad","mobile_tab_recents":"Recents","mobile_tab_contacts":"Contacts","mobile_no_recents":"No recent calls","auto_answer":"Auto Answer","do_no_disturb":"Do Not Disturb","call_waiting":"Call Waiting","record_all_calls":"Record All Calls","extension_number":"Extension Number","email":"Email","mobile":"Mobile","alternative_contact":"Alternate Contact","full_name":"Full Name","eg_full_name":"eg: Keyla James","title_description":"Title / Description","eg_general_manager":"eg: General Manager","internal_subscribe_extension":"Subscribe Extension (Internal)","eg_internal_subscribe_extension":"eg: 100 or john","mobile_number":"Mobile Number","eg_mobile_number":"eg: +44 123-456 7890","eg_email":"eg: Keyla.James@innovateasterisk.com","contact_number_1":"Contact Number 1","eg_contact_number_1":"eg: +1 234 567 8901","contact_number_2":"Contact Number 2","eg_contact_number_2":"eg: +441234567890","add":"Add","cancel":"Cancel","save":"Save","reload_required":"Reload Required","alert_settings":"In order to apply these settings, the page must reload, OK?","account":"Account","audio_video":"Audio & Video","call_features":"Calls","enable_video_calling":"Video calling","enable_transfer":"Call transfer","enable_conference":"Conference","appearance":"Appearance","notifications":"Notifications","asterisk_server_address":"Server","eg_asterisk_server_address":"eg: ws.innovateasterisk.com","websocket_port":"Port","eg_websocket_port":"eg: 4443","websocket_path":"Path","eg_websocket_path":"/ws","sip_domain":"Domain","eg_sip_domain":"eg: innovateasterisk.com","sip_username":"Username","eg_sip_username":"eg: webrtc","sip_password":"Password","eg_sip_password":"eg: 1234","speaker":"Speaker","microphone":"Microphone","camera":"Camera","frame_rate":"Frame Rate (per second)","quality":"Quality","image_orientation":"Image Orientation","image_orientation_normal":"Normal","image_orientation_mirror":"Mirror","aspect_ratio":"Aspect Ratio","preview":"Preview","ringtone":"Ringtone","ring_device":"Ring Device","auto_gain_control":"Auto Gain Control","echo_cancellation":"Echo Cancellation","noise_suppression":"Noise Suppression","enable_onscreen_notifications":"Enabled Onscreen Notifications","alert_notification_permission":"You need to accept the permission request to allow Notifications","permission":"Permission","error":"Error","alert_media_devices":"MediaDevices was null -  Check if your connection is secure (HTTPS)","alert_error_user_media":"Error getting User Media.","alert_file_size":"The file is bigger than 50MB, you cannot upload this file","alert_single_file":"Select a single file","alert_not_found":"This item was not found","edit":"Edit","welcome":"Welcome","accept":"Accept","registered":"Registered","registration_failed":"Registration Failed","unregistered":"Unregistered, bye!","connected_to_web_socket":"Connected to Web Socket!","disconnected_from_web_socket":"Disconnected from Web Socket!","web_socket_error":"Web Socket Error","connecting_to_web_socket":"Connecting to Web Socket...","error_connecting_web_socket":"Error connecting to the server on the WebSocket port","sending_registration":"Sending Registration...","unsubscribing":"Unsubscribing...","disconnecting":"Disconnecting...","incoming_call":"Incoming Call","incoming_call_from":"Incoming call from:","answer_call":"Answer Call","answer_call_with_video":"Answer Call with Video","reject_call":"Reject Call","call_failed":"Call Failed","alert_no_microphone":"Sorry, you don't have any Microphone connected to this computer. You cannot receive calls.","call_in_progress":"Call in Progress!","call_rejected":"Call Rejected","call_noanswer":"No Answer","call_busy":"Busy","trying":"Trying...","ringing":"Ringing...","call_cancelled":"Call Cancelled","call_ended":"Call ended, bye!","yes":"Yes","no":"No","receive_kilobits_per_second":"Receive Kilobits per second","receive_packets_per_second":"Receive Packets per second","receive_packet_loss":"Receive Packet Loss","receive_jitter":"Receive Jitter","receive_audio_levels":"Receive Audio Levels","send_kilobits_per_second":"Send Kilobits Per Second","send_packets_per_second":"Send Packets Per Second","state_not_online":"Not online","state_ready":"Ready","state_on_the_phone":"On the phone","state_ringing":"Ringing","state_on_hold":"On hold","state_unavailable":"Unavailable","state_unknown":"Unknown","alert_empty_text_message":"Please enter something into the text box provided and click send","no_message":"No Message","message_from":"Message from","starting_video_call":"Starting Video Call...","call_extension":"Call Extension","call_mobile":"Call Mobile","call_number":"Call Number","call_group":"Call Group","starting_audio_call":"Starting Audio Call...","call_recording_started":"Call Recording Started","call_recording_stopped":"Call Recording Stopped","confirm_stop_recording":"Are you sure you want to stop recording this call?","stop_recording":"Stop Recording?","width":"Width","height":"Height","extension":"Extension","call_blind_transfered":"Call Blind Transferred","connecting":"Connecting...","attended_transfer_call_started":"Attended Transfer Call Started...","attended_transfer_call_cancelled":"Attended Transfer Call Cancelled","attended_transfer_complete_accepted":"Attended Transfer Complete (Accepted)","attended_transfer_complete":"Attended Transfer complete","attended_transfer_call_ended":"Attended Transfer Call Ended","attended_transfer_call_rejected":"Attended Transfer Call Rejected","attended_transfer_call_terminated":"Attended Transfer Call Terminated","conference_call_started":"Conference Call Started...","conference_call_cancelled":"Conference Call Cancelled","conference_call_in_progress":"Conference Call In Progress","conference_call_ended":"Conference Call Ended","conference_call_rejected":"Conference Call Rejected","conference_call_terminated":"Conference Call Terminated","null_session":"Session Error, Null","call_on_hold":"Call on Hold","send_dtmf":"Sent DTMF","switching_video_source":"Switching video source","switching_to_canvas":"Switching to canvas","switching_to_shared_video":"Switching to Shared Video","switching_to_shared_screen":"Switching to Shared Screen","video_disabled":"Video Disabled","line":"Line","back":"Back","audio_call":"Audio Call","video_call":"Video Call","find_something":"Find Something","remove":"Remove","present":"Present","scratchpad":"Scratchpad","screen":"Screen","video":"Video","blank":"Blank","show_key_pad":"Show Key Pad","mute":"Mute","unmute":"Unmute","start_call_recording":"Start Call Recording","stop_call_recording":"Stop Call Recording","transfer_call":"Transfer Call","cancel_transfer":"Cancel Transfer","conference_call":"Conference Call","cancel_conference":"Cancel Conference","hold_call":"Hold Call","resume_call":"Resume Call","end_call":"End Call","search_or_enter_number":"Search or enter number","blind_transfer":"Transfer call","attended_transfer":"Attended Transfer","complete_transfer":"Complete Transfer","end_transfer_call":"End Transfer Call","call":"Call","cancel_call":"Cancel Call","join_conference_call":"Join Conference Call","end_conference_call":"End Conference Call","microphone_levels":"Microphone Levels","speaker_levels":"Speaker Levels","send_statistics":"Send Statistics","receive_statistics":"Receive Statistics","find_something_in_the_message_stream":"Find something in the message stream...","type_your_message_here":"Type your message here...","menu":"Menu","confirm_remove_buddy":"This buddy will be removed from your list. Confirm remove?","remove_buddy":"Remove Buddy","read_more":"Read More","started":"Started","stopped":"Stopped","recording_duration":"Recording Duration","a_video_call":"a video call","an_audio_call":"an audio call","you_tried_to_make":"You tried to make","you_made":"You made","and_spoke_for":"and spoke for","you_missed_a_call":"You missed a call","you_received":"You received","second_single":"second","seconds_plural":"seconds","minute_single":"minute","minutes_plural":"minutes","hour_single":"hour","hours_plural":"hours","bytes":"Bytes","kb":"KB","mb":"MB","gb":"GB","tb":"TB","pb":"PB","eb":"EB","zb":"ZB","yb":"YB","call_on_mute":"Call on Mute","call_off_mute":"Call off Mute","tag_call":"Tag Call","clear_flag":"Clear Flag","flag_call":"Flag Call","edit_comment":"Edit Comment","copy_message":"Copy Message","quote_message":"Quote Message","select_expression":"Select Expression","dictate_message":"Dictate Message","alert_speech_recognition":"Your browser does not support this function, sorry","speech_recognition":"Speech Recognition","im_listening":"I'm listening...","msg_silence_detection":"You were quiet for a while so voice recognition turned itself off.","msg_no_speech":"No speech was detected. Try again.","loading":"Loading...","select_video":"Select Video","ok":"OK","device_settings":"Device Settings","call_stats":"Call Stats","you_received_a_call_from":"You received a call from","you_made_a_call_to":"You made a call to","you_answered_after":"You answered after","they_answered_after":"They answered after","with_video":"with video","you_started_a_blind_transfer_to":"You started a blind transfer to","you_started_an_attended_transfer_to":"You started an attended transfer to","the_call_was_completed":"The call was completed.","the_call_was_not_completed":"The call was not completed.","you_put_the_call_on_mute":"You put the call on mute.","you_took_the_call_off_mute":"You took the call off mute.","you_put_the_call_on_hold":"You put the call on hold.","you_took_the_call_off_hold":"You took the call off hold.","you_ended_the_call":"You ended the call.","they_ended_the_call":"They ended the call.","call_is_being_recorded":"Call is being recorded.","now_stopped":"Now Stopped","you_started_a_conference_call_to":"You started a conference call to","show_call_detail_record":"Show Call Detail Record","call_detail_record":"Call Detail Record","call_direction":"Call Direction","call_date_and_time":"Call Date & Time","ring_time":"Ring Time","talk_time":"Talk Time","call_duration":"Call Duration","flagged":"Flagged","call_tags":"Call Tags","call_notes":"Call Notes","activity_timeline":"Activity Timeline","call_recordings":"Call Recordings","save_as":"Save As","right_click_and_select_save_link_as":"Right click and select Save Link As","send":"Send","set_status":"Set Status","default_status":"(No Status)","is_typing":"is typing","chat_engine":"Chat Engine","xmpp_server_address":"Secure XMPP Server (TLS)","eg_xmpp_server_address":"eg: xmpp.innovateasterisk.com","allow_calls_on_dnd":"Allow calls during Do Not Disturb","basic_extension":"Basic Extension","extension_including_xmpp":"Extension including Message Exchange","addressbook_contact":"Address Book Contact","subscribe_to_dev_state":"Subscribe to Device State Notifications","default_video_src":"Default","subscribe_voicemail":"Subscribe to VoiceMail (MWI)","voicemail_did":"VoiceMail Management Number","filter_and_sort":"Filter and Sort","sort_type":"Type (then Last Activity)","sort_type_cex":"Contacts, SIP then XMPP","sort_type_cxe":"Contacts, XMPP then SIP","sort_type_xec":"XMPP, SIP then Contacts","sort_type_xce":"XMPP, Contacts then SIP","sort_type_exc":"SIP, XMPP then Contacts","sort_type_ecx":"SIP, Contacts then XMPP","sort_exten":"Extension or Number (then Last Activity)","sort_alpha":"Alphabetically (then Last Activity)","sort_activity":"Only Last Activity","sort_auto_delete_at_end":"Show Auto Delete at the end","sort_auto_delete_hide":"Hide Auto Delete Buddies","sort_show_exten_num":"Show Extension Numbers","sort_no_showing":"Not showing {0} Auto Delete buddies","delete_buddy":"Delete","delete_duddy_data":"Delete History","pin_to_top":"Pinned","voice_mail":"VoiceMail","you_have_new_voice_mail":"You have {0} new VoiceMail messages.","new_voice_mail":"New VoiceMail Message","settings_menu":"Settings","optional":"optional","required_fields_message":"Please fill all required fields (*).","clear_extension_config":"Clear Config","confirm_clear_extension_config":"Clear all saved extension configuration?","confirm_reset_settings":"Reset all settings to default values?","delete_recent":"Delete Recent","confirm_delete_recent":"Delete this recent call history?","confirm_delete_recent_group":"Delete these call logs?","confirm_delete_contacts":"Delete all contacts?","add_contact_action":"Add contact","delete_call_log":"Delete this log","extension_short":"Ext","copy_number":"Copy","number_copied":"Number copied","confirm_delete_contact":"Delete this contact?","contact_menu":"Contact menu"},"vi":{"dialpad":"Bàn phím","recents":"Gần đây","contacts":"Danh bạ","create_group":"Tạo nhóm","add_contact":"Thêm danh bạ","add_someone":"Thêm người","find_someone":"Tìm người...","refresh_registration":"Làm mới đăng ký","configure_extension":"Cấu hình máy lẻ","mobile_phone_title":"Điện thoại","mobile_tab_dialpad":"Bàn phím","mobile_tab_recents":"Gần đây","mobile_tab_contacts":"Danh bạ","mobile_no_recents":"Không có cuộc gọi gần đây","auto_answer":"Tự động trả lời","do_no_disturb":"Không làm phiền","call_waiting":"Chờ cuộc gọi","record_all_calls":"Ghi âm tất cả cuộc gọi","extension_number":"Số máy lẻ","email":"Email","mobile":"Di động","alternative_contact":"Liên hệ thay thế","full_name":"Họ và tên","eg_full_name":"vd: Nguyễn Văn A","title_description":"Chức danh / Mô tả","eg_general_manager":"vd: Giám đốc","internal_subscribe_extension":"Theo dõi máy lẻ (nội bộ)","eg_internal_subscribe_extension":"vd: 100 hoặc john","mobile_number":"Số di động","eg_mobile_number":"vd: +84 123-456-789","eg_email":"vd: hoang@example.com","contact_number_1":"Số điện thoại","eg_contact_number_1":"vd: +84 234 567 8901","contact_number_2":"Số liên hệ 2","eg_contact_number_2":"vd: +841234567890","add":"Thêm","cancel":"Hủy","save":"Lưu","reload_required":"Cần tải lại","alert_settings":"Để áp dụng các cài đặt này, trang cần tải lại, đồng ý không?","account":"Tài khoản","audio_video":"Âm thanh & Video","call_features":"Cuộc gọi","enable_video_calling":"Gọi video","enable_transfer":"Chuyển cuộc gọi","enable_conference":"Hội nghị","appearance":"Giao diện","notifications":"Thông báo","asterisk_server_address":"Máy chủ","eg_asterisk_server_address":"vd: ws.example.com","websocket_port":"Cổng","eg_websocket_port":"vd: 4443","websocket_path":"Đường dẫn","eg_websocket_path":"/ws","sip_domain":"Tên miền","eg_sip_domain":"vd: example.com","sip_username":"Tên người dùng","eg_sip_username":"vd: webrtc","sip_password":"Mật khẩu","eg_sip_password":"vd: 1234","speaker":"Loa","microphone":"Micro","camera":"Camera","frame_rate":"Tốc độ khung hình (mỗi giây)","quality":"Chất lượng","image_orientation":"Hướng ảnh","image_orientation_normal":"Bình thường","image_orientation_mirror":"Lật gương","aspect_ratio":"Tỷ lệ khung hình","preview":"Xem trước","ringtone":"Nhạc chuông","ring_device":"Thiết bị đổ chuông","auto_gain_control":"Tự động tăng âm","echo_cancellation":"Khử tiếng vang","noise_suppression":"Giảm nhiễu","enable_onscreen_notifications":"Bật thông báo trên màn hình","alert_notification_permission":"Bạn cần chấp nhận yêu cầu cấp quyền để nhận thông báo","permission":"Quyền","error":"Lỗi","alert_media_devices":"MediaDevices là null - hãy kiểm tra kết nối bảo mật (HTTPS)","alert_error_user_media":"Lỗi khi lấy dữ liệu phương tiện từ người dùng.","alert_file_size":"Tệp lớn hơn 50MB, bạn không thể tải tệp này lên","alert_single_file":"Hãy chọn một tệp duy nhất","alert_not_found":"Không tìm thấy mục này","edit":"Chỉnh sửa","welcome":"Chào mừng","accept":"Chấp nhận","registered":"Đã đăng ký","registration_failed":"Đăng ký thất bại","unregistered":"Đã hủy đăng ký, tạm biệt!","connected_to_web_socket":"Đã kết nối Web Socket!","disconnected_from_web_socket":"Đã ngắt kết nối Web Socket!","web_socket_error":"Lỗi Web Socket","connecting_to_web_socket":"Đang kết nối đến Web Socket...","error_connecting_web_socket":"Lỗi kết nối đến máy chủ qua cổng WebSocket","sending_registration":"Đang gửi đăng ký...","unsubscribing":"Đang hủy theo dõi...","disconnecting":"Đang ngắt kết nối...","incoming_call":"Cuộc gọi đến","incoming_call_from":"Cuộc gọi đến từ:","answer_call":"Trả lời cuộc gọi","answer_call_with_video":"Trả lời cuộc gọi bằng video","reject_call":"Từ chối cuộc gọi","call_failed":"Cuộc gọi thất bại","alert_no_microphone":"Xin lỗi, máy tính này không có micro. Bạn không thể nhận cuộc gọi.","call_in_progress":"Cuộc gọi đang diễn ra!","call_rejected":"Cuộc gọi bị từ chối","call_noanswer":"Không trả lời","call_busy":"Máy bận","trying":"Đang thử...","ringing":"Đang đổ chuông...","call_cancelled":"Cuộc gọi đã hủy","call_ended":"Cuộc gọi đã kết thúc, tạm biệt!","yes":"Có","no":"Không","receive_kilobits_per_second":"Kilobit nhận mỗi giây","receive_packets_per_second":"Gói nhận mỗi giây","receive_packet_loss":"Mất gói nhận","receive_jitter":"Độ dao động trễ nhận","receive_audio_levels":"Mức âm thanh nhận","send_kilobits_per_second":"Kilobit gửi mỗi giây","send_packets_per_second":"Gói gửi mỗi giây","state_not_online":"Không trực tuyến","state_ready":"Sẵn sàng","state_on_the_phone":"Đang gọi","state_ringing":"Đang đổ chuông","state_on_hold":"Đang giữ máy","state_unavailable":"Không khả dụng","state_unknown":"Không xác định","alert_empty_text_message":"Vui lòng nhập nội dung vào hộp văn bản và bấm gửi","no_message":"Không có tin nhắn","message_from":"Tin nhắn từ","starting_video_call":"Đang bắt đầu cuộc gọi video...","call_extension":"Gọi máy lẻ","call_mobile":"Gọi di động","call_number":"Gọi số","call_group":"Gọi nhóm","starting_audio_call":"Đang bắt đầu cuộc gọi thoại...","call_recording_started":"Đã bắt đầu ghi âm cuộc gọi","call_recording_stopped":"Đã dừng ghi âm cuộc gọi","confirm_stop_recording":"Bạn có chắc muốn dừng ghi âm cuộc gọi này không?","stop_recording":"Dừng ghi âm?","width":"Chiều rộng","height":"Chiều cao","extension":"Máy lẻ","call_blind_transfered":"Đã chuyển cuộc gọi nhanh","connecting":"Đang kết nối...","attended_transfer_call_started":"Đã bắt đầu cuộc gọi chuyển có giám sát...","attended_transfer_call_cancelled":"Đã hủy cuộc gọi chuyển có giám sát","attended_transfer_complete_accepted":"Hoàn tất chuyển có giám sát (Đã chấp nhận)","attended_transfer_complete":"Đã hoàn tất chuyển có giám sát","attended_transfer_call_ended":"Cuộc gọi chuyển có giám sát đã kết thúc","attended_transfer_call_rejected":"Cuộc gọi chuyển có giám sát bị từ chối","attended_transfer_call_terminated":"Cuộc gọi chuyển có giám sát đã chấm dứt","conference_call_started":"Đã bắt đầu cuộc gọi hội nghị...","conference_call_cancelled":"Đã hủy cuộc gọi hội nghị","conference_call_in_progress":"Cuộc gọi hội nghị đang diễn ra","conference_call_ended":"Cuộc gọi hội nghị đã kết thúc","conference_call_rejected":"Cuộc gọi hội nghị bị từ chối","conference_call_terminated":"Cuộc gọi hội nghị đã chấm dứt","null_session":"Lỗi phiên, null","call_on_hold":"Cuộc gọi đang giữ","send_dtmf":"Gửi tín hiệu DTMF","switching_video_source":"Đang chuyển nguồn video","switching_to_canvas":"Đang chuyển sang canvas","switching_to_shared_video":"Đang chuyển sang video chia sẻ","switching_to_shared_screen":"Đang chuyển sang màn hình chia sẻ","video_disabled":"Video đã tắt","line":"Đường dây","back":"Quay lại","audio_call":"Cuộc gọi thoại","video_call":"Cuộc gọi video","find_something":"Tìm kiếm","remove":"Xóa","present":"Trình bày","scratchpad":"Ghi chú nhanh","screen":"Màn hình","video":"Video","blank":"Trống","show_key_pad":"Hiện bàn phím","mute":"Tắt tiếng","unmute":"Bật tiếng","start_call_recording":"Bắt đầu ghi âm cuộc gọi","stop_call_recording":"Dừng ghi âm cuộc gọi","transfer_call":"Chuyển cuộc gọi","cancel_transfer":"Hủy chuyển cuộc gọi","conference_call":"Cuộc gọi hội nghị","cancel_conference":"Hủy hội nghị","hold_call":"Giữ cuộc gọi","resume_call":"Tiếp tục cuộc gọi","end_call":"Kết thúc cuộc gọi","search_or_enter_number":"Tìm hoặc nhập số","blind_transfer":"Chuyển cuộc gọi","attended_transfer":"Chuyển có trao đổi","complete_transfer":"Hoàn tất chuyển","end_transfer_call":"Kết thúc cuộc gọi chuyển","call":"Gọi","cancel_call":"Hủy cuộc gọi","join_conference_call":"Tham gia cuộc gọi hội nghị","end_conference_call":"Kết thúc cuộc gọi hội nghị","microphone_levels":"Mức micro","speaker_levels":"Mức loa","send_statistics":"Thống kê gửi","receive_statistics":"Thống kê nhận","find_something_in_the_message_stream":"Tìm trong luồng tin nhắn...","type_your_message_here":"Nhập tin nhắn tại đây...","menu":"Menu","confirm_remove_buddy":"Liên hệ này sẽ bị xóa khỏi danh sách. Xác nhận xóa?","remove_buddy":"Xóa liên hệ","read_more":"Xem thêm","started":"Đã bắt đầu","stopped":"Đã dừng","recording_duration":"Thời lượng ghi âm","a_video_call":"một cuộc gọi video","an_audio_call":"một cuộc gọi thoại","you_tried_to_make":"Bạn đã thử thực hiện","you_made":"Bạn đã thực hiện","and_spoke_for":"và đã nói chuyện trong","you_missed_a_call":"Cuộc gọi nhỡ","you_received":"Bạn đã nhận","second_single":"giây","seconds_plural":"giây","minute_single":"phút","minutes_plural":"phút","hour_single":"giờ","hours_plural":"giờ","bytes":"Byte","kb":"KB","mb":"MB","gb":"GB","tb":"TB","pb":"PB","eb":"EB","zb":"ZB","yb":"YB","call_on_mute":"Cuộc gọi đang tắt tiếng","call_off_mute":"Cuộc gọi đã bật tiếng","tag_call":"Gắn thẻ cuộc gọi","clear_flag":"Xóa cờ","flag_call":"Đánh dấu cuộc gọi","edit_comment":"Sửa bình luận","copy_message":"Sao chép tin nhắn","quote_message":"Trích dẫn tin nhắn","select_expression":"Chọn biểu cảm","dictate_message":"Nhập tin nhắn bằng giọng nói","alert_speech_recognition":"Trình duyệt của bạn không hỗ trợ chức năng này","speech_recognition":"Nhận diện giọng nói","im_listening":"Tôi đang lắng nghe...","msg_silence_detection":"Bạn im lặng một lúc nên nhận diện giọng nói đã tự tắt.","msg_no_speech":"Không phát hiện giọng nói. Vui lòng thử lại.","loading":"Đang tải...","select_video":"Chọn video","ok":"OK","device_settings":"Cài đặt thiết bị","call_stats":"Thống kê cuộc gọi","you_received_a_call_from":"Bạn đã nhận cuộc gọi từ","you_made_a_call_to":"Bạn đã gọi đến","you_answered_after":"Bạn đã trả lời sau","they_answered_after":"Họ đã trả lời sau","with_video":"kèm video","you_started_a_blind_transfer_to":"Bạn đã bắt đầu chuyển nhanh đến","you_started_an_attended_transfer_to":"Bạn đã bắt đầu chuyển có giám sát đến","the_call_was_completed":"Cuộc gọi đã hoàn tất.","the_call_was_not_completed":"Cuộc gọi chưa hoàn tất.","you_put_the_call_on_mute":"Bạn đã tắt tiếng cuộc gọi.","you_took_the_call_off_mute":"Bạn đã bật tiếng cuộc gọi.","you_put_the_call_on_hold":"Bạn đã giữ cuộc gọi.","you_took_the_call_off_hold":"Bạn đã tiếp tục cuộc gọi.","you_ended_the_call":"Bạn đã kết thúc cuộc gọi.","they_ended_the_call":"Họ đã kết thúc cuộc gọi.","call_is_being_recorded":"Cuộc gọi đang được ghi âm.","now_stopped":"Đã dừng","you_started_a_conference_call_to":"Bạn đã bắt đầu cuộc gọi hội nghị tới","show_call_detail_record":"Hiển thị bản ghi chi tiết cuộc gọi","call_detail_record":"Bản ghi chi tiết cuộc gọi","call_direction":"Hướng cuộc gọi","call_date_and_time":"Ngày & giờ cuộc gọi","ring_time":"Thời gian đổ chuông","talk_time":"Thời gian đàm thoại","call_duration":"Thời lượng cuộc gọi","flagged":"Đã gắn cờ","call_tags":"Thẻ cuộc gọi","call_notes":"Ghi chú cuộc gọi","activity_timeline":"Dòng thời gian hoạt động","call_recordings":"Bản ghi cuộc gọi","save_as":"Lưu thành","right_click_and_select_save_link_as":"Nhấp chuột phải và chọn Lưu liên kết thành","send":"Gửi","set_status":"Đặt trạng thái","default_status":"(Không có trạng thái)","is_typing":"đang nhập","chat_engine":"Hệ thống chat","xmpp_server_address":"Máy chủ XMPP bảo mật (TLS)","eg_xmpp_server_address":"vd: xmpp.example.com","allow_calls_on_dnd":"Cho phép gọi khi bật Không làm phiền","basic_extension":"Máy lẻ cơ bản","extension_including_xmpp":"Máy lẻ có kèm nhắn tin","addressbook_contact":"Liên hệ trong danh bạ","subscribe_to_dev_state":"Theo dõi thông báo trạng thái thiết bị","default_video_src":"Mặc định","subscribe_voicemail":"Theo dõi thư thoại (MWI)","voicemail_did":"Số quản lý thư thoại","filter_and_sort":"Lọc và sắp xếp","sort_type":"Loại (sau đó theo hoạt động gần nhất)","sort_type_cex":"Danh bạ, SIP rồi XMPP","sort_type_cxe":"Danh bạ, XMPP rồi SIP","sort_type_xec":"XMPP, SIP rồi Danh bạ","sort_type_xce":"XMPP, Danh bạ rồi SIP","sort_type_exc":"SIP, XMPP rồi Danh bạ","sort_type_ecx":"SIP, Danh bạ rồi XMPP","sort_exten":"Máy lẻ hoặc số (sau đó theo hoạt động)","sort_alpha":"Theo bảng chữ cái (sau đó theo hoạt động)","sort_activity":"Chỉ theo hoạt động gần nhất","sort_auto_delete_at_end":"Hiện liên hệ tự xóa ở cuối","sort_auto_delete_hide":"Ẩn liên hệ tự xóa","sort_show_exten_num":"Hiển thị số máy lẻ","sort_no_showing":"Không hiển thị {0} liên hệ tự xóa","delete_buddy":"Xóa","delete_duddy_data":"Xóa lịch sử","pin_to_top":"Ghim lên đầu","voice_mail":"Thư thoại","you_have_new_voice_mail":"Bạn có {0} thư thoại mới.","new_voice_mail":"Thư thoại mới","settings_menu":"Cài đặt","optional":"không bắt buộc","required_fields_message":"Vui lòng nhập đầy đủ các trường bắt buộc (*).","clear_extension_config":"Xóa cấu hình","confirm_clear_extension_config":"Xóa toàn bộ thông tin cấu hình máy lẻ đã lưu?","confirm_reset_settings":"Đặt lại toàn bộ cài đặt về mặc định?","delete":"Xóa","delete_recent":"Xóa lịch sử gọi","confirm_delete_recent":"Bạn có chắc muốn xóa lịch sử cuộc gọi này?","confirm_delete_recent_group":"Bạn có chắc muốn xóa các cuộc gọi này?","confirm_delete_contacts":"Bạn có chắc muốn xóa tất cả danh bạ?","add_contact_action":"Thêm danh bạ","delete_call_log":"Xóa log này","extension_short":"Máy nhánh","copy_number":"Sao chép","number_copied":"Đã sao chép số","confirm_delete_contact":"Xóa liên hệ này?","contact_menu":"Menu danh bạ"}};
 var __typeError = (msg) => {
   throw TypeError(msg);
 };
@@ -42,16 +43,13 @@ function sipAuthorizationOptions(rawPassword, rawType) {
 }
 
 // ../../src/version.js
-function pad2(value) {
-  return String(value).padStart(2, "0");
-}
 function formatBuildVersion(date = /* @__PURE__ */ new Date()) {
-  const yy = pad2(date.getFullYear() % 100);
-  const mm = pad2(date.getMonth() + 1);
-  const dd = pad2(date.getDate());
-  return `${yy}.${mm}.${dd}`;
+  const yy = date.getFullYear() % 100;
+  const mm = date.getMonth() + 1;
+  const build = date.getDate() * 2e3 + date.getHours() * 60 + date.getMinutes();
+  return `${yy}.${mm}.${build}.0`;
 }
-var VPHONE_BUILD_VERSION = true ? "26.12.02" : formatBuildVersion();
+var VPHONE_BUILD_VERSION = true ? "26.12.14903.0" : formatBuildVersion();
 function getSipUserAgentString(version = VPHONE_BUILD_VERSION) {
   const ver = String(version || formatBuildVersion()).trim() || formatBuildVersion();
   return `VPhone/${ver}`;
@@ -78,6 +76,29 @@ function sipCallerFromInvitation(invitation) {
   const displayName = identity?.displayName != null ? String(identity.displayName).trim() : "";
   const from = uri != null ? String(uri) : "";
   return { from, number, displayName };
+}
+function sdpOfferHasVideo(sdp) {
+  const text = String(sdp || "");
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^m=video\s+(\d+)\s+/i.exec(line.trim());
+    if (m && Number(m[1]) > 0) return true;
+  }
+  return false;
+}
+function extractInviteSdp(invitation) {
+  const candidates = [
+    invitation?.body,
+    invitation?.request?.body,
+    invitation?.incomingInviteRequest?.message?.body
+  ];
+  for (const raw of candidates) {
+    if (typeof raw === "string" && raw.trim()) return raw;
+    if (raw && typeof raw === "object") {
+      if (typeof raw.content === "string" && raw.content.trim()) return raw.content;
+      if (typeof raw.body === "string" && raw.body.trim()) return raw.body;
+    }
+  }
+  return "";
 }
 var SIPJS_FILENAME = "sip-0.21.2.min.js";
 function resolveBundledSipJsUrl() {
@@ -146,10 +167,27 @@ var MediaManager = class extends EventEmitter {
       videoinput: "",
       audiooutput: ""
     };
+    this.callDeviceIds = {
+      audioinput: "",
+      videoinput: "",
+      audiooutput: ""
+    };
     this.audioProcessing = {
       noiseSuppression: true,
       echoCancellation: true,
       autoGainControl: true
+    };
+  }
+  /** Active call device if set, else saved Settings preference. */
+  effectiveDeviceId(kind) {
+    const key = String(kind || "");
+    return this.callDeviceIds?.[key] || this.preferredDeviceIds?.[key] || "";
+  }
+  clearCallDeviceOverrides() {
+    this.callDeviceIds = {
+      audioinput: "",
+      videoinput: "",
+      audiooutput: ""
     };
   }
   setAudioProcessing(partial = {}) {
@@ -165,9 +203,96 @@ var MediaManager = class extends EventEmitter {
       echoCancellation: this.audioProcessing.echoCancellation !== false,
       autoGainControl: this.audioProcessing.autoGainControl !== false
     };
-    const micId = this.preferredDeviceIds.audioinput;
-    if (micId) audio.deviceId = { ideal: micId };
+    const micId = this.effectiveDeviceId("audioinput");
+    if (micId) audio.deviceId = { exact: micId };
     return audio;
+  }
+  getVideoConstraints(video = true) {
+    if (!video) return false;
+    const camId = this.effectiveDeviceId("videoinput");
+    if (video && typeof video === "object") {
+      if (camId && video.deviceId == null) {
+        return { ...video, deviceId: { exact: camId } };
+      }
+      return video;
+    }
+    if (camId) return { deviceId: { exact: camId } };
+    return true;
+  }
+  /**
+   * True when live tracks cover the requested audio/video kinds.
+   * Supersets are OK (A+V satisfies audio-only). Hold/re-INVITE often asks for
+   * audio-only; rejecting extra video used to open a new GUM and stop() the camera.
+   * Intentional camera drop belongs in ensureMediaAccess (stopLocalVideoTracks).
+   */
+  streamHasMediaKinds(stream, constraints) {
+    const wantAudio = !!constraints?.audio;
+    const wantVideo = !!constraints?.video;
+    const live = stream?.getTracks?.().filter((track) => track.readyState === "live") || [];
+    const hasAudio = live.some((track) => track.kind === "audio");
+    const hasVideo = live.some((track) => track.kind === "video");
+    return (!wantAudio || hasAudio) && (!wantVideo || hasVideo);
+  }
+  /**
+   * True when live tracks cover kinds and match preferred deviceIds when set.
+   * Used before opening a new GUM for the UI/call — not for SIP.js PC factory reuse
+   * (factory must reuse by kind or mute/flip desync from a second stream).
+   */
+  streamMatchesConstraints(stream, constraints) {
+    if (!this.streamHasMediaKinds(stream, constraints)) return false;
+    const live = stream?.getTracks?.().filter((track) => track.readyState === "live") || [];
+    const wantAudio = !!constraints?.audio;
+    const wantVideo = !!constraints?.video;
+    const preferredMic = this.effectiveDeviceId("audioinput");
+    if (wantAudio && preferredMic) {
+      const mic = live.find((track) => track.kind === "audio");
+      const id = mic?.getSettings?.()?.deviceId || "";
+      if (id && id !== preferredMic) return false;
+    }
+    const preferredCam = this.effectiveDeviceId("videoinput");
+    if (wantVideo && preferredCam) {
+      const cam = live.find((track) => track.kind === "video");
+      const id = cam?.getSettings?.()?.deviceId || "";
+      if (id && id !== preferredCam) return false;
+    }
+    return true;
+  }
+  /**
+   * After GUM, remember devices the browser actually opened.
+   * @param {MediaStream} stream
+   * @param {{ persist?: boolean }} [options] persist:false → call-only override (Settings unchanged)
+   */
+  syncPreferredFromStream(stream, options = {}) {
+    if (!stream?.getTracks) return;
+    const persist = options.persist !== false;
+    for (const track of stream.getTracks()) {
+      if (track.readyState !== "live") continue;
+      const id = track.getSettings?.()?.deviceId || "";
+      if (!id) continue;
+      if (track.kind === "audio") {
+        if (persist) this.preferredDeviceIds.audioinput = id;
+        else this.callDeviceIds.audioinput = id;
+      }
+      if (track.kind === "video") {
+        if (persist) this.preferredDeviceIds.videoinput = id;
+        else this.callDeviceIds.videoinput = id;
+      }
+    }
+  }
+  /** Stop and remove local video tracks; keep mic if present. */
+  stopLocalVideoTracks() {
+    if (!this.localStream?.getVideoTracks) return;
+    for (const track of this.localStream.getVideoTracks()) {
+      try {
+        this.localStream.removeTrack(track);
+      } catch {
+      }
+      try {
+        track.stop();
+      } catch {
+      }
+    }
+    this.emit("local-stream", this.localStream);
   }
   /**
    * Ensure mic/camera access before call/answer.
@@ -182,11 +307,40 @@ var MediaManager = class extends EventEmitter {
     if (this.localStream && !live.length) {
       this.localStream = null;
     }
-    const hasLiveAudio = live.some((track) => track.kind === "audio");
     const hasLiveVideo = live.some((track) => track.kind === "video");
-    if (this.localStream && (!wantAudio || hasLiveAudio) && (!wantVideo || hasLiveVideo)) {
+    if (this.localStream && !wantVideo && hasLiveVideo) {
+      this.stopLocalVideoTracks();
+    }
+    if (this.localStream && this.streamMatchesConstraints(this.localStream, normalized)) {
       this.emit("local-stream", this.localStream);
       return this.localStream;
+    }
+    const liveAfter = __privateMethod(this, _MediaManager_instances, liveTracks_fn).call(this);
+    const hasAudioAfter = liveAfter.some((track) => track.kind === "audio");
+    const hasVideoAfter = liveAfter.some((track) => track.kind === "video");
+    if (this.localStream && wantVideo && !hasVideoAfter && (!wantAudio || hasAudioAfter)) {
+      try {
+        const videoStream = await __privateMethod(this, _MediaManager_instances, getUserMediaWithTimeout_fn).call(this, {
+          audio: false,
+          video: normalized.video === false ? true : normalized.video
+        });
+        for (const track of videoStream.getVideoTracks()) {
+          this.localStream.addTrack(track);
+        }
+        for (const track of videoStream.getAudioTracks()) {
+          try {
+            track.stop();
+          } catch {
+          }
+        }
+        __privateMethod(this, _MediaManager_instances, wireTrackEnded_fn).call(this, this.localStream);
+        __privateMethod(this, _MediaManager_instances, assertStreamMatches_fn).call(this, this.localStream, { wantAudio, wantVideo });
+        this.currentConstraints = normalized;
+        this.emit("local-stream", this.localStream);
+        return this.localStream;
+      } catch {
+        this.stopLocalStream();
+      }
     }
     if (this.localStream) this.stopLocalStream();
     return this.getLocalStream(normalized);
@@ -199,7 +353,7 @@ var MediaManager = class extends EventEmitter {
     const liveTracks = __privateMethod(this, _MediaManager_instances, liveTracks_fn).call(this);
     const hasLiveAudio = liveTracks.some((track) => track.kind === "audio");
     const hasLiveVideo = liveTracks.some((track) => track.kind === "video");
-    if (this.localStream && (!wantAudio || hasLiveAudio) && (!wantVideo || hasLiveVideo)) {
+    if (this.localStream && this.streamMatchesConstraints(this.localStream, normalized)) {
       this.emit("local-stream", this.localStream);
       return this.localStream;
     }
@@ -207,17 +361,28 @@ var MediaManager = class extends EventEmitter {
     try {
       stream = await __privateMethod(this, _MediaManager_instances, getUserMediaWithTimeout_fn).call(this, normalized);
     } catch (err) {
-      const simple = { audio: !!wantAudio, video: !!wantVideo };
+      const softAudio = wantAudio ? this.preferredDeviceIds.audioinput ? {
+        noiseSuppression: this.audioProcessing.noiseSuppression !== false,
+        echoCancellation: this.audioProcessing.echoCancellation !== false,
+        autoGainControl: this.audioProcessing.autoGainControl !== false,
+        deviceId: { ideal: this.preferredDeviceIds.audioinput }
+      } : true : false;
+      const softVideo = wantVideo ? this.preferredDeviceIds.videoinput ? { deviceId: { ideal: this.preferredDeviceIds.videoinput } } : true : false;
       try {
-        stream = await __privateMethod(this, _MediaManager_instances, getUserMediaWithTimeout_fn).call(this, simple);
-      } catch (retryErr) {
-        const name = String(retryErr?.name || err?.name || "NotAllowedError");
-        const message = String(retryErr?.message || err?.message || "Microphone permission required");
-        throw __privateMethod(this, _MediaManager_instances, mediaAccessError_fn).call(this, message, name);
+        stream = await __privateMethod(this, _MediaManager_instances, getUserMediaWithTimeout_fn).call(this, { audio: softAudio, video: softVideo });
+      } catch (idealErr) {
+        try {
+          stream = await __privateMethod(this, _MediaManager_instances, getUserMediaWithTimeout_fn).call(this, { audio: !!wantAudio, video: !!wantVideo });
+        } catch (retryErr) {
+          const name = String(retryErr?.name || idealErr?.name || err?.name || "NotAllowedError");
+          const message = String(retryErr?.message || idealErr?.message || err?.message || "Microphone permission required");
+          throw __privateMethod(this, _MediaManager_instances, mediaAccessError_fn).call(this, message, name);
+        }
       }
     }
     __privateMethod(this, _MediaManager_instances, assertStreamMatches_fn).call(this, stream, { wantAudio, wantVideo });
     this.localStream = stream;
+    this.syncPreferredFromStream(stream);
     __privateMethod(this, _MediaManager_instances, wireTrackEnded_fn).call(this, this.localStream);
     this.emit("local-stream", this.localStream);
     return this.localStream;
@@ -234,38 +399,137 @@ var MediaManager = class extends EventEmitter {
     this.emit("local-stream-stopped", this.localStream);
     this.localStream = null;
   }
-  async switchDevice(kind, deviceId) {
+  async switchDevice(kind, deviceId, options = {}) {
     if (!kind || !deviceId) throw new Error("kind and deviceId are required");
+    const persist = options.persist !== false;
     const normalizedKind = String(kind).toLowerCase();
     const mediaKind = normalizedKind === "audio" ? "audioinput" : normalizedKind === "video" ? "videoinput" : normalizedKind;
     if (mediaKind !== "audioinput" && mediaKind !== "videoinput" && mediaKind !== "audiooutput") {
       throw new Error(`Unsupported device kind: ${kind}`);
     }
-    this.preferredDeviceIds[mediaKind] = deviceId;
-    if (!this.localStream || mediaKind === "audiooutput") {
-      this.emit("device-switch-requested", { kind: mediaKind, deviceId });
-      return { kind: mediaKind, deviceId, stream: this.localStream };
-    }
-    const existingAudio = this.localStream.getAudioTracks();
-    const existingVideo = this.localStream.getVideoTracks();
-    const constraints = {
-      audio: mediaKind === "audioinput" ? { deviceId: { exact: deviceId } } : existingAudio.length > 0,
-      video: mediaKind === "videoinput" ? { deviceId: { exact: deviceId } } : existingVideo.length > 0
+    const remember = (id) => {
+      if (persist) {
+        this.preferredDeviceIds[mediaKind] = id;
+        this.callDeviceIds[mediaKind] = "";
+      } else {
+        this.callDeviceIds[mediaKind] = id;
+      }
     };
-    const nextStream = await this.mediaDevices.getUserMedia(constraints);
-    if (mediaKind === "audioinput") {
-      const [nextAudio] = nextStream.getAudioTracks();
-      if (nextAudio) __privateMethod(this, _MediaManager_instances, replaceTrack_fn).call(this, existingAudio, nextAudio);
-      for (const track of nextStream.getVideoTracks()) track.stop();
+    if (mediaKind === "audiooutput") {
+      remember(deviceId);
+      this.emit("device-switch-requested", { kind: mediaKind, deviceId, persist });
+      return { kind: mediaKind, deviceId, stream: this.localStream, persist };
     }
     if (mediaKind === "videoinput") {
+      const prevPreferred = this.preferredDeviceIds.videoinput || "";
+      const prevCall = this.callDeviceIds.videoinput || "";
+      const wantId = String(deviceId || "");
+      const existingVideo = this.localStream ? this.localStream.getVideoTracks().slice() : [];
+      if (options.stopFirst === true && this.localStream) {
+        for (const track of existingVideo) {
+          try {
+            this.localStream.removeTrack(track);
+          } catch {
+          }
+          try {
+            track.stop();
+          } catch {
+          }
+        }
+      }
+      const gum = this.mediaDevices?.getUserMedia?.bind(this.mediaDevices) || (typeof navigator !== "undefined" ? navigator.mediaDevices?.getUserMedia?.bind(navigator.mediaDevices) : null);
+      if (typeof gum !== "function") {
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw new Error("getUserMedia unavailable");
+      }
+      let nextStream = null;
+      try {
+        nextStream = await gum({
+          audio: false,
+          video: { deviceId: { exact: wantId } }
+        });
+      } catch (err) {
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw err;
+      }
       const [nextVideo] = nextStream.getVideoTracks();
-      if (nextVideo) __privateMethod(this, _MediaManager_instances, replaceTrack_fn).call(this, existingVideo, nextVideo);
-      for (const track of nextStream.getAudioTracks()) track.stop();
+      for (const track of nextStream.getAudioTracks()) {
+        try {
+          track.stop();
+        } catch {
+        }
+      }
+      if (!nextVideo) {
+        for (const track of nextStream.getTracks()) track.stop();
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw new Error("Camera switch failed");
+      }
+      const openedId = String(nextVideo.getSettings?.()?.deviceId || "");
+      if (wantId && openedId && openedId !== wantId) {
+        try {
+          nextVideo.stop();
+        } catch {
+        }
+        for (const track of nextStream.getTracks()) {
+          try {
+            track.stop();
+          } catch {
+          }
+        }
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw new Error("Camera switch opened wrong device");
+      }
+      if (!this.localStream) {
+        this.localStream = new MediaStream([nextVideo]);
+        __privateMethod(this, _MediaManager_instances, wireTrackEnded_fn).call(this, this.localStream);
+      } else {
+        this.localStream.addTrack(nextVideo);
+      }
+      remember(wantId);
+      if (options.emitStream !== false) {
+        this.emit("local-stream", this.localStream);
+      }
+      this.emit("device-switch-requested", { kind, deviceId: wantId, persist });
+      return {
+        kind: mediaKind,
+        deviceId: wantId,
+        stream: this.localStream,
+        persist,
+        videoSwitch: {
+          nextVideo,
+          previousTracks: options.stopFirst === true ? [] : existingVideo,
+          prevPreferred,
+          prevCall,
+          persist
+        }
+      };
     }
-    this.emit("device-switch-requested", { kind, deviceId });
-    this.emit("local-stream", this.localStream);
-    return { kind: mediaKind, deviceId, stream: this.localStream };
+    if (!this.localStream) {
+      remember(deviceId);
+      this.emit("device-switch-requested", { kind: mediaKind, deviceId, persist });
+      return { kind: mediaKind, deviceId, stream: this.localStream, persist };
+    }
+    const existingAudio = this.localStream.getAudioTracks();
+    if (mediaKind === "audioinput") {
+      const nextStream = await this.mediaDevices.getUserMedia({
+        audio: { deviceId: { exact: deviceId } },
+        video: false
+      });
+      const [nextAudio] = nextStream.getAudioTracks();
+      for (const track of nextStream.getVideoTracks()) track.stop();
+      if (nextAudio) __privateMethod(this, _MediaManager_instances, replaceTrack_fn).call(this, existingAudio, nextAudio);
+      remember(deviceId);
+      this.emit("device-switch-requested", { kind, deviceId, persist });
+      this.emit("local-stream", this.localStream);
+      return { kind: mediaKind, deviceId, stream: this.localStream, persist };
+    }
+    remember(deviceId);
+    this.emit("device-switch-requested", { kind: mediaKind, deviceId, persist });
+    return { kind: mediaKind, deviceId, stream: this.localStream, persist };
   }
 };
 _MediaManager_instances = new WeakSet();
@@ -273,7 +537,7 @@ normalizeConstraints_fn = function(constraints) {
   if (constraints && typeof constraints === "object") {
     return {
       audio: constraints.audio === void 0 ? this.getAudioConstraints() : constraints.audio === true ? this.getAudioConstraints() : constraints.audio,
-      video: constraints.video ?? false
+      video: this.getVideoConstraints(constraints.video ?? false)
     };
   }
   return { audio: this.getAudioConstraints(), video: false };
@@ -335,9 +599,11 @@ replaceTrack_fn = function(existingTracks, nextTrack) {
   }
   this.localStream.addTrack(nextTrack);
 };
+var _PhoneCore_instances, ensureOutboundVideoSending_fn, outboundVideoLooksHealthy_fn, repairOutboundVideoAfterNegotiate_fn, parkSdhVideoAwayFromSendTrack_fn, restoreSendTracksAfterResume_fn, rollbackVideoDeviceSwitch_fn, commitVideoDeviceSwitch_fn, ensureVideoTransceiverSendrecv_fn, applyAudioOutputDevice_fn, applyAudioInputToCall_fn, releaseLocalPipPreview_fn, purgeSdhLocalVideoTracks_fn, detachVideoSenderForSwitch_fn, forceVideoSenderEncodingActive_fn, clearOutboundVideoWatchdog_fn, hasLiveLocalVideo_fn, releaseAllLocalVideoForSwitch_fn, waitForLocalVideoIdle_fn, syncSdhLocalVideoTrack_fn;
 var PhoneCore = class extends EventEmitter {
   constructor(config = {}, deps = {}) {
     super();
+    __privateAdd(this, _PhoneCore_instances);
     this.config = config;
     this.media = deps.mediaManager || new MediaManager(deps);
     this.SIP = deps.SIP || globalThis.SIP;
@@ -346,6 +612,8 @@ var PhoneCore = class extends EventEmitter {
     this.session = null;
     this.lastOutgoingTarget = null;
     this.isMuted = false;
+    this._mutedAudioTrack = null;
+    this.localVideoEnabled = true;
     this.isOnHold = false;
     this.isRegistered = false;
     this._holdInProgress = false;
@@ -355,7 +623,10 @@ var PhoneCore = class extends EventEmitter {
     this._uaBoundFingerprint = "";
     this._transportEverConnected = false;
     this._reregisterAfterTransportInFlight = false;
+    this._registerInFlight = null;
+    this._registerInFlightFingerprint = "";
     this._boundRemoteEl = null;
+    this._boundRemoteVideoEl = null;
     this._boundLocalEl = null;
     this._bindMedia();
   }
@@ -414,8 +685,14 @@ var PhoneCore = class extends EventEmitter {
    */
   async _recycleTransport() {
     if (!this.userAgent) return;
+    const transport = this.userAgent.transport;
+    const Connecting = this.SIP?.TransportState?.Connecting;
+    const isConnecting = !!(transport && (Connecting != null && transport.state === Connecting || transport.state === "Connecting" || transport.ws?.readyState === 0));
+    if (isConnecting && !this._transportEverConnected) {
+      return;
+    }
     try {
-      await this.userAgent.transport?.disconnect?.();
+      await transport?.disconnect?.();
     } catch {
     }
     try {
@@ -525,8 +802,16 @@ var PhoneCore = class extends EventEmitter {
     return raw;
   }
   /**
-   * Initial INVITE/answer may use timeout 0 (wait until complete). For hold
-   * re-INVITE, timeout 0 is unsafe: after updateDirection, Chromium often
+   * Initial INVITE/answer: waiting forever (timeout 0) feels hung on mobile
+   * while host/mDNS candidates dribble in. Cap when unset; explicit config wins.
+   */
+  _inviteIceGatheringTimeoutMs() {
+    const configured = this._iceGatheringTimeoutMs();
+    if (configured > 0) return configured;
+    return 2500;
+  }
+  /**
+   * For hold re-INVITE, timeout 0 is unsafe: after updateDirection, Chromium often
    * briefly re-enters "gathering" and never finishes with iceServers:[], so
    * the re-INVITE never leaves the client.
    */
@@ -544,9 +829,77 @@ var PhoneCore = class extends EventEmitter {
     return config;
   }
   _buildSessionDescriptionHandlerFactoryOptions() {
+    const media = this.media;
     return {
       peerConnectionConfiguration: this._buildPeerConnectionConfiguration(),
-      iceGatheringTimeout: this._iceGatheringTimeoutMs()
+      iceGatheringTimeout: this._iceGatheringTimeoutMs(),
+      // SIP.js default factory always calls getUserMedia. Reuse MediaManager's
+      // stream so the camera is not opened twice (many devices are exclusive →
+      // video INVITE fails with NotReadableError / AbortError).
+      // CRITICAL: match by media kinds only. Preferred-device mismatch used to open a
+      // second GUM for the PeerConnection while mute/flip still toggled localStream
+      // — remote still heard audio / camera flip appeared broken (common on web).
+      mediaStreamFactory: (constraints, sdh) => {
+        const need = constraints || { audio: true };
+        const existing = media?.localStream;
+        if (existing && media.streamHasMediaKinds(existing, need)) {
+          return Promise.resolve(existing);
+        }
+        const sdhStream = sdh?.localMediaStream;
+        if (sdhStream && media.streamHasMediaKinds(sdhStream, need)) {
+          const live = (sdhStream.getTracks?.() || []).filter((t) => t.readyState === "live");
+          if (!existing) {
+            media.localStream = new MediaStream(live);
+            media.syncPreferredFromStream(media.localStream);
+            media.emit("local-stream", media.localStream);
+          } else {
+            for (const track of live) {
+              const has = existing.getTracks().some(
+                (t) => t.id === track.id || t.kind === track.kind && t.readyState === "live"
+              );
+              if (!has) {
+                try {
+                  existing.addTrack(track);
+                } catch {
+                }
+              }
+            }
+            media.syncPreferredFromStream(existing);
+          }
+          return Promise.resolve(media.localStream);
+        }
+        if (!media?.mediaDevices || typeof media.mediaDevices.getUserMedia !== "function") {
+          return Promise.reject(new Error("Media devices unavailable"));
+        }
+        return media.mediaDevices.getUserMedia(need).then((stream) => {
+          if (existing) {
+            for (const track of stream.getTracks()) {
+              const hasLiveKind = existing.getTracks().some(
+                (t) => t.kind === track.kind && t.readyState === "live"
+              );
+              if (!hasLiveKind) {
+                try {
+                  existing.addTrack(track);
+                } catch {
+                }
+              } else {
+                try {
+                  track.stop();
+                } catch {
+                }
+              }
+            }
+            media.localStream = existing;
+            media.syncPreferredFromStream(existing);
+            media.emit("local-stream", existing);
+            return existing;
+          }
+          media.localStream = stream;
+          media.syncPreferredFromStream(stream);
+          media.emit("local-stream", stream);
+          return stream;
+        });
+      }
     };
   }
   /** Drop link-local / APIPA ICE candidates that commonly spam STUN timeouts on Windows. */
@@ -653,8 +1006,9 @@ var PhoneCore = class extends EventEmitter {
   _bindMedia() {
     this.media.on("local-stream", (stream) => this.emit("local-stream", stream));
   }
-  bindAudioElements({ remoteEl, localEl } = {}) {
+  bindAudioElements({ remoteEl, remoteVideoEl, localEl } = {}) {
     this._boundRemoteEl = remoteEl || null;
+    this._boundRemoteVideoEl = remoteVideoEl || null;
     this._boundLocalEl = localEl || null;
   }
   /**
@@ -721,112 +1075,129 @@ var PhoneCore = class extends EventEmitter {
       }
       this.isRegistered = false;
     }
-    const wsUrl = buildWsUrl(this.config);
-    const username = this.config.Username;
-    const password = this.config.Password;
-    const domain = resolveSipDomain(this.config);
-    if (domain && !String(this.config.Domain || "").trim()) {
-      this.config.Domain = domain;
-    }
-    if (!wsUrl || !username || !password || !domain) {
-      const error = "Missing SIP configuration";
-      this.isRegistered = false;
-      this._lastRegisterError = error;
-      this.emit("registration-changed", this._registrationStatusPayload({
-        online: false,
-        user: username || "",
-        error
-      }));
-      throw new Error(error);
-    }
     const fingerprint = this._uaFingerprint();
-    if (this.userAgent && this._uaBoundFingerprint && this._uaBoundFingerprint !== fingerprint) {
-      this._disposeUserAgent();
+    if (this._registerInFlight && this._registerInFlightFingerprint === fingerprint) {
+      return this._registerInFlight;
     }
-    if (this.userAgent) {
-      const Stopped = this.SIP.UserAgentState?.Stopped;
-      const stopped = Stopped != null && this.userAgent.state === Stopped;
-      if (stopped) {
-        this._disposeUserAgent();
-      } else {
-        await this._recycleTransport();
+    const run = (async () => {
+      const wsUrl = buildWsUrl(this.config);
+      const username = this.config.Username;
+      const password = this.config.Password;
+      const domain = resolveSipDomain(this.config);
+      if (domain && !String(this.config.Domain || "").trim()) {
+        this.config.Domain = domain;
       }
-    }
-    const uri = this.SIP.UserAgent.makeURI(`sip:${username}@${domain}`);
-    const traceSip = this.config.TraceSip === true || this.config.TraceSip === "1" || this.config.TraceSip === 1;
-    if (!this.userAgent) {
-      const auth = sipAuthorizationOptions(
-        password,
-        this.config.PasswordType || ""
-      );
-      const displayName = String(this.config.profileName || "").trim();
-      const uaOptions = {
-        uri,
-        authorizationUsername: username,
-        ...auth,
-        // Replace SIP.js default "SIP.js/0.21.2" with VPhone/<yy.mm.dd> build stamp.
-        userAgentString: getSipUserAgentString(),
-        transportOptions: this._buildTransportOptions(wsUrl, traceSip),
-        reconnectionAttempts: this._transportReconnectionAttempts(),
-        reconnectionDelay: this._transportReconnectionDelaySec(),
-        // Keep console quiet unless TraceSip is explicitly enabled (dev).
-        logLevel: traceSip ? "debug" : "error",
-        logBuiltinEnabled: !!traceSip,
-        logConfiguration: false
-      };
-      if (displayName) uaOptions.displayName = displayName;
-      if (auth.authorizationPassword === void 0) delete uaOptions.authorizationPassword;
-      if (auth.authorizationHa1 === void 0) delete uaOptions.authorizationHa1;
-      uaOptions.sessionDescriptionHandlerFactoryOptions = this._buildSessionDescriptionHandlerFactoryOptions();
-      this.userAgent = new this.SIP.UserAgent(uaOptions);
-      this.registerer = new this.SIP.Registerer(this.userAgent);
-      this._uaBoundFingerprint = fingerprint;
-      this._transportEverConnected = false;
-      this._wireRegisterer(username);
-      this.userAgent.delegate = {
-        onInvite: (invitation) => {
-          this.session = invitation;
-          this._wireSession(invitation, "incoming");
-          const caller = sipCallerFromInvitation(invitation);
-          this.emit("incoming-call", {
-            from: caller.from,
-            number: caller.number,
-            displayName: caller.displayName,
-            headers: this._extractIncomingHeaders(invitation)
-          });
+      if (!wsUrl || !username || !password || !domain) {
+        const error = "Missing SIP configuration";
+        this.isRegistered = false;
+        this._lastRegisterError = error;
+        this.emit("registration-changed", this._registrationStatusPayload({
+          online: false,
+          user: username || "",
+          error
+        }));
+        throw new Error(error);
+      }
+      if (this.userAgent && this._uaBoundFingerprint && this._uaBoundFingerprint !== fingerprint) {
+        this._disposeUserAgent();
+      }
+      if (this.userAgent) {
+        const Stopped = this.SIP.UserAgentState?.Stopped;
+        const stopped = Stopped != null && this.userAgent.state === Stopped;
+        if (stopped) {
+          this._disposeUserAgent();
+        } else {
+          await this._recycleTransport();
         }
-      };
-      this._wireTransportRecovery(username);
-      await this.userAgent.start();
-    } else if (this.registerer && !this._registererWired) {
-      this._wireRegisterer(username);
-    } else if (!this.registerer) {
-      this.registerer = new this.SIP.Registerer(this.userAgent);
-      this._wireRegisterer(username);
-    }
+      }
+      const uri = this.SIP.UserAgent.makeURI(`sip:${username}@${domain}`);
+      const traceSip = this.config.TraceSip === true || this.config.TraceSip === "1" || this.config.TraceSip === 1;
+      if (!this.userAgent) {
+        const auth = sipAuthorizationOptions(
+          password,
+          this.config.PasswordType || ""
+        );
+        const displayName = String(this.config.profileName || "").trim();
+        const uaOptions = {
+          uri,
+          authorizationUsername: username,
+          ...auth,
+          // Replace SIP.js default "SIP.js/0.21.2" with VPhone/<yy.mm.dd> build stamp.
+          userAgentString: getSipUserAgentString(),
+          transportOptions: this._buildTransportOptions(wsUrl, traceSip),
+          reconnectionAttempts: this._transportReconnectionAttempts(),
+          reconnectionDelay: this._transportReconnectionDelaySec(),
+          // Keep console quiet unless TraceSip is explicitly enabled (dev).
+          logLevel: traceSip ? "debug" : "error",
+          logBuiltinEnabled: !!traceSip,
+          logConfiguration: false
+        };
+        if (displayName) uaOptions.displayName = displayName;
+        if (auth.authorizationPassword === void 0) delete uaOptions.authorizationPassword;
+        if (auth.authorizationHa1 === void 0) delete uaOptions.authorizationHa1;
+        uaOptions.sessionDescriptionHandlerFactoryOptions = this._buildSessionDescriptionHandlerFactoryOptions();
+        this.userAgent = new this.SIP.UserAgent(uaOptions);
+        this.registerer = new this.SIP.Registerer(this.userAgent);
+        this._uaBoundFingerprint = fingerprint;
+        this._transportEverConnected = false;
+        this._wireRegisterer(username);
+        this.userAgent.delegate = {
+          onInvite: (invitation) => {
+            this.session = invitation;
+            this._wireSession(invitation, "incoming");
+            const caller = sipCallerFromInvitation(invitation);
+            const offerSdp = extractInviteSdp(invitation);
+            this.emit("incoming-call", {
+              from: caller.from,
+              number: caller.number,
+              displayName: caller.displayName,
+              headers: this._extractIncomingHeaders(invitation),
+              video: sdpOfferHasVideo(offerSdp)
+            });
+          }
+        };
+        this._wireTransportRecovery(username);
+        await this.userAgent.start();
+      } else if (this.registerer && !this._registererWired) {
+        this._wireRegisterer(username);
+      } else if (!this.registerer) {
+        this.registerer = new this.SIP.Registerer(this.userAgent);
+        this._wireRegisterer(username);
+      }
+      try {
+        await this._registerWithRetry();
+        const registered = this.registerer?.state === this.SIP.RegistererState.Registered;
+        this.isRegistered = !!registered;
+        this._lastRegisterError = registered ? "" : this._lastRegisterError;
+        const state = this._registrationStatusPayload({
+          online: registered,
+          user: username,
+          error: registered ? void 0 : this._lastRegisterError || "Register failed"
+        });
+        this.emit("registration-changed", state);
+        if (!registered) throw new Error(state.error || "Register failed");
+        return state;
+      } catch (err) {
+        this.isRegistered = false;
+        const error = this._formatRegisterError(err);
+        this._lastRegisterError = error;
+        this.emit("registration-changed", this._registrationStatusPayload({
+          online: false,
+          user: username,
+          error
+        }));
+        throw err instanceof Error ? err : new Error(error);
+      }
+    })();
+    this._registerInFlight = run;
+    this._registerInFlightFingerprint = fingerprint;
     try {
-      await this._registerWithRetry();
-      const registered = this.registerer?.state === this.SIP.RegistererState.Registered;
-      this.isRegistered = !!registered;
-      this._lastRegisterError = registered ? "" : this._lastRegisterError;
-      const state = this._registrationStatusPayload({
-        online: registered,
-        user: username,
-        error: registered ? void 0 : this._lastRegisterError || "Register failed"
-      });
-      this.emit("registration-changed", state);
-      if (!registered) throw new Error(state.error || "Register failed");
-      return state;
-    } catch (err) {
-      this.isRegistered = false;
-      const error = this._formatRegisterError(err);
-      this._lastRegisterError = error;
-      this.emit("registration-changed", this._registrationStatusPayload({
-        online: false,
-        user: username,
-        error
-      }));
-      throw err instanceof Error ? err : new Error(error);
+      return await run;
+    } finally {
+      if (this._registerInFlight === run) {
+        this._registerInFlight = null;
+        this._registerInFlightFingerprint = "";
+      }
     }
   }
   _wireRegisterer(username) {
@@ -931,9 +1302,30 @@ var PhoneCore = class extends EventEmitter {
       return state;
     }
   }
+  /**
+   * Prompt for mic/camera permission only — never keep devices open while idle.
+   * Holding live tracks makes Windows/macOS show an "in a call" indicator.
+   * NEVER touch MediaManager.localStream while a session is active — that used
+   * to stopLocalStream() mid-call and freeze outbound video with signaling still up.
+   */
   async warmMedia(constraints = { audio: true, video: false }) {
+    if (this.session) return;
     try {
-      await this.media.ensureMediaAccess(constraints);
+      const md = this.media?.mediaDevices;
+      if (!md || typeof md.getUserMedia !== "function") return;
+      const wantAudio = constraints?.audio !== false;
+      const wantVideo = !!constraints?.video;
+      if (!wantAudio && !wantVideo) return;
+      const stream = await md.getUserMedia({
+        audio: wantAudio,
+        video: wantVideo
+      });
+      for (const track of stream?.getTracks?.() || []) {
+        try {
+          track.stop();
+        } catch {
+        }
+      }
     } catch {
     }
   }
@@ -955,22 +1347,24 @@ var PhoneCore = class extends EventEmitter {
     this.lastOutgoingTarget = target;
     const domain = resolveSipDomain(this.config);
     const targetUri = this.SIP.UserAgent.makeURI(`sip:${target}@${domain}`);
-    const constraints = options.constraints || { audio: this.media.getAudioConstraints(), video: !!options.video };
+    const constraints = options.constraints || {
+      audio: this.media.getAudioConstraints(),
+      video: this.media.getVideoConstraints(!!options.video)
+    };
     const extraHeaders = Array.isArray(options.extraHeaders) ? options.extraHeaders.map((h) => String(h || "").trim()).filter(Boolean) : [];
     const localStream = await this.media.ensureMediaAccess(constraints);
     const inviterOptions = extraHeaders.length ? { extraHeaders } : void 0;
     const inviter = new this.SIP.Inviter(this.userAgent, targetUri, inviterOptions);
     this.session = inviter;
     this._wireSession(inviter, "outgoing");
-    this.emit("outgoing-call", { target, extraHeaders });
+    this.emit("outgoing-call", { target, extraHeaders, video: !!constraints.video });
     this._attachLocal(localStream);
     const iceFilter = (description) => this._filterNoisyIceCandidates(description);
     const pcOpts = {
       sessionDescriptionHandlerOptions: {
         constraints,
-        localMediaStream: localStream,
         offerOptions: { iceRestart: false },
-        iceGatheringTimeout: this._iceGatheringTimeoutMs()
+        iceGatheringTimeout: this._inviteIceGatheringTimeoutMs()
       },
       sessionDescriptionHandlerModifiers: [iceFilter]
     };
@@ -978,6 +1372,11 @@ var PhoneCore = class extends EventEmitter {
       pcOpts.requestOptions = { extraHeaders };
     }
     await inviter.invite(pcOpts);
+    if (constraints.video && this.localVideoEnabled !== false) {
+      __privateMethod(this, _PhoneCore_instances, parkSdhVideoAwayFromSendTrack_fn).call(this);
+      this._attachLocal(this.media.localStream);
+      void __privateMethod(this, _PhoneCore_instances, repairOutboundVideoAfterNegotiate_fn).call(this);
+    }
   }
   async reconnect(options = {}) {
     if (!this.lastOutgoingTarget) throw new Error("No previous outgoing call to reconnect");
@@ -988,19 +1387,30 @@ var PhoneCore = class extends EventEmitter {
   }
   async answer(options = {}) {
     if (!this.session || typeof this.session.accept !== "function") throw new Error("No incoming call");
-    const constraints = options.constraints || { audio: this.media.getAudioConstraints(), video: !!options.video };
+    const constraints = options.constraints || {
+      audio: this.media.getAudioConstraints(),
+      video: this.media.getVideoConstraints(!!options.video)
+    };
     const localStream = await this.media.ensureMediaAccess(constraints);
     this._attachLocal(localStream);
     const iceFilter = (description) => this._filterNoisyIceCandidates(description);
     await this.session.accept({
       sessionDescriptionHandlerOptions: {
         constraints,
-        localMediaStream: localStream,
         offerOptions: { iceRestart: false },
-        iceGatheringTimeout: this._iceGatheringTimeoutMs()
+        iceGatheringTimeout: this._inviteIceGatheringTimeoutMs()
       },
       sessionDescriptionHandlerModifiers: [iceFilter]
     });
+    if (constraints.video && this.localVideoEnabled !== false) {
+      __privateMethod(this, _PhoneCore_instances, parkSdhVideoAwayFromSendTrack_fn).call(this);
+      this._attachLocal(this.media.localStream);
+      try {
+        await __privateMethod(this, _PhoneCore_instances, ensureOutboundVideoSending_fn).call(this);
+      } catch {
+      }
+      void __privateMethod(this, _PhoneCore_instances, repairOutboundVideoAfterNegotiate_fn).call(this);
+    }
   }
   async reject(options = {}) {
     if (!this.session) return;
@@ -1018,40 +1428,302 @@ var PhoneCore = class extends EventEmitter {
     this._holdInProgress = false;
     this._resetLocalAudioEnabled(true);
     this.emit("call-ended");
+    this.releaseMediaAfterCall();
   }
   hangup() {
-    if (this.session) {
-      if (typeof this.session.bye === "function") this.session.bye();
-      else if (typeof this.session.cancel === "function") this.session.cancel();
-      else if (typeof this.session.reject === "function") this.session.reject();
+    const session = this.session;
+    const Established = this.SIP?.SessionState?.Established;
+    if (session) {
+      try {
+        const state = session.state;
+        const isEstablished = Established != null && state === Established;
+        const isInvitation = typeof session.accept === "function" && typeof session.reject === "function";
+        const settle = (result) => {
+          if (result && typeof result.then === "function") {
+            result.catch?.(() => {
+            });
+          }
+        };
+        if (isEstablished) {
+          if (typeof session.bye === "function") settle(session.bye());
+        } else if (isInvitation) {
+          settle(session.reject());
+        } else if (typeof session.cancel === "function") {
+          settle(session.cancel());
+        } else if (typeof session.reject === "function") {
+          settle(session.reject());
+        } else if (typeof session.bye === "function") {
+          settle(session.bye());
+        }
+      } catch {
+        try {
+          if (typeof session.bye === "function") session.bye();
+          else if (typeof session.reject === "function") session.reject();
+          else if (typeof session.cancel === "function") session.cancel();
+        } catch {
+        }
+      }
     }
     this.session = null;
     this.isMuted = false;
     this.isOnHold = false;
     this._holdInProgress = false;
+    this._mutedAudioTrack = null;
     this._resetLocalAudioEnabled(true);
     this.emit("call-ended");
+    this.releaseMediaAfterCall();
+  }
+  /** Stop camera tracks after call (legacy helper; prefer releaseMediaAfterCall). */
+  releaseCameraAfterCall() {
+    try {
+      this.media?.stopLocalVideoTracks?.();
+    } catch {
+    }
+  }
+  /** Release mic + camera after call so the browser indicator clears. */
+  releaseMediaAfterCall() {
+    __privateMethod(this, _PhoneCore_instances, clearOutboundVideoWatchdog_fn).call(this);
+    try {
+      this.media?.stopLocalStream?.();
+    } catch {
+    }
+    try {
+      this.media?.clearCallDeviceOverrides?.();
+    } catch {
+    }
+    this.localVideoEnabled = true;
+    this._videoSwitchInProgress = false;
   }
   _resetLocalAudioEnabled(enabled) {
     if (!this.media.localStream) return;
     for (const track of this.media.localStream.getAudioTracks()) track.enabled = !!enabled;
   }
+  /**
+   * Enable/disable local camera send + preview tracks without touching mic.
+   * Mute must never change this preference.
+   *
+   * Important: track.enabled=false alone often still sends black frames, so the
+   * peer stays on a black <video> without track.muted. Detach via replaceTrack(null)
+   * so the receiver mutes and UI can show gray.
+   */
+  setLocalVideoEnabled(enabled) {
+    this.localVideoEnabled = !!enabled;
+    this._syncVideoSenderAttachment();
+    if (this.localVideoEnabled && !this.isOnHold) {
+      void __privateMethod(this, _PhoneCore_instances, repairOutboundVideoAfterNegotiate_fn).call(this);
+    }
+    this.emit("local-video-enabled", { enabled: this.localVideoEnabled });
+    return this.localVideoEnabled;
+  }
+  /** Attach/detach the outbound video sender to match cam + hold state. */
+  _syncVideoSenderAttachment() {
+    const want = this.localVideoEnabled !== false && !this.isOnHold;
+    const liveGum = (this.media.localStream?.getVideoTracks?.() || []).filter((t) => t && t.readyState === "live");
+    const disableAll = () => {
+      for (const track of liveGum) {
+        try {
+          track.enabled = false;
+        } catch {
+        }
+      }
+      const pc2 = this.session?.sessionDescriptionHandler?.peerConnection;
+      if (pc2 && typeof pc2.getSenders === "function") {
+        for (const s of pc2.getSenders()) {
+          if (s.track?.kind === "video") {
+            try {
+              s.track.enabled = false;
+            } catch {
+            }
+          }
+        }
+      }
+    };
+    if (want) {
+      for (const track of liveGum) {
+        try {
+          track.enabled = true;
+        } catch {
+        }
+      }
+    }
+    if (this._videoSwitchInProgress) {
+      if (!want) disableAll();
+      return;
+    }
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const sender = this._findVideoSender(pc);
+    if (!sender || typeof sender.replaceTrack !== "function") {
+      if (!want) disableAll();
+      else if (pc && typeof pc.getSenders === "function") {
+        for (const s of pc.getSenders()) {
+          if (s.track?.kind === "video") {
+            try {
+              s.track.enabled = true;
+            } catch {
+            }
+          }
+        }
+      }
+      return;
+    }
+    if (!want) {
+      if (!this.isOnHold && typeof sender.getParameters === "function" && typeof sender.setParameters === "function") {
+        try {
+          const params = sender.getParameters();
+          if (params?.encodings?.length) {
+            let dirty = false;
+            for (const enc of params.encodings) {
+              if (enc && enc.active !== false) {
+                enc.active = false;
+                dirty = true;
+              }
+            }
+            if (dirty) {
+              void sender.setParameters(params).then(disableAll).catch(disableAll);
+              return;
+            }
+          }
+        } catch {
+        }
+      }
+      disableAll();
+      return;
+    }
+    const restore = liveGum[liveGum.length - 1] || (this._detachedVideoTrack?.readyState === "live" ? this._detachedVideoTrack : null);
+    if (!restore) return;
+    try {
+      restore.enabled = true;
+    } catch {
+    }
+    if (sender.track !== restore) {
+      void sender.replaceTrack(restore).then(() => {
+        this._detachedVideoTrack = null;
+        void __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender);
+      }).catch(() => {
+      });
+    } else {
+      this._detachedVideoTrack = null;
+      void __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender).then(() => {
+        if (sender.track === restore && typeof sender.replaceTrack === "function") {
+          return sender.replaceTrack(restore);
+        }
+      }).catch(() => {
+      });
+    }
+  }
   mute(forceMuted) {
-    if (!this.media.localStream) return false;
-    this.isMuted = typeof forceMuted === "boolean" ? forceMuted : !this.isMuted;
-    this._applyLocalHoldState(this.isOnHold);
+    if (!this.media.localStream && !this.session) return false;
+    this.isMuted = typeof forceMuted === "boolean" ? forceMuted : true;
+    this._applyMuteToAudioSenderOnly();
     this.emit("mute-changed", { muted: this.isMuted });
     return this.isMuted;
   }
   unmute() {
-    if (!this.media.localStream) return false;
     this.isMuted = false;
-    this._applyLocalHoldState(this.isOnHold);
+    this._applyMuteToAudioSenderOnly();
     this.emit("mute-changed", { muted: false });
     return false;
   }
   toggleMute() {
-    return this.isMuted ? this.unmute() : this.mute();
+    return this.isMuted ? this.unmute() : this.mute(true);
+  }
+  /** True when this RTCRtpSender is the audio send path (never video). */
+  _senderIsAudio(sender, pc = null) {
+    if (!sender) return false;
+    if (sender.track?.kind === "audio") return true;
+    if (sender.track?.kind === "video") return false;
+    if (sender.dtmf) return true;
+    const conn = pc || this.session?.sessionDescriptionHandler?.peerConnection;
+    if (conn && typeof conn.getTransceivers === "function") {
+      for (const t of conn.getTransceivers()) {
+        if (t.sender !== sender) continue;
+        const kind = t.receiver?.track?.kind || t.sender?.track?.kind;
+        if (kind === "audio") return true;
+        if (kind === "video") return false;
+        const mid = String(t.mid || "");
+        if (mid === "audio" || /^0$/.test(mid)) return true;
+      }
+    }
+    return false;
+  }
+  /** Resolve the audio RTCRtpSender even after replaceTrack(null). Never pick video. */
+  _findAudioSender(pc) {
+    if (!pc || typeof pc.getSenders !== "function") return null;
+    const senders = pc.getSenders();
+    const byLive = senders.find((s) => s.track?.kind === "audio");
+    if (byLive) return byLive;
+    if (typeof pc.getTransceivers === "function") {
+      for (const t of pc.getTransceivers()) {
+        if (!t.sender || t.direction === "stopped") continue;
+        if (t.sender.track?.kind === "video") continue;
+        const kind = t.receiver?.track?.kind || t.sender?.track?.kind;
+        if (kind === "audio") return t.sender;
+        if (t.sender.dtmf) return t.sender;
+      }
+    }
+    const byDtmf = senders.find((s) => !!s.dtmf && s.track?.kind !== "video");
+    return byDtmf || null;
+  }
+  /** Resolve the video RTCRtpSender — never fall back to a muted audio sender. */
+  _findVideoSender(pc) {
+    if (!pc || typeof pc.getSenders !== "function") return null;
+    const senders = pc.getSenders();
+    const byLive = senders.find((s) => s.track?.kind === "video");
+    if (byLive) return byLive;
+    if (typeof pc.getTransceivers === "function") {
+      for (const t of pc.getTransceivers()) {
+        if (!t.sender || t.direction === "stopped") continue;
+        if (t.sender.track?.kind === "audio" || t.sender.dtmf) continue;
+        const kind = t.receiver?.track?.kind || t.sender?.track?.kind;
+        if (kind === "video") return t.sender;
+        const mid = String(t.mid || "");
+        if (mid === "video") return t.sender;
+        try {
+          const codecs = t.sender.getParameters?.()?.codecs || [];
+          if (codecs.some((c) => /video/i.test(String(c.mimeType || "")))) return t.sender;
+        } catch {
+        }
+      }
+    }
+    return null;
+  }
+  /**
+   * Mute audio send path only — never touch video tracks / senders.
+   * Use track.enabled only (no replaceTrack). replaceTrack(null) on the wrong
+   * sender previously blanked the camera; enabled=false is enough to stop RTP audio
+   * and silence in-app meters without disturbing the video transceiver.
+   */
+  _applyMuteToAudioSenderOnly() {
+    const wantSend = !this.isMuted && !this.isOnHold;
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const sender = this._findAudioSender(pc);
+    const audioSender = sender && this._senderIsAudio(sender, pc) ? sender : null;
+    const senderAudio = audioSender?.track?.kind === "audio" ? audioSender.track : null;
+    const gumTracks = this.media.localStream?.getAudioTracks?.() || [];
+    if (this._mutedAudioTrack && this._mutedAudioTrack.readyState === "ended") {
+      this._mutedAudioTrack = null;
+    }
+    if (senderAudio) this._mutedAudioTrack = senderAudio;
+    else if (!this._mutedAudioTrack) {
+      this._mutedAudioTrack = gumTracks.find((t) => t.readyState === "live") || null;
+    }
+    const seen = /* @__PURE__ */ new Set();
+    const gate = (track) => {
+      if (!track || track.kind !== "audio" || seen.has(track.id)) return;
+      seen.add(track.id);
+      try {
+        track.enabled = wantSend;
+      } catch {
+      }
+    };
+    gate(this._mutedAudioTrack);
+    gate(senderAudio);
+    for (const track of gumTracks) gate(track);
+    if (pc && typeof pc.getSenders === "function") {
+      for (const s of pc.getSenders()) {
+        if (s.track?.kind === "audio") gate(s.track);
+      }
+    }
   }
   async hold() {
     return this._setHold(true);
@@ -1060,24 +1732,39 @@ var PhoneCore = class extends EventEmitter {
     return this._setHold(false);
   }
   _applyLocalHoldState(onHold) {
-    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
-    if (pc) {
-      for (const receiver of pc.getReceivers()) {
-        if (receiver.track) receiver.track.enabled = !onHold;
+    const sdh = this.session?.sessionDescriptionHandler;
+    this._applyMuteToAudioSenderOnly();
+    if (onHold) {
+      this._syncVideoSenderAttachment();
+    } else {
+      try {
+        __privateMethod(this, _PhoneCore_instances, restoreSendTracksAfterResume_fn).call(this);
+      } catch {
       }
-      for (const sender of pc.getSenders()) {
-        if (!sender.track) continue;
-        if (sender.track.kind === "audio") {
-          sender.track.enabled = !onHold && !this.isMuted;
-        } else {
-          sender.track.enabled = !onHold;
+      try {
+        sdh?.enableReceiverTracks?.(true);
+      } catch {
+      }
+      if (this.localVideoEnabled !== false) {
+        for (const t of this.media?.localStream?.getVideoTracks?.() || []) {
+          if (t?.readyState === "live") {
+            try {
+              t.enabled = true;
+            } catch {
+            }
+          }
         }
+      } else {
+        this._syncVideoSenderAttachment();
       }
     }
-    if (this.media.localStream) {
-      for (const track of this.media.localStream.getAudioTracks()) {
-        track.enabled = !onHold && !this.isMuted;
-      }
+    try {
+      this._attachLocal(this.media.localStream);
+    } catch {
+    }
+    try {
+      this._attachRemoteFromSession(this.session);
+    } catch {
     }
   }
   _holdIceRestartEnabled() {
@@ -1116,6 +1803,31 @@ var PhoneCore = class extends EventEmitter {
     }
     this.session.sessionDescriptionHandlerOptionsReInvite = reInviteOptions;
     this.session.sessionDescriptionHandlerModifiersReInvite = holdModifiers;
+    if (!wantHold) {
+      const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+      const liveCam = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live") || (this._detachedVideoTrack?.readyState === "live" ? this._detachedVideoTrack : null);
+      if (pc && liveCam && this.localVideoEnabled !== false) {
+        const videoSender = this._findVideoSender(pc);
+        __privateMethod(this, _PhoneCore_instances, ensureVideoTransceiverSendrecv_fn).call(this, pc, videoSender);
+        if (videoSender && videoSender.track !== liveCam && typeof videoSender.replaceTrack === "function") {
+          try {
+            liveCam.enabled = true;
+          } catch {
+          }
+          try {
+            await videoSender.replaceTrack(liveCam);
+            this._detachedVideoTrack = null;
+          } catch {
+          }
+        }
+        if (videoSender) {
+          try {
+            await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, videoSender);
+          } catch {
+          }
+        }
+      }
+    }
     const failHold = (message) => {
       this.isOnHold = previous;
       this._restoreTransceiverHoldDirection(previous);
@@ -1148,12 +1860,49 @@ var PhoneCore = class extends EventEmitter {
               }
               this.isOnHold = wantHold;
               this._applyLocalHoldState(wantHold);
-              try {
-                this._attachRemoteFromSession(this.session);
-              } catch {
+              const finishAccept = () => {
+                try {
+                  this._attachRemoteFromSession(this.session);
+                } catch {
+                }
+                this.emit("hold-changed", { onHold: this.isOnHold, pending: false });
+                finish(resolve, this.isOnHold);
+              };
+              if (!wantHold) {
+                const pcResume = this.session?.sessionDescriptionHandler?.peerConnection;
+                const vSender = this._findVideoSender(pcResume);
+                const liveCam = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live");
+                const runResumeVideoKick = async () => {
+                  if (pcResume && vSender && liveCam && this.localVideoEnabled !== false) {
+                    __privateMethod(this, _PhoneCore_instances, ensureVideoTransceiverSendrecv_fn).call(this, pcResume, vSender);
+                    try {
+                      liveCam.enabled = true;
+                    } catch {
+                    }
+                    if (typeof vSender.replaceTrack === "function") {
+                      if (vSender.track === liveCam) {
+                        try {
+                          await vSender.replaceTrack(null);
+                        } catch {
+                        }
+                      }
+                      try {
+                        await vSender.replaceTrack(liveCam);
+                      } catch {
+                      }
+                    }
+                    try {
+                      await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, vSender);
+                    } catch {
+                    }
+                  }
+                  await __privateMethod(this, _PhoneCore_instances, repairOutboundVideoAfterNegotiate_fn).call(this);
+                };
+                void runResumeVideoKick().catch(() => {
+                }).finally(finishAccept);
+                return;
               }
-              this.emit("hold-changed", { onHold: this.isOnHold, pending: false });
-              finish(resolve, this.isOnHold);
+              finishAccept();
             },
             onReject: (response) => {
               const code = response?.message?.statusCode || response?.statusCode;
@@ -1193,8 +1942,87 @@ var PhoneCore = class extends EventEmitter {
     }
     return this.isOnHold;
   }
-  switchDevice(kind, deviceId) {
-    return this.media.switchDevice(kind, deviceId);
+  async switchDevice(kind, deviceId, options = {}) {
+    const mediaKind = String(kind || "").toLowerCase();
+    const isVideo = mediaKind === "video" || mediaKind === "videoinput";
+    const isAudioIn = mediaKind === "audio" || mediaKind === "audioinput";
+    const isAudioOut = mediaKind === "audiooutput";
+    if (isVideo) {
+      __privateMethod(this, _PhoneCore_instances, clearOutboundVideoWatchdog_fn).call(this);
+      this._videoSwitchInProgress = true;
+      try {
+        let result2;
+        try {
+          result2 = await this.media.switchDevice(kind, deviceId, { ...options, emitStream: false, stopFirst: false });
+        } catch (err) {
+          const name = String(err?.name || "");
+          const msg = String(err?.message || "");
+          if (name === "NotReadableError" || name === "AbortError" || /in use|busy|notreadable/i.test(msg)) {
+            await __privateMethod(this, _PhoneCore_instances, releaseAllLocalVideoForSwitch_fn).call(this);
+            await __privateMethod(this, _PhoneCore_instances, waitForLocalVideoIdle_fn).call(this);
+            result2 = await this.media.switchDevice(kind, deviceId, { ...options, emitStream: false, stopFirst: true });
+          } else {
+            throw err;
+          }
+        }
+        const videoSwitch = result2?.videoSwitch;
+        if (videoSwitch?.nextVideo) {
+          if (videoSwitch.nextVideo.muted) {
+            const waitStart = Date.now();
+            while (videoSwitch.nextVideo.muted && videoSwitch.nextVideo.readyState === "live" && Date.now() - waitStart < 300) {
+              await new Promise((resolve) => setTimeout(resolve, 30));
+            }
+          }
+          const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+          const inCall = !!(pc && typeof pc.getSenders === "function");
+          if (inCall) {
+            const sender = this._findVideoSender(pc);
+            if (!sender || typeof sender.replaceTrack !== "function") {
+              __privateMethod(this, _PhoneCore_instances, rollbackVideoDeviceSwitch_fn).call(this, videoSwitch);
+              throw new Error("Camera switch failed");
+            }
+            try {
+              try {
+                videoSwitch.nextVideo.enabled = true;
+              } catch {
+              }
+              await sender.replaceTrack(videoSwitch.nextVideo);
+              __privateMethod(this, _PhoneCore_instances, ensureVideoTransceiverSendrecv_fn).call(this, pc, sender);
+              await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender);
+            } catch (err) {
+              __privateMethod(this, _PhoneCore_instances, rollbackVideoDeviceSwitch_fn).call(this, videoSwitch);
+              throw err instanceof Error ? err : new Error("Camera switch failed");
+            }
+          }
+          __privateMethod(this, _PhoneCore_instances, syncSdhLocalVideoTrack_fn).call(this, videoSwitch.nextVideo);
+          __privateMethod(this, _PhoneCore_instances, commitVideoDeviceSwitch_fn).call(this, videoSwitch);
+        } else {
+          __privateMethod(this, _PhoneCore_instances, releaseLocalPipPreview_fn).call(this);
+          if (videoSwitch?.nextVideo) __privateMethod(this, _PhoneCore_instances, syncSdhLocalVideoTrack_fn).call(this, videoSwitch.nextVideo);
+          this._attachLocal(this.media.localStream);
+        }
+        return result2;
+      } finally {
+        this._videoSwitchInProgress = false;
+        queueMicrotask(() => {
+          void __privateMethod(this, _PhoneCore_instances, repairOutboundVideoAfterNegotiate_fn).call(this);
+        });
+      }
+    }
+    const result = await this.media.switchDevice(kind, deviceId, options);
+    if (isAudioOut) {
+      await __privateMethod(this, _PhoneCore_instances, applyAudioOutputDevice_fn).call(this, deviceId);
+      return result;
+    }
+    if (isAudioIn) {
+      try {
+        await __privateMethod(this, _PhoneCore_instances, applyAudioInputToCall_fn).call(this);
+      } catch (err) {
+        throw err instanceof Error ? err : new Error("Microphone switch failed");
+      }
+      return result;
+    }
+    return result;
   }
   listDevices() {
     return this.media.listDevices();
@@ -1277,13 +2105,61 @@ Duration=${duration}`
     const stateChanged = () => {
       const st = session.state;
       if (st === this.SIP.SessionState.Established) {
+        __privateMethod(this, _PhoneCore_instances, parkSdhVideoAwayFromSendTrack_fn).call(this);
         this._attachRemoteFromSession(session);
+        const pc = session?.sessionDescriptionHandler?.peerConnection;
+        if (pc && !pc._vphoneSignalingRepairBound && typeof pc.addEventListener === "function") {
+          pc._vphoneSignalingRepairBound = true;
+          const kickMediaAfterIceOrSignaling = async () => {
+            __privateMethod(this, _PhoneCore_instances, parkSdhVideoAwayFromSendTrack_fn).call(this);
+            if (this._boundRemoteVideoEl) {
+              try {
+                void this._boundRemoteVideoEl.play?.().catch?.(() => {
+                });
+              } catch {
+              }
+            }
+            if (!this._holdInProgress && !this._videoSwitchInProgress && !this.isOnHold && this.localVideoEnabled !== false) {
+              try {
+                await __privateMethod(this, _PhoneCore_instances, ensureOutboundVideoSending_fn).call(this);
+              } catch {
+              }
+              const sender = this._findVideoSender(pc);
+              const liveVideo = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live");
+              if (sender && liveVideo && typeof sender.replaceTrack === "function") {
+                try {
+                  if (sender.track === liveVideo) {
+                    try {
+                      await sender.replaceTrack(null);
+                    } catch {
+                    }
+                  }
+                  await sender.replaceTrack(liveVideo);
+                  await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender);
+                } catch {
+                }
+              }
+            }
+          };
+          pc.addEventListener("signalingstatechange", () => {
+            if (pc.signalingState !== "stable") return;
+            void kickMediaAfterIceOrSignaling();
+          });
+          pc.addEventListener("iceconnectionstatechange", () => {
+            if (pc.iceConnectionState !== "connected" && pc.iceConnectionState !== "completed") return;
+            if (pc._vphoneIceConnectedKicked) return;
+            pc._vphoneIceConnectedKicked = true;
+            void kickMediaAfterIceOrSignaling();
+          });
+        }
         this.emit("call-connected", { direction });
       }
       if (st === this.SIP.SessionState.Terminated) {
         this.isOnHold = false;
         this._holdInProgress = false;
+        this.session = null;
         this.emit("call-ended");
+        this.releaseMediaAfterCall();
       }
     };
     if (session.stateChange && typeof session.stateChange.addListener === "function") {
@@ -1291,20 +2167,489 @@ Duration=${duration}`
     }
   }
   _attachLocal(stream) {
-    if (this._boundLocalEl) {
-      this._boundLocalEl.srcObject = stream;
+    if (!this._boundLocalEl) return;
+    const liveVideo = stream?.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
+    const hasVideo = liveVideo.length > 0;
+    const el = this._boundLocalEl;
+    if (this.isOnHold) {
+      if (typeof el.style !== "undefined") el.style.display = "none";
+      return;
+    }
+    if (this.localVideoEnabled === false) {
+      try {
+        el.classList?.add?.("isLocalCameraOff");
+      } catch {
+      }
+      try {
+        el._vphonePipClone?.stop?.();
+      } catch {
+      }
+      el._vphonePipClone = null;
+      el._vphonePipSourceId = "";
+      try {
+        el.srcObject = null;
+      } catch {
+      }
+      return;
+    }
+    try {
+      el.classList?.remove?.("isLocalCameraOff");
+    } catch {
+    }
+    try {
+      if (hasVideo && typeof MediaStream !== "undefined") {
+        const nextTrack = liveVideo[liveVideo.length - 1];
+        if (el._vphonePipSourceId !== nextTrack.id || !el.srcObject) {
+          const oldClone = el._vphonePipClone;
+          const clone = typeof nextTrack.clone === "function" ? nextTrack.clone() : nextTrack;
+          el._vphonePipClone = clone !== nextTrack ? clone : null;
+          el._vphonePipSourceId = nextTrack.id;
+          el.srcObject = new MediaStream([clone]);
+          if (oldClone && oldClone !== clone) {
+            try {
+              oldClone.stop?.();
+            } catch {
+            }
+          }
+        }
+        if (typeof el.style !== "undefined") el.style.display = "";
+        try {
+          void el.play?.().catch?.(() => {
+          });
+        } catch {
+        }
+      } else if (typeof el.style !== "undefined" && el.srcObject) {
+        el.style.display = "";
+      }
+    } catch {
     }
   }
   _attachRemoteFromSession(session) {
-    const pc = session.sessionDescriptionHandler?.peerConnection;
-    if (!pc) return;
-    const remote = new MediaStream();
-    for (const receiver of pc.getReceivers()) {
-      if (receiver.track) remote.addTrack(receiver.track);
+    const sdh = session?.sessionDescriptionHandler;
+    if (!sdh) return;
+    const applyRemote = () => {
+      const remote = sdh.remoteMediaStream;
+      if (!remote) return;
+      this.emit("remote-stream", remote);
+      if (this._boundRemoteEl) {
+        if (this._boundRemoteEl.srcObject !== remote) this._boundRemoteEl.srcObject = remote;
+        try {
+          void this._boundRemoteEl.play?.().catch?.(() => {
+          });
+        } catch {
+        }
+      }
+      if (this._boundRemoteVideoEl) {
+        if (this._boundRemoteVideoEl.srcObject !== remote) this._boundRemoteVideoEl.srcObject = remote;
+        try {
+          void this._boundRemoteVideoEl.play?.().catch?.(() => {
+          });
+        } catch {
+        }
+      }
+    };
+    applyRemote();
+    const pc = sdh.peerConnection;
+    if (pc && !pc._vphoneRemoteTrackBound) {
+      pc._vphoneRemoteTrackBound = true;
+      pc.addEventListener("track", () => applyRemote());
     }
-    this.emit("remote-stream", remote);
-    if (this._boundRemoteEl) this._boundRemoteEl.srcObject = remote;
   }
+};
+_PhoneCore_instances = new WeakSet();
+ensureOutboundVideoSending_fn = async function() {
+  if (this._videoSwitchInProgress) return;
+  if (this.isOnHold || this.localVideoEnabled === false) return;
+  const stream = this.media?.localStream;
+  const liveVideo = stream?.getVideoTracks?.().find((t) => t.readyState === "live") || (this._detachedVideoTrack?.readyState === "live" ? this._detachedVideoTrack : null);
+  if (!liveVideo) return;
+  try {
+    liveVideo.enabled = true;
+  } catch {
+  }
+  if (stream && !stream.getVideoTracks?.().some((t) => t.id === liveVideo.id)) {
+    try {
+      stream.addTrack(liveVideo);
+    } catch {
+    }
+  }
+  const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+  const sender = this._findVideoSender(pc);
+  if (sender && typeof sender.replaceTrack === "function") {
+    if (sender.track !== liveVideo) {
+      try {
+        await sender.replaceTrack(liveVideo);
+      } catch {
+      }
+    }
+    this._detachedVideoTrack = null;
+    await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender);
+    __privateMethod(this, _PhoneCore_instances, ensureVideoTransceiverSendrecv_fn).call(this, pc, sender);
+  }
+  __privateMethod(this, _PhoneCore_instances, parkSdhVideoAwayFromSendTrack_fn).call(this, liveVideo);
+};
+/** True when outbound video sender is live with at least one active encoding. */
+outboundVideoLooksHealthy_fn = function() {
+  if (this.isOnHold || this.localVideoEnabled === false) return true;
+  const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+  const sender = this._findVideoSender(pc);
+  const track = sender?.track;
+  if (!track || track.kind !== "video" || track.readyState !== "live" || track.enabled === false) {
+    return false;
+  }
+  try {
+    const encodings = sender.getParameters?.()?.encodings || [];
+    if (encodings.length && encodings.every((e) => e && e.active === false)) return false;
+  } catch {
+  }
+  return true;
+};
+repairOutboundVideoAfterNegotiate_fn = async function() {
+  const delays = [0, 50, 200, 600, 1200];
+  let lastBytesSent = -1;
+  let stalledTicks = 0;
+  for (const ms of delays) {
+    if (!this.session) return;
+    if (this.isOnHold || this.localVideoEnabled === false) return;
+    if (ms) await new Promise((resolve) => setTimeout(resolve, ms));
+    if (this._videoSwitchInProgress) continue;
+    try {
+      await __privateMethod(this, _PhoneCore_instances, ensureOutboundVideoSending_fn).call(this);
+    } catch {
+    }
+    try {
+      this._applyMuteToAudioSenderOnly();
+    } catch {
+    }
+    if (!__privateMethod(this, _PhoneCore_instances, outboundVideoLooksHealthy_fn).call(this)) continue;
+    if (ms < 200) continue;
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const sender = this._findVideoSender(pc);
+    let bytesSent = null;
+    if (sender && typeof sender.getStats === "function") {
+      try {
+        const stats = await sender.getStats();
+        stats?.forEach?.((report) => {
+          if (report?.type === "outbound-rtp" && (report.kind === "video" || report.mediaType === "video")) {
+            bytesSent = Number(report.bytesSent || 0);
+          }
+        });
+      } catch {
+      }
+    }
+    if (bytesSent == null) return;
+    if (bytesSent > lastBytesSent && bytesSent > 0) return;
+    lastBytesSent = bytesSent;
+    stalledTicks += 1;
+    if (stalledTicks >= 2 && sender && typeof sender.replaceTrack === "function") {
+      const liveVideo = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live");
+      if (liveVideo && sender.track !== liveVideo) {
+        try {
+          await sender.replaceTrack(liveVideo);
+          await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender);
+        } catch {
+        }
+      } else if (sender.track === liveVideo) {
+        try {
+          await __privateMethod(this, _PhoneCore_instances, forceVideoSenderEncodingActive_fn).call(this, sender);
+        } catch {
+        }
+      }
+    }
+  }
+};
+/**
+ * SIP.js setLocalMediaStream stop()s the previous same-kind track on
+ * _localMediaStream after replaceTrack. Never leave the live send track there.
+ * Never stop() tracks that MediaManager still owns.
+ */
+parkSdhVideoAwayFromSendTrack_fn = function(sendTrack) {
+  const sdh = this.session?.sessionDescriptionHandler;
+  const stream = sdh?.localMediaStream;
+  if (!stream) return;
+  const protect = new Set(
+    (this.media?.localStream?.getTracks?.() || []).filter((t) => t?.readyState === "live").map((t) => t.id)
+  );
+  if (sendTrack?.id) protect.add(sendTrack.id);
+  if (this._detachedVideoTrack?.id) protect.add(this._detachedVideoTrack.id);
+  for (const track of (stream.getVideoTracks?.() || []).slice()) {
+    try {
+      stream.removeTrack(track);
+    } catch {
+    }
+    if (protect.has(track.id)) continue;
+    if (track.readyState !== "ended") {
+      try {
+        track.stop();
+      } catch {
+      }
+    }
+  }
+};
+/** After resume, ensure audio/video senders still reference live GUM tracks. */
+restoreSendTracksAfterResume_fn = function() {
+  const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+  const stream = this.media?.localStream;
+  if (!pc || !stream || typeof pc.getSenders !== "function") return;
+  const liveAudio = stream.getAudioTracks?.().find((t) => t.readyState === "live") || null;
+  const audioSender = this._findAudioSender(pc);
+  if (audioSender && liveAudio && audioSender.track !== liveAudio && typeof audioSender.replaceTrack === "function") {
+    void audioSender.replaceTrack(liveAudio).catch(() => {
+    });
+  }
+};
+rollbackVideoDeviceSwitch_fn = function(videoSwitch) {
+  if (!videoSwitch?.nextVideo) return;
+  const stream = this.media.localStream;
+  try {
+    stream?.removeTrack(videoSwitch.nextVideo);
+  } catch {
+  }
+  try {
+    videoSwitch.nextVideo.stop();
+  } catch {
+  }
+  if (typeof videoSwitch.prevPreferred === "string") {
+    this.media.preferredDeviceIds.videoinput = videoSwitch.prevPreferred;
+  }
+  if (typeof videoSwitch.prevCall === "string") {
+    this.media.callDeviceIds.videoinput = videoSwitch.prevCall;
+  }
+};
+commitVideoDeviceSwitch_fn = function(videoSwitch) {
+  if (!videoSwitch) return;
+  const stream = this.media.localStream;
+  if (!stream) return;
+  for (const track of videoSwitch.previousTracks || []) {
+    try {
+      stream.removeTrack(track);
+    } catch {
+    }
+    try {
+      track.stop();
+    } catch {
+    }
+  }
+  try {
+    videoSwitch.nextVideo.enabled = this.localVideoEnabled !== false && !this.isOnHold;
+  } catch {
+  }
+  this.localVideoEnabled = this.localVideoEnabled !== false;
+  this._attachLocal(stream);
+  this.media.emit("local-stream", stream);
+};
+/** Keep video m-line sendrecv after replaceTrack(null) during cam switch. */
+ensureVideoTransceiverSendrecv_fn = function(pc, sender = null) {
+  if (!pc || typeof pc.getTransceivers !== "function") return;
+  for (const t of pc.getTransceivers()) {
+    if (!t || t.direction === "stopped") continue;
+    const matchSender = sender ? t.sender === sender : false;
+    const kind = t.sender?.track?.kind || t.receiver?.track?.kind;
+    let isVideo = kind === "video" || matchSender;
+    if (!isVideo && t.sender && typeof t.sender.getParameters === "function") {
+      try {
+        const codecs = t.sender.getParameters()?.codecs || [];
+        isVideo = codecs.some((c) => /video/i.test(String(c.mimeType || "")));
+      } catch {
+      }
+    }
+    if (!isVideo) continue;
+    if (t.direction === "inactive" || t.direction === "recvonly") {
+      try {
+        t.direction = "sendrecv";
+      } catch {
+      }
+    }
+  }
+};
+applyAudioOutputDevice_fn = async function(deviceId) {
+  const id = String(deviceId || "");
+  const els = [this._boundRemoteEl, this._boundRemoteVideoEl].filter(Boolean);
+  for (const el of els) {
+    if (typeof el.setSinkId !== "function") continue;
+    try {
+      await el.setSinkId(id);
+    } catch {
+    }
+  }
+};
+applyAudioInputToCall_fn = async function() {
+  const stream = this.media?.localStream;
+  const liveAudio = stream?.getAudioTracks?.().find((t) => t.readyState === "live") || null;
+  const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+  if (!pc || !liveAudio || typeof pc.getSenders !== "function") return;
+  const sender = this._findAudioSender(pc);
+  if (!sender || typeof sender.replaceTrack !== "function") return;
+  if (sender.track === liveAudio) {
+    this._applyMuteToAudioSenderOnly();
+    return;
+  }
+  await sender.replaceTrack(liveAudio);
+  this._applyMuteToAudioSenderOnly();
+};
+/** Stop PiP track.clone() — clones keep the old camera lit in the browser chip. */
+releaseLocalPipPreview_fn = function({ protectSendTracks = false } = {}) {
+  const el = this._boundLocalEl;
+  if (!el) return;
+  try {
+    el._vphonePipClone?.stop?.();
+  } catch {
+  }
+  el._vphonePipClone = null;
+  el._vphonePipSourceId = "";
+  const protectedIds = /* @__PURE__ */ new Set();
+  if (protectSendTracks) {
+    for (const track of this.media?.localStream?.getVideoTracks?.() || []) {
+      if (track?.id) protectedIds.add(track.id);
+    }
+  }
+  try {
+    const stream = el.srcObject;
+    if (stream?.getTracks) {
+      for (const track of stream.getTracks()) {
+        if (protectedIds.has(track.id)) continue;
+        try {
+          track.stop();
+        } catch {
+        }
+      }
+    }
+  } catch {
+  }
+  try {
+    el.srcObject = null;
+  } catch {
+  }
+};
+/** Stop every video track on SIP.js SDH localMediaStream (separate from MediaManager). */
+purgeSdhLocalVideoTracks_fn = function() {
+  const sdh = this.session?.sessionDescriptionHandler;
+  const stream = sdh?.localMediaStream;
+  if (!stream?.getVideoTracks) return;
+  const liveSend = new Set(
+    (this.media?.localStream?.getVideoTracks?.() || []).filter((t) => t?.readyState === "live").map((t) => t.id)
+  );
+  for (const track of stream.getVideoTracks()) {
+    try {
+      stream.removeTrack(track);
+    } catch {
+    }
+    if (liveSend.has(track.id)) continue;
+    try {
+      track.stop();
+    } catch {
+    }
+  }
+};
+detachVideoSenderForSwitch_fn = async function() {
+  const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+  if (!pc || typeof pc.getSenders !== "function") return;
+  for (const sender of pc.getSenders()) {
+    const prev = sender?.track;
+    if (!prev || prev.kind !== "video") continue;
+    if (prev.readyState !== "ended") {
+      try {
+        prev.stop();
+      } catch {
+      }
+    }
+  }
+};
+forceVideoSenderEncodingActive_fn = async function(sender) {
+  if (!sender || typeof sender.getParameters !== "function") return;
+  const tryOnce = async () => {
+    const params = sender.getParameters();
+    if (!params) return false;
+    if (!params.encodings?.length) {
+      params.encodings = [{ active: true }];
+      if (typeof sender.setParameters === "function") {
+        await sender.setParameters(params);
+      }
+      return true;
+    }
+    let dirty = false;
+    for (const enc of params.encodings) {
+      if (enc && enc.active === false) {
+        enc.active = true;
+        dirty = true;
+      }
+    }
+    if (dirty && typeof sender.setParameters === "function") {
+      await sender.setParameters(params);
+    }
+    return !params.encodings.every((e) => e && e.active === false);
+  };
+  try {
+    if (await tryOnce()) return;
+  } catch {
+  }
+  await new Promise((resolve) => setTimeout(resolve, 40));
+  try {
+    await tryOnce();
+  } catch {
+  }
+};
+clearOutboundVideoWatchdog_fn = function() {
+  if (!this._videoSwitchWatchdog) return;
+  try {
+    clearTimeout(this._videoSwitchWatchdog);
+  } catch {
+  }
+  this._videoSwitchWatchdog = 0;
+};
+/** True when any known local video handle is still live (GUM / SDH / PiP / sender). */
+hasLiveLocalVideo_fn = function() {
+  const streams = [
+    this.media?.localStream,
+    this.session?.sessionDescriptionHandler?.localMediaStream,
+    this._boundLocalEl?.srcObject
+  ];
+  for (const stream of streams) {
+    for (const track of stream?.getVideoTracks?.() || []) {
+      if (track?.readyState === "live") return true;
+    }
+  }
+  if (this._boundLocalEl?._vphonePipClone?.readyState === "live") return true;
+  if (this._detachedVideoTrack?.readyState === "live") return true;
+  const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+  if (pc && typeof pc.getSenders === "function") {
+    for (const sender of pc.getSenders()) {
+      const track = sender?.track;
+      if (track?.kind === "video" && track.readyState === "live") return true;
+    }
+  }
+  return false;
+};
+releaseAllLocalVideoForSwitch_fn = async function() {
+  if (this._detachedVideoTrack) {
+    try {
+      this._detachedVideoTrack.stop();
+    } catch {
+    }
+    this._detachedVideoTrack = null;
+  }
+  __privateMethod(this, _PhoneCore_instances, releaseLocalPipPreview_fn).call(this);
+  __privateMethod(this, _PhoneCore_instances, purgeSdhLocalVideoTracks_fn).call(this);
+  await __privateMethod(this, _PhoneCore_instances, detachVideoSenderForSwitch_fn).call(this);
+  try {
+    this.media.stopLocalVideoTracks?.();
+  } catch {
+  }
+};
+waitForLocalVideoIdle_fn = async function(timeoutMs = 1e3) {
+  const started = Date.now();
+  while (__privateMethod(this, _PhoneCore_instances, hasLiveLocalVideo_fn).call(this)) {
+    if (Date.now() - started >= timeoutMs) break;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  await new Promise((resolve) => setTimeout(resolve, 80));
+};
+/**
+ * After cam switch: park send track off SIP.js localMediaStream.
+ * Outbound video is owned solely by RTCRtpSender.replaceTrack.
+ */
+syncSdhLocalVideoTrack_fn = function(nextVideo) {
+  __privateMethod(this, _PhoneCore_instances, parkSdhVideoAwayFromSendTrack_fn).call(this, nextVideo || null);
 };
 
 // ../../src/sdk/tab-leader.js
@@ -1846,7 +3191,7 @@ var PHONE_CONFIG_DEFAULTS = Object.freeze({
   MaxDidLength: 24
 });
 var PHONE_UI_FRAME_SIZE = Object.freeze({
-  width: "250px",
+  width: "280px",
   height: "457px"
 });
 var STORAGE_KEYS = Object.freeze([
@@ -2155,14 +3500,17 @@ var PhoneSDK = class {
   hangup() {
     return this.core.hangup();
   }
-  mute() {
-    return this.core.mute();
+  mute(forceMuted) {
+    return this.core.mute(forceMuted);
   }
   unmute() {
     return this.core.unmute();
   }
   toggleMute() {
     return this.core.toggleMute();
+  }
+  isMuted() {
+    return !!this.core.isMuted;
   }
   isOnHold() {
     return !!this.core.isOnHold;
@@ -2188,8 +3536,8 @@ var PhoneSDK = class {
   sendDTMF(digits, options) {
     return this.core.sendDTMF(digits, options);
   }
-  switchDevice(kind, deviceId) {
-    return this.core.switchDevice(kind, deviceId);
+  switchDevice(kind, deviceId, options) {
+    return this.core.switchDevice(kind, deviceId, options);
   }
   toggleRegistration() {
     return this.core.toggleRegistration();
@@ -2239,6 +3587,14 @@ function recentDirectionSvg(statusClass) {
   };
   return `<svg class="recentCallSvg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="${paths[kind]}"/></svg>`;
 }
+function backspaceIconSvg(size = 20) {
+  const s = Number(size) || 20;
+  return `<svg class="dialBackspaceIcon" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9.05 3.5h11.2C21.55 3.5 22.5 4.45 22.5 5.75v12.5c0 1.3-.95 2.25-2.25 2.25H9.05c-.55 0-1.08-.2-1.5-.55L1.6 13.3a1.75 1.75 0 0 1 0-2.6l5.95-6.65c.42-.35.95-.55 1.5-.55Zm2.55 4.2a.9.9 0 0 0-1.27 1.28L12.42 12l-2.09 2.02a.9.9 0 1 0 1.27 1.28L13.7 13.27l2.09 2.03a.9.9 0 0 0 1.27-1.28L14.97 12l2.09-2.02a.9.9 0 1 0-1.27-1.28L13.7 10.73l-2.1-2.03Z"/></svg>`;
+}
+function settingsIconSvg(size = 16) {
+  const s = Number(size) || 16;
+  return `<svg class="vphoneSettingsIcon" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94l-.36-2.54A.48.48 0 0 0 14 3h-4a.48.48 0 0 0-.48.41l-.36 2.54c-.58.22-1.12.53-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.64 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.76 14.52a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.38.3.59.22l2.39-.96c.5.41 1.04.72 1.62.94l.36 2.54c.05.24.25.41.48.41h4c.23 0 .43-.17.48-.41l.36-2.54c.58-.22 1.12-.53 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>`;
+}
 var FALLBACK_TEXT = {
   en: {
     refreshRegistration: "Refresh Registration",
@@ -2246,6 +3602,10 @@ var FALLBACK_TEXT = {
     settings: "Settings",
     language: "Language",
     audioVideo: "Audio / Video",
+    callFeatures: "Calls",
+    enableVideoCalling: "Video calling",
+    enableTransfer: "Call transfer",
+    enableConference: "Conference",
     speaker: "Speaker:",
     ringDevice: "Ring Device:",
     microphone: "Microphone:",
@@ -2280,7 +3640,7 @@ var FALLBACK_TEXT = {
     noContacts: "No contacts yet",
     noRecentCalls: "No call history yet",
     addContactCta: "Add new contact",
-    addContactAction: "Add",
+    addContactAction: "Add contact",
     deleteCallLog: "Delete this log",
     extensionShort: "Ext",
     copyNumber: "Copy",
@@ -2333,6 +3693,10 @@ var FALLBACK_TEXT = {
     more: "More",
     registration: "Registration",
     answerCall: "Answer",
+    answerVideoCall: "Video call",
+    answerWithVoice: "Answer with voice",
+    noCameraAnswerHint: "No camera. You can still answer and see their video.",
+    incomingVideo: "Incoming video",
     rejectCall: "Reject",
     mute: "Mute",
     unmute: "Unmute",
@@ -2356,7 +3720,7 @@ var FALLBACK_TEXT = {
     addContactTitle: "Add contact",
     namePlaceholder: "e.g. John Smith",
     numberPlaceholder: "e.g. 0901234567",
-    blindTransfer: "Direct transfer",
+    blindTransfer: "Transfer call",
     attendedTransfer: "Ask first",
     completeTransfer: "Complete Transfer",
     call: "Call",
@@ -2365,7 +3729,7 @@ var FALLBACK_TEXT = {
     deviceSettings: "Device Settings",
     sendDtmf: "Send DTMF",
     close: "Close",
-    transferSearchPlaceholder: "Enter number or name...",
+    transferSearchPlaceholder: "Enter number to transfer",
     dtmfPlaceholder: "Enter digits..."
   },
   vi: {
@@ -2374,6 +3738,10 @@ var FALLBACK_TEXT = {
     settings: "C\xE0i \u0111\u1EB7t",
     language: "Ng\xF4n ng\u1EEF",
     audioVideo: "\xC2m thanh / Video",
+    callFeatures: "Cu\u1ED9c g\u1ECDi",
+    enableVideoCalling: "G\u1ECDi video",
+    enableTransfer: "Chuy\u1EC3n cu\u1ED9c g\u1ECDi",
+    enableConference: "H\u1ED9i ngh\u1ECB",
     speaker: "Loa:",
     ringDevice: "Thi\u1EBFt b\u1ECB chu\xF4ng:",
     microphone: "Micro:",
@@ -2408,7 +3776,7 @@ var FALLBACK_TEXT = {
     noContacts: "Ch\u01B0a c\xF3 li\xEAn h\u1EC7",
     noRecentCalls: "Ch\u01B0a c\xF3 l\u1ECBch s\u1EED cu\u1ED9c g\u1ECDi",
     addContactCta: "Th\xEAm li\xEAn h\u1EC7 m\u1EDBi",
-    addContactAction: "Th\xEAm",
+    addContactAction: "Th\xEAm danh b\u1EA1",
     deleteCallLog: "X\xF3a log n\xE0y",
     extensionShort: "M\xE1y nh\xE1nh",
     copyNumber: "Sao ch\xE9p",
@@ -2461,6 +3829,10 @@ var FALLBACK_TEXT = {
     more: "Th\xEAm",
     registration: "\u0110\u0103ng k\xFD",
     answerCall: "Tr\u1EA3 l\u1EDDi",
+    answerVideoCall: "G\u1ECDi video",
+    answerWithVoice: "Tr\u1EA3 l\u1EDDi tho\u1EA1i",
+    noCameraAnswerHint: "Kh\xF4ng c\xF3 camera. B\u1EA1n v\u1EABn c\xF3 th\u1EC3 tr\u1EA3 l\u1EDDi v\xE0 xem video.",
+    incomingVideo: "G\u1ECDi video \u0111\u1EBFn",
     rejectCall: "T\u1EEB ch\u1ED1i",
     mute: "T\u1EAFt ti\u1EBFng",
     unmute: "B\u1EADt ti\u1EBFng",
@@ -2484,10 +3856,10 @@ var FALLBACK_TEXT = {
     addContactTitle: "Th\xEAm danh b\u1EA1",
     namePlaceholder: "vd: Nguy\u1EC5n V\u0103n A",
     numberPlaceholder: "vd: 0901234567",
-    blindTransfer: "Chuy\u1EC3n tr\u1EF1c ti\u1EBFp",
+    blindTransfer: "Chuy\u1EC3n cu\u1ED9c g\u1ECDi",
     attendedTransfer: "Chuy\u1EC3n c\xF3 trao \u0111\u1ED5i",
     completeTransfer: "Ho\xE0n t\u1EA5t chuy\u1EC3n",
-    transferSearchPlaceholder: "Nh\u1EADp s\u1ED1 ho\u1EB7c t\xEAn...",
+    transferSearchPlaceholder: "Nh\u1EADp s\u1ED1 c\u1EA7n chuy\u1EC3n",
     call: "G\u1ECDi",
     cancelCall: "H\u1EE7y g\u1ECDi",
     joinConferenceCall: "Tham gia h\u1ED9i ngh\u1ECB",
@@ -2503,6 +3875,10 @@ var LEGACY_LANG_KEYS = {
   settings: "settings",
   language: "language",
   audioVideo: "audio_video",
+  callFeatures: "call_features",
+  enableVideoCalling: "enable_video_calling",
+  enableTransfer: "enable_transfer",
+  enableConference: "enable_conference",
   speaker: "speaker",
   ringDevice: "ring_device",
   microphone: "microphone",
@@ -2711,7 +4087,11 @@ var DomRenderer = class {
       status: root.querySelector("[data-role='status']"),
       numberInput: root.querySelector("#dialText") || root.querySelector("#txtFindBuddy"),
       remoteMedia: root.querySelector("[data-role='remote-media']"),
+      remoteVideo: root.querySelector("[data-role='remote-video']"),
+      remoteVideoPaused: root.querySelector("[data-role='remote-video-paused']"),
       localMedia: root.querySelector("[data-role='local-media']"),
+      mediaLayer: root.querySelector("#vphoneMediaLayer"),
+      phoneShell: root.querySelector("#Phone"),
       searchArea: root.querySelector("#searchArea"),
       mobileTopBar: root.querySelector("#mobileTopBar"),
       contactsTabHeader: root.querySelector("#contactsTabHeader"),
@@ -2767,12 +4147,95 @@ var DomRenderer = class {
     if (userCallId && identity) userCallId.textContent = identity;
   }
   attachMedia(name, stream) {
-    const el = name === "local" ? this.refs.localMedia : this.refs.remoteMedia;
-    if (!el) return;
-    try {
-      el.srcObject = stream;
-    } catch {
-      el._vphoneDebugStream = stream;
+    const hasVideo = !!stream?.getVideoTracks?.().some((t) => t.readyState === "live");
+    const playInline = (el) => {
+      if (!el) return;
+      try {
+        el.setAttribute("playsinline", "");
+        el.setAttribute("webkit-playsinline", "");
+        el.disablePictureInPicture = true;
+      } catch {
+      }
+      void el.play?.().catch?.(() => {
+      });
+    };
+    if (name === "local") {
+      const el = this.refs.localMedia;
+      if (!el) return;
+      try {
+        const nextTrack = latestLiveVideoTrack(stream);
+        if (nextTrack) {
+          bindLocalPipElement(el, nextTrack);
+          playInline(el);
+        }
+        if (nextTrack) el.style.display = "";
+      } catch {
+        el._vphoneDebugStream = stream;
+      }
+      if (hasVideo) this.setVideoCallActive(true);
+      return;
+    }
+    const audioEl = this.refs.remoteMedia;
+    const videoEl = this.refs.remoteVideo;
+    if (audioEl) {
+      try {
+        if (audioEl.srcObject !== stream) audioEl.srcObject = stream;
+        playInline(audioEl);
+      } catch {
+        audioEl._vphoneDebugStream = stream;
+      }
+    }
+    if (videoEl) {
+      try {
+        if (hasVideo) {
+          if (videoEl.srcObject !== stream) videoEl.srcObject = stream;
+          videoEl.style.display = "";
+          playInline(videoEl);
+        }
+      } catch {
+        videoEl._vphoneDebugStream = stream;
+      }
+    }
+    if (hasVideo) this.setVideoCallActive(true);
+  }
+  setVideoCallActive(active) {
+    const shell = this.refs.phoneShell || this.root.querySelector("#Phone");
+    if (shell) shell.classList.toggle("hasVideoCall", !!active);
+    if (this.refs.mediaLayer) {
+      this.refs.mediaLayer.setAttribute("aria-hidden", active ? "false" : "true");
+    }
+    if (!active) this.setRemoteVideoPaused(false);
+  }
+  /**
+   * Gray overlay over remote video when frames are absent/stalled (hold sendrecv,
+   * peer camera off, or waiting for first frame). Does not rely on hiding <video>
+   * (CSS forces display:block during hasVideoCall). No text label — gray only.
+   */
+  setRemoteVideoPaused(paused) {
+    const layer = this.refs.mediaLayer;
+    const overlay = this.refs.remoteVideoPaused || this.root.querySelector?.("[data-role='remote-video-paused']");
+    if (layer) layer.classList.toggle("isRemoteVideoPaused", !!paused);
+    if (overlay) {
+      overlay.hidden = !paused;
+      overlay.setAttribute("aria-hidden", paused ? "false" : "true");
+    }
+  }
+  clearMedia() {
+    this.setVideoCallActive(false);
+    this.setRemoteVideoPaused(false);
+    clearLocalPipElement(this.refs.localMedia);
+    for (const el of [this.refs.remoteMedia, this.refs.remoteVideo, this.refs.localMedia]) {
+      if (!el) continue;
+      if (el !== this.refs.localMedia) {
+        try {
+          el.srcObject = null;
+        } catch {
+        }
+      }
+      if (el !== this.refs.remoteMedia && el.style) {
+        el.style.display = "none";
+        el.style.opacity = "";
+      }
     }
   }
   showTab(tabName) {
@@ -2857,9 +4320,59 @@ ensureLegacyPhoneJsLayout_fn = function() {
           <button type="button" id="tab-contacts" class="mainTab" data-label="Contacts"><i class="fa fa-address-book mainTabIcon"></i></button>
         </div>
         <div id="rightContent" class="rightContent" style="display:none;"></div>
+        <div id="vphoneMediaLayer" class="vphoneMediaLayer" aria-hidden="true">
+          <audio data-role="remote-media" autoplay playsinline></audio>
+          <video data-role="remote-video" class="vphoneRemoteVideo" autoplay playsinline muted disablePictureInPicture disableRemotePlayback webkit-playsinline style="display:none"></video>
+          <div class="vphoneRemoteVideoPaused" data-role="remote-video-paused" hidden aria-hidden="true"></div>
+        </div>
+        <!-- PiP must be outside #vphoneMediaLayer (z-index 3) or actionArea (z-index 12)
+             covers it and mute/button reflows make the preview vanish. -->
+        <video data-role="local-media" class="vphoneLocalVideo vphoneVideoPip" autoplay muted playsinline disablePictureInPicture disableRemotePlayback webkit-playsinline style="display:none"></video>
       </div>
     `;
 };
+function bindLocalPipElement(el, sourceTrack) {
+  if (!el || !sourceTrack || typeof MediaStream === "undefined") return false;
+  try {
+    if (el._vphonePipSourceId === sourceTrack.id && el.srcObject && !el.srcObject.getAudioTracks?.()?.length && el.srcObject.getVideoTracks?.()?.[0]?.readyState === "live") {
+      el.style.display = "";
+      void el.play?.().catch?.(() => {
+      });
+      return true;
+    }
+    try {
+      el._vphonePipClone?.stop?.();
+    } catch {
+    }
+    const clone = typeof sourceTrack.clone === "function" ? sourceTrack.clone() : sourceTrack;
+    el._vphonePipClone = clone !== sourceTrack ? clone : null;
+    el._vphonePipSourceId = sourceTrack.id;
+    el.srcObject = new MediaStream([clone]);
+    el.style.display = "";
+    void el.play?.().catch?.(() => {
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+function clearLocalPipElement(el) {
+  if (!el) return;
+  try {
+    el._vphonePipClone?.stop?.();
+  } catch {
+  }
+  el._vphonePipClone = null;
+  el._vphonePipSourceId = "";
+  try {
+    el.srcObject = null;
+  } catch {
+  }
+}
+function latestLiveVideoTrack(stream) {
+  const tracks = stream?.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
+  return tracks.length ? tracks[tracks.length - 1] : null;
+}
 function buildCallerDisplay(number, contactName, callerIdName) {
   const normalizedNumber = normalizeText(number);
   const normalizedContact = normalizeText(contactName);
@@ -2871,7 +4384,7 @@ function buildCallerDisplay(number, contactName, callerIdName) {
   if (normalizedNumber && primary !== normalizedNumber) secondary = normalizedNumber;
   return { primary, secondary, number: normalizedNumber, name: primary };
 }
-var _PhoneUI_instances, statusHoldActive_fn, mediaErrorStatus_fn, showMediaError_fn, flashActionError_fn, requestMediaForCall_fn, rejectIncomingForMedia_fn, answerCall_fn, openProfileMenu_fn, profileMenuItem_fn, popupHost_fn, closeProfileMenu_fn, confirmInPanel_fn, closePanelConfirm_fn, handleProfileMenuAction_fn, getDevices_fn, openSettings_fn, renderConfigExtension_fn, bindConfigPanel_fn, saveConfigPanel_fn, switchSelectedDevice_fn, syncHoldButtons_fn, runHoldAction_fn, reconnectLastCall_fn, transferCall_fn, startConference_fn, setBottomTabsVisible_fn, restoreIdleUi_fn, showActionPanel_fn, callPeerHtml_fn, resolveCallPeer_fn, renderIncomingCall_fn, renderCallProgress_fn, renderActiveCall_fn, startCallTimer_fn, stopCallTimer_fn, tickCallTimer_fn, callLabel_fn, isDtmfPanelOpen_fn, enqueueDtmfDigit_fn, bindDtmfKeyboard_fn, bindCallSurfaceControls_fn, isPanelVisible_fn, syncInCallOverlayState_fn, showTransferPanel_fn, hideTransferPanel_fn, submitTransferFromPanel_fn, showConferencePanel_fn, hideConferencePanel_fn, submitConferenceFromPanel_fn, showDtmfPanel_fn, hideDtmfPanel_fn, openInCallDeviceMenu_fn, openPresentMenu_fn, selectPresentSource_fn, deleteDialDigit_fn, bindTabButtons_fn, switchTab_fn, restoreActiveTab_fn, defaultDialpadToggles_fn, loadDialpadToggles_fn, saveDialpadToggles_fn, applyDialpadTogglesUi_fn, bindDialpadTogglesSync_fn, toggleDialpadSetting_fn, bindDialpadInputState_fn, bindDialpadDigits_fn, syncDialDeleteKeyState_fn, hideLoadingOverlay_fn, bindSearchInputState_fn, renderTabContent_fn, renderDialpad_fn, maxDidLength_fn, maxContactNameLength_fn, clampDialValue_fn, renderContacts_fn, recentGroupKey_fn, groupRecents_fn, isNumberInContacts_fn, copyTextToClipboard_fn, showToast_fn, recentCallSideLabel_fn, renderRecents_fn, bindRecentExpandedActions_fn, closeAllContactMenus_fn, bindContactExpandedActions_fn, deleteContactById_fn, handleClearTab_fn, applySavedAudioPreferences_fn, resolveRingtoneUrl_fn, startFallbackRinger_fn, stopFallbackRinger_fn, startRingtone_fn, stopRingtoneAudioElement_fn, stopRingtone_fn, getDbItem_fn, normalizeLanguage_fn, loadLanguagePack_fn, t_fn, applyLanguageToStaticLabels_fn, applyFeatureVisibility_fn, registrationDisplayUser_fn, getBoolConfig_fn, buddyStorageKey_fn, loadBuddyCollection_fn, saveBuddyCollection_fn, loadContactsFromStorage_fn, buildContactLookup_fn, loadRecentsFromStorage_fn, getRecentCallStatus_fn, parseRecentDate_fn, formatRecentClock_fn, formatRecentDay_fn, formatRecentDayKey_fn, formatBillsec_fn, toEpoch_fn, saveRecentFromCurrentCall_fn, deleteRecentById_fn, deleteRecentGroup_fn, clearAllRecents_fn, addContact_fn, updateContact_fn, promptAddContact_fn, hideAddContactSheet_fn, showAddContactPanel_fn, saveAddContactForm_fn, clearAllContacts_fn, toggleRegistration_fn;
+var _PhoneUI_instances, statusHoldActive_fn, mediaErrorStatus_fn, showMediaError_fn, flashActionError_fn, requestMediaForCall_fn, rejectIncomingForMedia_fn, isIncomingProbeActive_fn, invalidateIncomingProbe_fn, answerCall_fn, probeCameraUsable_fn, openProfileMenu_fn, profileMenuItem_fn, popupHost_fn, closeProfileMenu_fn, confirmInPanel_fn, closePanelConfirm_fn, handleProfileMenuAction_fn, getDevices_fn, openSettings_fn, renderConfigExtension_fn, bindSettingsSectionToggles_fn, bindConfigPanel_fn, saveConfigPanel_fn, switchSelectedDevice_fn, syncHoldButtons_fn, ensureLocalPipAlive_fn, refreshLocalVideoPreview_fn, setLocalCameraEnabled_fn, isLocalCameraEnabled_fn, syncVideoCallButtons_fn, toggleVideoCamera_fn, holdVideoCall_fn, resumeVideoCall_fn, runHoldAction_fn, reconnectLastCall_fn, transferCall_fn, startConference_fn, setBottomTabsVisible_fn, setRemoteVideoPausedUi_fn, stopRemoteVideoWatch_fn, watchRemoteVideo_fn, restoreIdleUi_fn, showActionPanel_fn, callPeerHtml_fn, peerForActiveCall_fn, resolveCallPeer_fn, renderIncomingCall_fn, renderCallProgress_fn, renderVideoCallProgress_fn, incallControlBarHtml_fn, incallTabPanelsHtml_fn, setInCallTab_fn, incallSelectedDeviceId_fn, shortDeviceLabel_fn, fillInCallDevicesPanel_fn, closeInCallDeviceMenus_fn, applyInCallDeviceChoice_fn, renderActiveCall_fn, renderActiveVideoCall_fn, cacheVideoInputCount_fn, callAudioMetersHtml_fn, startCallAudioMeters_fn, zeroMicMeter_fn, stopCallAudioMeters_fn, startCallTimer_fn, stopCallTimer_fn, tickCallTimer_fn, callLabel_fn, isDtmfPanelOpen_fn, enqueueDtmfDigit_fn, isEditableKeyTarget_fn, bindDtmfKeyboard_fn, bindCallSurfaceControls_fn, isPanelVisible_fn, syncInCallOverlayState_fn, showTransferPanel_fn, hideTransferPanel_fn, submitTransferFromPanel_fn, showConferencePanel_fn, hideConferencePanel_fn, submitConferenceFromPanel_fn, showDtmfPanel_fn, hideDtmfPanel_fn, openInCallDeviceMenu_fn, openPresentMenu_fn, selectPresentSource_fn, deleteDialDigit_fn, bindTabButtons_fn, switchTab_fn, restoreActiveTab_fn, defaultDialpadToggles_fn, loadDialpadToggles_fn, saveDialpadToggles_fn, applyDialpadTogglesUi_fn, bindDialpadTogglesSync_fn, toggleDialpadSetting_fn, dialInputSuppressesSoftKeyboard_fn, applyDialInputKeyboardMode_fn, bindDialpadInputState_fn, bindDialpadDigits_fn, syncDialDeleteKeyState_fn, hideLoadingOverlay_fn, bindSearchInputState_fn, renderTabContent_fn, renderDialpad_fn, maxDidLength_fn, maxContactNameLength_fn, clampDialValue_fn, renderContacts_fn, recentGroupKey_fn, groupRecents_fn, isNumberInContacts_fn, copyTextToClipboard_fn, showToast_fn, recentCallSideLabel_fn, renderRecents_fn, bindRecentExpandedActions_fn, closeAllContactMenus_fn, bindContactExpandedActions_fn, deleteContactById_fn, handleClearTab_fn, applySavedAudioPreferences_fn, startMediaPermissionWatch_fn, pickResyncedDeviceId_fn, refreshOpenSettingsDeviceSelects_fn, resyncMediaDevicesFromBrowser_fn, preferPhysicalCameraIfNeeded_fn, resolveRingtoneUrl_fn, startFallbackRinger_fn, stopFallbackRinger_fn, startRingtone_fn, stopRingtoneAudioElement_fn, stopRingtone_fn, getDbItem_fn, normalizeLanguage_fn, loadLanguagePack_fn, t_fn, applyLanguageToStaticLabels_fn, applyFeatureVisibility_fn, registrationDisplayUser_fn, getBoolConfig_fn, buddyStorageKey_fn, loadBuddyCollection_fn, saveBuddyCollection_fn, loadContactsFromStorage_fn, buildContactLookup_fn, loadRecentsFromStorage_fn, getRecentCallStatus_fn, parseRecentDate_fn, formatRecentClock_fn, formatRecentDay_fn, formatRecentDayKey_fn, formatBillsec_fn, toEpoch_fn, saveRecentFromCurrentCall_fn, deleteRecentById_fn, deleteRecentGroup_fn, clearAllRecents_fn, addContact_fn, updateContact_fn, promptAddContact_fn, hideAddContactSheet_fn, showAddContactPanel_fn, saveAddContactForm_fn, clearAllContacts_fn, toggleRegistration_fn;
 var PhoneUI = class {
   constructor({ root, sdk, config = {}, deps = {} } = {}) {
     __privateAdd(this, _PhoneUI_instances);
@@ -2929,12 +4442,15 @@ var PhoneUI = class {
     this.activeTab = "dialpad";
     this.tabSearch = { contacts: "", recents: "", dialpad: "" };
     this.callConnected = false;
+    this._incomingProbeSeq = 0;
     this.recentExpandedById = {};
     this.recentGroups = [];
     this.editingContactId = "";
     this.contacts = __privateMethod(this, _PhoneUI_instances, loadContactsFromStorage_fn).call(this);
     this.recents = __privateMethod(this, _PhoneUI_instances, loadRecentsFromStorage_fn).call(this);
     __privateMethod(this, _PhoneUI_instances, applySavedAudioPreferences_fn).call(this);
+    void __privateMethod(this, _PhoneUI_instances, preferPhysicalCameraIfNeeded_fn).call(this);
+    __privateMethod(this, _PhoneUI_instances, startMediaPermissionWatch_fn).call(this);
     this.profileMenu = null;
     this.returnTab = "dialpad";
     this.activeCall = null;
@@ -2947,9 +4463,14 @@ var PhoneUI = class {
   }
   mount() {
     const runCallAction = (fn) => {
-      void Promise.resolve().then(() => fn()).catch((err) => {
+      try {
+        const result = fn();
+        if (result && typeof result.then === "function") {
+          void result.catch((err) => __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Call failed"));
+        }
+      } catch (err) {
         __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Call failed");
-      });
+      }
     };
     bindControls(this.root, {
       onCall: () => runCallAction(() => this.call()),
@@ -2960,7 +4481,7 @@ var PhoneUI = class {
         __privateMethod(this, _PhoneUI_instances, stopRingtone_fn).call(this);
         return this.sdk.hangup();
       },
-      onMute: () => this.sdk.mute(),
+      onMute: () => this.sdk.mute?.(true),
       onHold: () => this.toggleHold(),
       onReconnect: () => __privateMethod(this, _PhoneUI_instances, reconnectLastCall_fn).call(this),
       onTransfer: () => __privateMethod(this, _PhoneUI_instances, transferCall_fn).call(this),
@@ -2999,12 +4520,15 @@ var PhoneUI = class {
       const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, call?.from || call?.displayName || "", {
         displayName: call?.displayName || ""
       });
+      const incomingProbeId = ++this._incomingProbeSeq;
       this.activeCall = {
         direction: "incoming",
         from: call?.from || "",
         target: call?.from || "",
         number: caller.number || "",
-        displayName: caller.name || caller.primary || ""
+        displayName: caller.name || caller.primary || "",
+        video: !!call?.video,
+        incomingProbeId
       };
       this.currentCallLog = {
         direction: "incoming",
@@ -3019,55 +4543,106 @@ var PhoneUI = class {
         return;
       }
       __privateMethod(this, _PhoneUI_instances, renderIncomingCall_fn).call(this, call);
+      const probeToken = incomingProbeId;
+      const videoCameraProbe = call?.video ? __privateMethod(this, _PhoneUI_instances, probeCameraUsable_fn).call(this).then((ok) => {
+        if (!__privateMethod(this, _PhoneUI_instances, isIncomingProbeActive_fn).call(this, probeToken)) return !!ok;
+        this.activeCall.cameraUsable = !!ok;
+        __privateMethod(this, _PhoneUI_instances, renderIncomingCall_fn).call(this, { ...call, video: true, cameraUsable: !!ok });
+        return !!ok;
+      }) : Promise.resolve(false);
+      if (call?.video) {
+        void videoCameraProbe;
+      }
       this.renderer.setStatus(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming"));
       this.notifications.notifyIncomingCall(call?.from);
       __privateMethod(this, _PhoneUI_instances, startRingtone_fn).call(this);
       if (this.dialpadToggles.auto) {
-        window.setTimeout(() => {
-          void __privateMethod(this, _PhoneUI_instances, answerCall_fn).call(this);
-        }, 0);
+        void videoCameraProbe.then((cameraOk) => {
+          if (!__privateMethod(this, _PhoneUI_instances, isIncomingProbeActive_fn).call(this, probeToken)) return;
+          const withVideo = !!(this.activeCall.video && cameraOk);
+          return __privateMethod(this, _PhoneUI_instances, answerCall_fn).call(this, { video: withVideo });
+        });
       }
     });
-    this.sdk.on("outgoing-call", ({ target }) => {
-      const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, target || "", {});
+    this.sdk.on("outgoing-call", ({ target, video } = {}) => {
+      const prevNumber = this.activeCall?.number || this.activeCall?.target || "";
+      const prevName = this.activeCall?.displayName || "";
+      const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, target || prevNumber || "", {
+        displayName: prevName
+      });
+      const nextNumber = caller.number || target || prevNumber || "";
+      const nextName = (caller.name && caller.name !== "Unknown" ? caller.name : "") || (caller.primary && caller.primary !== "Unknown" ? caller.primary : "") || prevName || nextNumber;
       this.activeCall = {
+        ...this.activeCall || {},
         direction: "outgoing",
-        target: target || "",
-        number: caller.number || target || "",
-        displayName: caller.name || caller.primary || ""
+        target: target || this.activeCall?.target || nextNumber,
+        number: nextNumber,
+        displayName: nextName,
+        video: !!(this.activeCall?.video || video)
       };
-      this.currentCallLog = {
-        direction: "outgoing",
-        number: caller.number || target || "",
-        name: caller.name || caller.primary || target || "",
-        startedAt: /* @__PURE__ */ new Date(),
-        answeredAt: null
-      };
-      __privateMethod(this, _PhoneUI_instances, renderCallProgress_fn).call(this, target);
-      this.renderer.setStatus(`Calling ${caller.name || target}`);
+      if (!this.currentCallLog) {
+        this.currentCallLog = {
+          direction: "outgoing",
+          number: nextNumber,
+          name: nextName,
+          startedAt: /* @__PURE__ */ new Date(),
+          answeredAt: null
+        };
+      }
+      if (!(this.activeCall?.video && this.root.querySelector(".vphoneVideoCallScreen[data-call-state='progress']"))) {
+        __privateMethod(this, _PhoneUI_instances, renderCallProgress_fn).call(this, nextNumber || target);
+      }
+      this.renderer.setStatus(`Calling ${nextName || target}`);
     });
     this.sdk.on("call-connected", (payload = {}) => {
       __privateMethod(this, _PhoneUI_instances, stopRingtone_fn).call(this);
       this.notifications.clear();
+      __privateMethod(this, _PhoneUI_instances, invalidateIncomingProbe_fn).call(this);
       this.callConnected = true;
-      const peer = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, this.activeCall?.number || this.activeCall?.target || this.activeCall?.from || "", { displayName: this.activeCall?.displayName || "" });
+      const peer = __privateMethod(this, _PhoneUI_instances, peerForActiveCall_fn).call(this, "");
+      const nextNumber = peer.number || this.activeCall?.number || this.activeCall?.target || "";
+      const nextName = (peer.name && peer.name !== "Unknown" ? peer.name : "") || (peer.primary && peer.primary !== "Unknown" ? peer.primary : "") || this.activeCall?.displayName || nextNumber;
       this.activeCall = {
         ...this.activeCall || {},
         direction: payload.direction || this.activeCall?.direction || "active",
-        number: peer.number || this.activeCall?.number || "",
-        displayName: peer.name || peer.primary || this.activeCall?.displayName || ""
+        number: nextNumber,
+        displayName: nextName,
+        video: !!(this.activeCall?.video || payload.video)
       };
       if (this.currentCallLog) this.currentCallLog.answeredAt = /* @__PURE__ */ new Date();
+      if (this.activeCall?.video && this.activeCall?.cameraEnabled === false) {
+        const local = this.renderer.refs?.localMedia;
+        if (local?.style) local.style.display = "none";
+      }
       __privateMethod(this, _PhoneUI_instances, renderActiveCall_fn).call(this);
+      if (this.activeCall?.video) {
+        try {
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          if (remote) {
+            this.renderer.attachMedia("remote", remote);
+            __privateMethod(this, _PhoneUI_instances, watchRemoteVideo_fn).call(this, remote);
+          }
+          void this.renderer.refs?.remoteVideo?.play?.().catch?.(() => {
+          });
+        } catch {
+        }
+      }
       __privateMethod(this, _PhoneUI_instances, startCallTimer_fn).call(this);
+      __privateMethod(this, _PhoneUI_instances, startCallAudioMeters_fn).call(this);
       this.renderer.setStatus(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "connected"));
     });
     this.sdk.on("call-ended", () => {
       __privateMethod(this, _PhoneUI_instances, stopRingtone_fn).call(this);
       __privateMethod(this, _PhoneUI_instances, stopCallTimer_fn).call(this);
+      __privateMethod(this, _PhoneUI_instances, stopCallAudioMeters_fn).call(this);
       this.notifications.clear();
       __privateMethod(this, _PhoneUI_instances, saveRecentFromCurrentCall_fn).call(this);
       __privateMethod(this, _PhoneUI_instances, restoreIdleUi_fn).call(this);
+      try {
+        this.sdk?.core?.media?.clearCallDeviceOverrides?.();
+      } catch {
+      }
+      __privateMethod(this, _PhoneUI_instances, applySavedAudioPreferences_fn).call(this);
       const regState2 = this.sdk.getRegistrationState?.() || {};
       this.renderer.setRegistrationState({
         ...regState2,
@@ -3092,15 +4667,48 @@ var PhoneUI = class {
       const unmute = this.root.querySelector("#line-1-btn-Unmute");
       if (mute) mute.style.display = muted ? "none" : "";
       if (unmute) unmute.style.display = muted ? "" : "none";
+      if (muted) __privateMethod(this, _PhoneUI_instances, zeroMicMeter_fn).call(this);
     });
     this.sdk.on("hold-changed", ({ onHold, pending } = {}) => {
-      __privateMethod(this, _PhoneUI_instances, syncHoldButtons_fn).call(this, !!onHold, !!pending);
+      __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, !!pending);
       if (!pending) {
         this.renderer.setStatus(onHold ? __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "onHold") : __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "resumed"));
+        __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this, true);
+        try {
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          if (remote) this.renderer.attachMedia("remote", remote);
+        } catch {
+        }
+        if (onHold) {
+          __privateMethod(this, _PhoneUI_instances, zeroMicMeter_fn).call(this);
+          if (this.activeCall?.video) __privateMethod(this, _PhoneUI_instances, setRemoteVideoPausedUi_fn).call(this, true);
+        } else if (this.activeCall?.video) {
+          __privateMethod(this, _PhoneUI_instances, setRemoteVideoPausedUi_fn).call(this, false);
+          const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+          try {
+            const videoEl = this.renderer.refs?.remoteVideo;
+            if (videoEl && remote) {
+              videoEl.srcObject = null;
+              videoEl.srcObject = remote;
+              void videoEl.play?.().catch?.(() => {
+              });
+            }
+          } catch {
+          }
+          __privateMethod(this, _PhoneUI_instances, watchRemoteVideo_fn).call(this, remote);
+          __privateMethod(this, _PhoneUI_instances, ensureLocalPipAlive_fn).call(this, { rebind: true });
+        }
       }
     });
-    this.sdk.on("local-stream", (stream) => this.renderer.attachMedia("local", stream));
-    this.sdk.on("remote-stream", (stream) => this.renderer.attachMedia("remote", stream));
+    this.sdk.on("local-stream", (stream) => {
+      if (this.sdk?.core?._videoSwitchInProgress) return;
+      this.renderer.attachMedia("local", stream);
+      __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this, false);
+    });
+    this.sdk.on("remote-stream", (stream) => {
+      this.renderer.attachMedia("remote", stream);
+      __privateMethod(this, _PhoneUI_instances, watchRemoteVideo_fn).call(this, stream);
+    });
     this.sdk.on("registration-changed", ({ online, user, error, status } = {}) => {
       const displayUser = __privateMethod(this, _PhoneUI_instances, registrationDisplayUser_fn).call(this, user);
       if (displayUser && displayUser !== "default") this.profileUserID = displayUser;
@@ -3108,7 +4716,9 @@ var PhoneUI = class {
       if (__privateMethod(this, _PhoneUI_instances, statusHoldActive_fn).call(this)) return;
       if (online) {
         this.renderer.setStatus(this.dialpadToggles.dnd ? __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "doNotDisturb") : __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "online"));
-        void this.sdk.warmMedia?.({ audio: true, video: false });
+        if (!this.activeCall && !this.sdk?.core?.session) {
+          void this.sdk.warmMedia?.({ audio: true, video: false });
+        }
       } else if (status === "register-failed" || error) {
         const errText = String(error || this.renderer.lastRegistrationError || "").trim();
         this.renderer.setStatus(errText || __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "registerFailed"));
@@ -3165,28 +4775,38 @@ var PhoneUI = class {
       extraHeaders: Array.isArray(options.extraHeaders) ? options.extraHeaders : void 0,
       constraints: options.constraints
     };
-    try {
-      await __privateMethod(this, _PhoneUI_instances, requestMediaForCall_fn).call(this, { video: wantVideo, constraints: options.constraints });
-    } catch (err) {
-      __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Call failed");
-      return;
-    }
     const peer = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, dialTarget, { displayName: "" });
+    const peerNumber = peer.number || dialTarget;
+    const peerName = (peer.name && peer.name !== "Unknown" ? peer.name : "") || (peer.primary && peer.primary !== "Unknown" ? peer.primary : "") || peerNumber;
     this.activeCall = {
       direction: "outgoing",
       target: dialTarget,
-      number: peer.number || dialTarget,
-      displayName: peer.name || peer.primary || ""
+      number: peerNumber,
+      displayName: peerName,
+      video: wantVideo
     };
     this.currentCallLog = {
       direction: "outgoing",
-      number: peer.number || dialTarget,
-      name: peer.name || peer.primary || dialTarget,
+      number: peerNumber,
+      name: peerName,
       startedAt: /* @__PURE__ */ new Date(),
       answeredAt: null
     };
-    __privateMethod(this, _PhoneUI_instances, renderCallProgress_fn).call(this, dialTarget);
+    if (wantVideo) {
+      this.renderer.setVideoCallActive(true);
+      __privateMethod(this, _PhoneUI_instances, renderVideoCallProgress_fn).call(this, dialTarget);
+    } else {
+      __privateMethod(this, _PhoneUI_instances, renderCallProgress_fn).call(this, dialTarget);
+    }
     this.renderer.setStatus(`Calling ${peer.name || dialTarget}`);
+    try {
+      if (wantVideo) await __privateMethod(this, _PhoneUI_instances, preferPhysicalCameraIfNeeded_fn).call(this);
+      await __privateMethod(this, _PhoneUI_instances, requestMediaForCall_fn).call(this, { video: wantVideo, constraints: options.constraints });
+    } catch (err) {
+      __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Call failed");
+      __privateMethod(this, _PhoneUI_instances, restoreIdleUi_fn).call(this);
+      return;
+    }
     try {
       await this.sdk.call(dialTarget, callOptions);
     } catch (err) {
@@ -3208,6 +4828,19 @@ var PhoneUI = class {
     if (this.sdk.isOnHold?.()) return __privateMethod(this, _PhoneUI_instances, runHoldAction_fn).call(this, () => this.sdk.resume());
     return __privateMethod(this, _PhoneUI_instances, runHoldAction_fn).call(this, () => this.sdk.hold());
   }
+  async setLanguage(language) {
+    const lang = __privateMethod(this, _PhoneUI_instances, normalizeLanguage_fn).call(this, language);
+    this.language = lang;
+    try {
+      this.localDB?.setItem?.("Language", lang);
+    } catch {
+    }
+    await __privateMethod(this, _PhoneUI_instances, loadLanguagePack_fn).call(this, lang);
+    __privateMethod(this, _PhoneUI_instances, applyLanguageToStaticLabels_fn).call(this);
+    if (!this.activeCall && !this.root.querySelector(".configExtensionScreen")) {
+      __privateMethod(this, _PhoneUI_instances, renderTabContent_fn).call(this, this.activeTab || "dialpad");
+    }
+  }
 };
 _PhoneUI_instances = new WeakSet();
 statusHoldActive_fn = function() {
@@ -3216,10 +4849,16 @@ statusHoldActive_fn = function() {
 mediaErrorStatus_fn = function(err, fallbackPrefix = "Error") {
   const name = String(err?.name || "");
   const raw = String(err?.message || err || "").trim();
+  if (name === "NotReadableError" || name === "AbortError" || /not readable|could not start|device in use|in use/i.test(raw)) {
+    return __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mediaPermissionFailed");
+  }
+  if (/camera/i.test(raw) || name === "NotAllowedError" && /camera|video/i.test(raw)) {
+    return __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mediaPermissionFailed");
+  }
   if (name === "NotAllowedError" || name === "PermissionDeniedError" || /permission|not allowed|denied|microphone/i.test(raw)) {
     return __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "micPermissionDenied");
   }
-  if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+  if (name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError") {
     return __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mediaPermissionFailed");
   }
   return raw ? `${fallbackPrefix}: ${raw}` : __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mediaPermissionFailed");
@@ -3278,6 +4917,12 @@ requestMediaForCall_fn = async function({ video = false, constraints } = {}) {
   if (!liveAudio.length) {
     throw Object.assign(new Error("Microphone permission required"), { name: "NotAllowedError" });
   }
+  if (video) {
+    const liveVideo = stream?.getVideoTracks?.().filter((track) => track.readyState === "live") || [];
+    if (!liveVideo.length) {
+      throw Object.assign(new Error("Camera permission required"), { name: "NotAllowedError" });
+    }
+  }
   return stream;
 };
 rejectIncomingForMedia_fn = async function(reasonPhrase = "Microphone unavailable") {
@@ -3293,9 +4938,33 @@ rejectIncomingForMedia_fn = async function(reasonPhrase = "Microphone unavailabl
   } catch {
   }
 };
+isIncomingProbeActive_fn = function(token) {
+  return !!(token != null && this.activeCall?.incomingProbeId === token && !this.callConnected && this.activeCall?.direction === "incoming");
+};
+invalidateIncomingProbe_fn = function() {
+  if (this.activeCall && this.activeCall.incomingProbeId != null) {
+    this.activeCall.incomingProbeId = null;
+  }
+};
 answerCall_fn = async function(options = {}) {
+  __privateMethod(this, _PhoneUI_instances, invalidateIncomingProbe_fn).call(this);
   __privateMethod(this, _PhoneUI_instances, stopRingtone_fn).call(this);
+  if (options.video) await __privateMethod(this, _PhoneUI_instances, preferPhysicalCameraIfNeeded_fn).call(this);
   const wantVideo = !!options.video;
+  const voiceAnswerOnVideoCall = !wantVideo && !!this.activeCall?.video;
+  if (voiceAnswerOnVideoCall) {
+    this.activeCall = { ...this.activeCall, cameraEnabled: false };
+    try {
+      this.sdk.core.localVideoEnabled = false;
+    } catch {
+    }
+  } else if (wantVideo) {
+    this.activeCall = { ...this.activeCall || {}, cameraEnabled: true, video: true };
+    try {
+      this.sdk.core.localVideoEnabled = true;
+    } catch {
+    }
+  }
   try {
     await __privateMethod(this, _PhoneUI_instances, requestMediaForCall_fn).call(this, { video: wantVideo, constraints: options.constraints });
   } catch (err) {
@@ -3312,6 +4981,23 @@ answerCall_fn = async function(options = {}) {
   }
   try {
     await this.sdk.answer(options);
+    if (wantVideo) {
+      __privateMethod(this, _PhoneUI_instances, setLocalCameraEnabled_fn).call(this, true);
+      __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this, true);
+      try {
+        const remote = this.sdk?.core?.session?.sessionDescriptionHandler?.remoteMediaStream;
+        if (remote) {
+          this.renderer.attachMedia("remote", remote);
+          __privateMethod(this, _PhoneUI_instances, watchRemoteVideo_fn).call(this, remote);
+        }
+        void this.renderer.refs?.remoteVideo?.play?.().catch?.(() => {
+        });
+      } catch {
+      }
+    } else if (voiceAnswerOnVideoCall) {
+      const local = this.renderer.refs?.localMedia;
+      if (local?.style) local.style.display = "none";
+    }
   } catch (err) {
     __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Answer failed");
     await __privateMethod(this, _PhoneUI_instances, rejectIncomingForMedia_fn).call(this, "Answer failed");
@@ -3321,6 +5007,33 @@ answerCall_fn = async function(options = {}) {
     if (this._statusHoldText) {
       this.renderer.setStatus(this._statusHoldText);
       __privateMethod(this, _PhoneUI_instances, flashActionError_fn).call(this, this._statusHoldText);
+    }
+  }
+};
+probeCameraUsable_fn = async function() {
+  try {
+    const devices = await this.sdk.listDevices?.() || await this.sdk.core?.media?.listDevices?.() || [];
+    const cams = (devices || []).filter((d) => d.kind === "videoinput");
+    if (!cams.length) return false;
+  } catch {
+  }
+  const md = this.sdk?.core?.media?.mediaDevices || (typeof navigator !== "undefined" ? navigator.mediaDevices : null);
+  if (!md?.getUserMedia) return false;
+  let stream = null;
+  try {
+    stream = await md.getUserMedia({ audio: false, video: true });
+    const live = stream.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
+    return live.length > 0;
+  } catch {
+    return false;
+  } finally {
+    if (stream) {
+      for (const t of stream.getTracks()) {
+        try {
+          t.stop();
+        } catch {
+        }
+      }
     }
   }
 };
@@ -3370,8 +5083,11 @@ openProfileMenu_fn = function(anchor) {
   menu.style.left = `${Math.max(10, Math.min(leftBase, maxLeft))}px`;
   menu.style.top = `${Math.max(10, Math.min(topBase, maxTop))}px`;
   const outsideClick = (event) => {
-    if (anchor && anchor.contains(event.target)) return;
-    if (this.profileMenu && !this.profileMenu.contains(event.target)) __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
+    const path = typeof event.composedPath === "function" ? event.composedPath() : null;
+    if (anchor && (anchor.contains(event.target) || path && path.includes(anchor))) return;
+    if (this.profileMenu && !this.profileMenu.contains(event.target) && !(path && path.includes(this.profileMenu))) {
+      __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
+    }
   };
   const escapeKey = (event) => {
     if (event.key === "Escape") __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
@@ -3516,9 +5232,16 @@ renderConfigExtension_fn = async function(mode = "extension") {
         <div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "sipPassword"))}: ${requiredMark}</div>
         <div><input id="Configure_Account_Password" class="UiInputText" type="password" value="" autocomplete="new-password" placeholder="${escapeHtml(this.config.Password || readStorageValue("Password") ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : "")}"></div>
       </div>`;
+  const videoCallingOn = __privateMethod(this, _PhoneUI_instances, getBoolConfig_fn).call(this, "EnableVideoCalling", false);
+  const transferOn = __privateMethod(this, _PhoneUI_instances, getBoolConfig_fn).call(this, "EnableTransfer", true);
   const settingsHtml = isSettings ? `
-      <div class="UiTextHeading"><i class="fa fa-video-camera UiTextHeadingIcon" style="background-color:#208e3c"></i> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "audioVideo"))}</div>
-      <div id="Audio_Video_Html">
+      <div class="UiTextHeading settingsSectionCollapsed" data-settings-section="call-features" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-phone UiTextHeadingIcon" style="background-color:#2563eb"></i> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "callFeatures"))}</div>
+      <div id="Call_Features_Html" data-settings-body="call-features" hidden>
+        <div><input type="checkbox" id="Settings_EnableVideoCalling"${videoCallingOn ? " checked" : ""}><label for="Settings_EnableVideoCalling"> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "enableVideoCalling"))}</label></div>
+        <div><input type="checkbox" id="Settings_EnableTransfer"${transferOn ? " checked" : ""}><label for="Settings_EnableTransfer"> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "enableTransfer"))}</label></div>
+      </div>
+      <div class="UiTextHeading settingsSectionCollapsed" data-settings-section="audio-video" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-video-camera UiTextHeadingIcon" style="background-color:#208e3c"></i> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "audioVideo"))}</div>
+      <div id="Audio_Video_Html" data-settings-body="audio-video" hidden>
         <div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "speaker"))}</div>
         <div><select id="playbackSrc" style="width:100%">${deviceOptions(spk, "(Default Speaker)", selectedSpeaker)}</select></div>
         <div class="Settings_VolumeOutput_Container"><div id="Settings_SpeakerOutput" class="Settings_VolumeOutput"></div></div>
@@ -3532,11 +5255,11 @@ renderConfigExtension_fn = async function(mode = "extension") {
         <div><input type="checkbox" id="Settings_AutoGainControl"${agcOn ? " checked" : ""}><label for="Settings_AutoGainControl"> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "autoGainControl"))}</label></div>
         <div><input type="checkbox" id="Settings_EchoCancellation"${echoOn ? " checked" : ""}><label for="Settings_EchoCancellation"> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "echoCancellation"))}</label></div>
         <div><input type="checkbox" id="Settings_NoiseSuppression"${noiseOn ? " checked" : ""}><label for="Settings_NoiseSuppression"> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "noiseSuppression"))}</label></div>
-        ${this.enableVideoCalling ? `<div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "camera"))}</div><div><select id="previewVideoSrc" style="width:100%">${deviceOptions(cam, "(Default Camera)", selectedCam)}</select></div>` : ""}
+        ${videoCallingOn ? `<div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "camera"))}</div><div><select id="previewVideoSrc" style="width:100%">${deviceOptions(cam, "(Default Camera)", selectedCam)}</select></div>` : ""}
       </div>` : "";
   const languageHtml = isSettings || isLanguage ? `
-      <div class="UiTextHeading"><i class="fa fa-language UiTextHeadingIcon" style="background-color:#6b7280"></i> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "language"))}</div>
-      <div id="Language_Html">
+      <div class="UiTextHeading settingsSectionCollapsed" data-settings-section="language" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-language UiTextHeadingIcon" style="background-color:#6b7280"></i> ${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "language"))}</div>
+      <div id="Language_Html" data-settings-body="language" hidden>
         <div class="UiText">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "language"))}:</div>
         <div><select id="Settings_Language" class="UiInputText">${languageOptions.map(([value, label]) => `<option value="${escapeHtml(value)}"${value === currentLanguage ? " selected" : ""}>${escapeHtml(label)}</option>`).join("")}</select></div>
       </div>` : "";
@@ -3552,7 +5275,40 @@ renderConfigExtension_fn = async function(mode = "extension") {
         </div>
       </div>`, { coverTabs: true });
   __privateMethod(this, _PhoneUI_instances, bindConfigPanel_fn).call(this, mode);
+  __privateMethod(this, _PhoneUI_instances, bindSettingsSectionToggles_fn).call(this);
   this.renderer.setStatus(title);
+};
+bindSettingsSectionToggles_fn = function() {
+  const form = this.root.querySelector(".configExtensionForm");
+  if (!form) return;
+  const headings = form.querySelectorAll(".UiTextHeading[data-settings-section]");
+  headings.forEach((heading) => {
+    const sectionId = heading.getAttribute("data-settings-section");
+    const body = form.querySelector(`[data-settings-body="${sectionId}"]`);
+    if (!body) return;
+    const apply = (collapsed) => {
+      heading.classList.toggle("settingsSectionCollapsed", collapsed);
+      heading.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      body.hidden = !!collapsed;
+    };
+    const remembered = this._settingsSectionCollapsed?.[sectionId];
+    apply(remembered === void 0 ? true : !!remembered);
+    const toggle = () => {
+      const next = !heading.classList.contains("settingsSectionCollapsed");
+      if (!this._settingsSectionCollapsed) this._settingsSectionCollapsed = {};
+      this._settingsSectionCollapsed[sectionId] = next;
+      apply(next);
+    };
+    heading.addEventListener("click", (event) => {
+      event.preventDefault();
+      toggle();
+    });
+    heading.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      toggle();
+    });
+  });
 };
 bindConfigPanel_fn = function(mode) {
   const save = this.root.querySelector("#Config_Save");
@@ -3604,8 +5360,22 @@ bindConfigPanel_fn = function(mode) {
     message: __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "confirmResetSettings"),
     confirmText: __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "resetSettings"),
     onConfirm: async () => {
-      ["AudioOutputId", "AudioSrcId", "RingOutputId", "VideoSrcId", "Language", "NoiseSuppression", "EchoCancellation", "AutoGainControl", "DialpadToggles"].forEach((key) => this.localDB?.removeItem(key));
+      [
+        "AudioOutputId",
+        "AudioSrcId",
+        "RingOutputId",
+        "VideoSrcId",
+        "Language",
+        "NoiseSuppression",
+        "EchoCancellation",
+        "AutoGainControl",
+        "DialpadToggles",
+        "EnableVideoCalling",
+        "EnableTransfer"
+      ].forEach((key) => this.localDB?.removeItem(key));
       this.language = __privateMethod(this, _PhoneUI_instances, normalizeLanguage_fn).call(this, this.config.Language || "vi");
+      this.enableVideoCalling = __privateMethod(this, _PhoneUI_instances, getBoolConfig_fn).call(this, "EnableVideoCalling", false);
+      this.enableTransfer = __privateMethod(this, _PhoneUI_instances, getBoolConfig_fn).call(this, "EnableTransfer", true);
       this.dialpadToggles = __privateMethod(this, _PhoneUI_instances, loadDialpadToggles_fn).call(this);
       __privateMethod(this, _PhoneUI_instances, applyDialpadTogglesUi_fn).call(this);
       __privateMethod(this, _PhoneUI_instances, applySavedAudioPreferences_fn).call(this);
@@ -3703,11 +5473,32 @@ saveConfigPanel_fn = async function(mode) {
     this.localDB.setItem("NoiseSuppression", checked("#Settings_NoiseSuppression") ? "1" : "0");
     this.localDB.setItem("EchoCancellation", checked("#Settings_EchoCancellation") ? "1" : "0");
     this.localDB.setItem("AutoGainControl", checked("#Settings_AutoGainControl") ? "1" : "0");
+    const featureFlags = {
+      EnableVideoCalling: checked("#Settings_EnableVideoCalling"),
+      EnableTransfer: checked("#Settings_EnableTransfer")
+    };
+    for (const [key, on] of Object.entries(featureFlags)) {
+      this.config[key] = on;
+      try {
+        this.localDB.setItem(key, on ? "1" : "0");
+      } catch {
+      }
+    }
+    this.enableVideoCalling = featureFlags.EnableVideoCalling;
+    this.enableTransfer = featureFlags.EnableTransfer;
+    try {
+      this.sdk.configure?.(featureFlags);
+    } catch {
+    }
     __privateMethod(this, _PhoneUI_instances, applySavedAudioPreferences_fn).call(this);
     try {
       await __privateMethod(this, _PhoneUI_instances, switchSelectedDevice_fn).call(this, "audiooutput", "#playbackSrc");
       await __privateMethod(this, _PhoneUI_instances, switchSelectedDevice_fn).call(this, "audioinput", "#microphoneSrc");
+      await __privateMethod(this, _PhoneUI_instances, switchSelectedDevice_fn).call(this, "videoinput", "#previewVideoSrc");
     } catch {
+    }
+    if ((this.activeTab || this.returnTab || "dialpad") === "dialpad") {
+      __privateMethod(this, _PhoneUI_instances, renderDialpad_fn).call(this);
     }
   }
   if (mode === "settings" || mode === "language") {
@@ -3737,19 +5528,158 @@ syncHoldButtons_fn = function(onHold, pending = false) {
     resume.style.display = onHold ? "" : "none";
     resume.disabled = !!pending;
   }
+  const vHold = this.root.querySelector(".callVideoHold.callHold");
+  const vResume = this.root.querySelector(".callVideoResume.callResume");
+  if (vHold) {
+    vHold.style.display = onHold ? "none" : "";
+    vHold.disabled = !!pending;
+  }
+  if (vResume) {
+    vResume.style.display = onHold ? "" : "none";
+    vResume.disabled = !!pending;
+  }
+};
+ensureLocalPipAlive_fn = function({ rebind = false } = {}) {
+  if (!this.activeCall?.video || this.sdk.isOnHold?.()) return;
+  const local = this.renderer.refs?.localMedia;
+  const stream = this.sdk?.core?.media?.localStream;
+  if (!local || !stream) return;
+  const nextTrack = latestLiveVideoTrack(stream);
+  if (!nextTrack) {
+    if (local.style.display === "none") local.style.display = "";
+    return;
+  }
+  try {
+    if (rebind) {
+      local._vphonePipSourceId = "";
+    }
+    bindLocalPipElement(local, nextTrack);
+  } catch {
+  }
+};
+refreshLocalVideoPreview_fn = function(force = false) {
+  const stream = this.sdk?.core?.media?.localStream;
+  const local = this.renderer.refs?.localMedia;
+  if (!local || !stream) return;
+  const nextTrack = latestLiveVideoTrack(stream);
+  const hasLiveVideo = !!nextTrack;
+  const camOn = __privateMethod(this, _PhoneUI_instances, isLocalCameraEnabled_fn).call(this);
+  const onHold = !!this.sdk.isOnHold?.();
+  const inVideoCall = !!this.activeCall?.video;
+  const hidePip = inVideoCall ? onHold : !hasLiveVideo;
+  try {
+    if (!hidePip && !camOn && inVideoCall) {
+      local.classList.add("isLocalCameraOff");
+      local.style.display = "";
+      local.style.opacity = "1";
+      try {
+        local._vphonePipClone?.stop?.();
+      } catch {
+      }
+      local._vphonePipClone = null;
+      local._vphonePipSourceId = "";
+      try {
+        local.srcObject = null;
+      } catch {
+      }
+      return;
+    }
+    if (nextTrack) {
+      if (force) local._vphonePipSourceId = "";
+      bindLocalPipElement(local, nextTrack);
+    }
+    local.style.display = hidePip ? "none" : "";
+    local.classList.toggle("isLocalCameraOff", false);
+    local.style.opacity = "1";
+    if (!hidePip) void local.play?.().catch?.(() => {
+    });
+  } catch {
+  }
+};
+setLocalCameraEnabled_fn = function(enabled) {
+  const want = !!enabled;
+  try {
+    if (typeof this.sdk?.core?.setLocalVideoEnabled === "function") {
+      this.sdk.core.setLocalVideoEnabled(want);
+    } else {
+      const stream = this.sdk?.core?.media?.localStream;
+      for (const t of stream?.getVideoTracks?.() || []) t.enabled = want;
+    }
+  } catch {
+  }
+  this.activeCall = { ...this.activeCall || {}, cameraEnabled: want };
+  __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this);
+  __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this);
+};
+isLocalCameraEnabled_fn = function() {
+  if (this.activeCall && typeof this.activeCall.cameraEnabled === "boolean") {
+    return !!this.activeCall.cameraEnabled;
+  }
+  if (typeof this.sdk?.core?.localVideoEnabled === "boolean") {
+    return !!this.sdk.core.localVideoEnabled;
+  }
+  const tracks = this.sdk?.core?.media?.localStream?.getVideoTracks?.() || [];
+  return tracks.some((t) => t.readyState === "live" && t.enabled);
+};
+syncVideoCallButtons_fn = function(pending = false) {
+  if (!this.activeCall?.video) {
+    __privateMethod(this, _PhoneUI_instances, syncHoldButtons_fn).call(this, !!this.sdk.isOnHold?.(), pending);
+    return;
+  }
+  const onHold = !!this.sdk.isOnHold?.();
+  const camOn = __privateMethod(this, _PhoneUI_instances, isLocalCameraEnabled_fn).call(this);
+  const cam = this.root.querySelector(".callVideoCam");
+  const camOff = this.root.querySelector(".callVideoCamOff");
+  const camDisabled = onHold || !!pending;
+  if (cam) {
+    cam.style.display = camOn ? "" : "none";
+    cam.disabled = camDisabled;
+  }
+  if (camOff) {
+    camOff.style.display = camOn ? "none" : "";
+    camOff.disabled = camDisabled;
+  }
+  __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this, false);
+  __privateMethod(this, _PhoneUI_instances, syncHoldButtons_fn).call(this, onHold, pending);
+};
+toggleVideoCamera_fn = function() {
+  if (this.sdk.isOnHold?.()) return;
+  __privateMethod(this, _PhoneUI_instances, setLocalCameraEnabled_fn).call(this, !__privateMethod(this, _PhoneUI_instances, isLocalCameraEnabled_fn).call(this));
+};
+holdVideoCall_fn = async function() {
+  const camOn = __privateMethod(this, _PhoneUI_instances, isLocalCameraEnabled_fn).call(this);
+  this.activeCall = { ...this.activeCall || {}, cameraWasOnBeforeHold: camOn };
+  await __privateMethod(this, _PhoneUI_instances, runHoldAction_fn).call(this, async () => {
+    await this.sdk.hold();
+    __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this, false);
+    __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, false);
+  });
+};
+resumeVideoCall_fn = async function() {
+  const restore = this.activeCall?.cameraWasOnBeforeHold !== false;
+  await __privateMethod(this, _PhoneUI_instances, runHoldAction_fn).call(this, async () => {
+    await this.sdk.resume();
+    if (!restore || this.sdk?.core?.localVideoEnabled === false) {
+      __privateMethod(this, _PhoneUI_instances, setLocalCameraEnabled_fn).call(this, !!restore);
+    } else {
+      this.activeCall = { ...this.activeCall || {}, cameraEnabled: true };
+      __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, false);
+    }
+    __privateMethod(this, _PhoneUI_instances, refreshLocalVideoPreview_fn).call(this, false);
+  });
 };
 runHoldAction_fn = async function(action) {
   if (this._holdUiBusy) return;
   this._holdUiBusy = true;
-  __privateMethod(this, _PhoneUI_instances, syncHoldButtons_fn).call(this, !!this.sdk.isOnHold?.(), true);
+  __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, true);
   try {
     await action();
   } catch (err) {
-    __privateMethod(this, _PhoneUI_instances, syncHoldButtons_fn).call(this, !!this.sdk.isOnHold?.(), false);
+    __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, false);
     this.renderer.setStatus(`Hold failed: ${String(err?.message || err)}`);
   } finally {
     this._holdUiBusy = false;
-    __privateMethod(this, _PhoneUI_instances, syncHoldButtons_fn).call(this, !!this.sdk.isOnHold?.(), false);
+    __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, false);
   }
 };
 reconnectLastCall_fn = async function() {
@@ -3798,11 +5728,163 @@ setBottomTabsVisible_fn = function(visible) {
   const tabBar = this.root.querySelector("#bottomTabBar");
   if (tabBar) tabBar.style.display = visible ? "" : "none";
 };
+setRemoteVideoPausedUi_fn = function(paused) {
+  this.renderer.setRemoteVideoPaused?.(!!paused);
+};
+stopRemoteVideoWatch_fn = function() {
+  const state = this._remoteVideoWatch;
+  this._remoteVideoWatch = null;
+  if (!state) return;
+  if (state.timer) {
+    try {
+      clearTimeout(state.timer);
+    } catch {
+    }
+  }
+  if (state.raf) {
+    try {
+      const videoEl = this.renderer.refs?.remoteVideo;
+      if (videoEl && typeof videoEl.cancelVideoFrameCallback === "function" && state.raf) {
+        videoEl.cancelVideoFrameCallback(state.raf);
+      } else {
+        cancelAnimationFrame(state.raf);
+      }
+    } catch {
+    }
+  }
+  for (const track of state.tracks || []) {
+    try {
+      track.removeEventListener?.("mute", state.onMute);
+    } catch {
+    }
+    try {
+      track.removeEventListener?.("unmute", state.onUnmute);
+    } catch {
+    }
+    try {
+      track.removeEventListener?.("ended", state.onEnded);
+    } catch {
+    }
+  }
+};
+/**
+ * Gray overlay on *remote* video when peer cam is off / track ends / no track.
+ * Driven by mute/unmute/ended only — NOT by "still image" / frame stall timers
+ * (a quiet scene must not go gray, and we never stop sending for stillness).
+ */
+watchRemoteVideo_fn = function(stream) {
+  __privateMethod(this, _PhoneUI_instances, stopRemoteVideoWatch_fn).call(this);
+  if (!this.activeCall?.video) {
+    __privateMethod(this, _PhoneUI_instances, setRemoteVideoPausedUi_fn).call(this, false);
+    return;
+  }
+  if (this.sdk.isOnHold?.()) {
+    __privateMethod(this, _PhoneUI_instances, setRemoteVideoPausedUi_fn).call(this, true);
+    return;
+  }
+  const videoTracks = stream?.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
+  if (!videoTracks.length) {
+    __privateMethod(this, _PhoneUI_instances, setRemoteVideoPausedUi_fn).call(this, true);
+    return;
+  }
+  const videoEl = this.renderer.refs?.remoteVideo;
+  const state = {
+    tracks: videoTracks.slice(),
+    timer: 0,
+    raf: 0,
+    lastFrameAt: 0,
+    lastVideoFrames: -1,
+    onMute: null,
+    onUnmute: null,
+    onEnded: null
+  };
+  const remoteMuted = () => state.tracks.some((t) => !t || t.readyState !== "live" || !!t.muted);
+  const showPaused = (paused) => __privateMethod(this, _PhoneUI_instances, setRemoteVideoPausedUi_fn).call(this, !!paused);
+  state.onMute = () => showPaused(true);
+  state.onUnmute = () => {
+    if (remoteMuted()) showPaused(true);
+    else showPaused(false);
+  };
+  state.onEnded = () => showPaused(true);
+  this._remoteVideoWatch = state;
+  for (const track of state.tracks) {
+    try {
+      track.addEventListener("mute", state.onMute);
+    } catch {
+    }
+    try {
+      track.addEventListener("unmute", state.onUnmute);
+    } catch {
+    }
+    try {
+      track.addEventListener("ended", state.onEnded);
+    } catch {
+    }
+  }
+  showPaused(true);
+  const markFrame = () => {
+    if (this._remoteVideoWatch !== state) return;
+    state.lastFrameAt = Date.now();
+    if (remoteMuted()) {
+      showPaused(true);
+      return;
+    }
+    showPaused(false);
+  };
+  const tickMute = () => {
+    if (this._remoteVideoWatch !== state) return;
+    const frameStalled = state.lastFrameAt > 0 && Date.now() - state.lastFrameAt > 700;
+    if (remoteMuted() || frameStalled) showPaused(true);
+    state.timer = setTimeout(tickMute, 250);
+  };
+  state.timer = setTimeout(tickMute, 250);
+  if (videoEl && typeof videoEl.requestVideoFrameCallback === "function") {
+    const onFrame = () => {
+      if (this._remoteVideoWatch !== state) return;
+      markFrame();
+      try {
+        state.raf = videoEl.requestVideoFrameCallback(onFrame);
+      } catch {
+      }
+    };
+    try {
+      state.raf = videoEl.requestVideoFrameCallback(onFrame);
+    } catch {
+    }
+  } else if (videoEl) {
+    const poll = () => {
+      if (this._remoteVideoWatch !== state) return;
+      try {
+        const quality = typeof videoEl.getVideoPlaybackQuality === "function" ? videoEl.getVideoPlaybackQuality() : null;
+        const total = quality && typeof quality.totalVideoFrames === "number" ? quality.totalVideoFrames : null;
+        if (total != null) {
+          if (total > state.lastVideoFrames) {
+            state.lastVideoFrames = total;
+            markFrame();
+          }
+        } else if (videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+          markFrame();
+        }
+      } catch {
+      }
+      state.raf = requestAnimationFrame(poll);
+    };
+    state.raf = requestAnimationFrame(poll);
+  }
+};
 /** Leave call/config overlay and restore header + bottom tabs. */
 restoreIdleUi_fn = function() {
+  __privateMethod(this, _PhoneUI_instances, invalidateIncomingProbe_fn).call(this);
+  __privateMethod(this, _PhoneUI_instances, stopRemoteVideoWatch_fn).call(this);
+  __privateMethod(this, _PhoneUI_instances, stopCallAudioMeters_fn).call(this);
   this.callConnected = false;
   this.activeCall = null;
   this.currentCallLog = null;
+  try {
+    this.sdk?.core?.releaseMediaAfterCall?.();
+  } catch {
+  }
+  this.renderer.clearMedia?.();
   __privateMethod(this, _PhoneUI_instances, setBottomTabsVisible_fn).call(this, true);
   const action = this.root.querySelector("#actionArea");
   if (action) action.classList.remove("configOverlayPane");
@@ -3827,38 +5909,61 @@ callPeerHtml_fn = function(caller) {
   const secondary = secondaryText ? `<div class="vphoneCallPeerSub">${escapeHtml(secondaryText)}</div>` : "";
   return `<div class="vphoneCallPeer">${primary}</div>${secondary}`;
 };
+/** Prefer stored activeCall identity so in-call UI never falls back to Unknown. */
+peerForActiveCall_fn = function(fallbackValue = "") {
+  const number = normalizeText(
+    this.activeCall?.number || this.activeCall?.target || this.activeCall?.from || ""
+  );
+  const displayName = normalizeText(this.activeCall?.displayName || "");
+  const value = number || displayName || normalizeText(fallbackValue);
+  const peer = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, value, { displayName });
+  if (peer.primary && peer.primary !== "Unknown") return peer;
+  if (displayName && displayName.toLowerCase() !== "unknown") {
+    return { ...peer, primary: displayName, name: displayName, number: number || peer.number };
+  }
+  if (number) {
+    return { ...peer, primary: number, name: number, number };
+  }
+  return peer;
+};
 resolveCallPeer_fn = function(value, { displayName = "" } = {}) {
   this.contacts = __privateMethod(this, _PhoneUI_instances, loadContactsFromStorage_fn).call(this);
   const parsed = __privateMethod(this, _PhoneUI_instances, callLabel_fn).call(this, value);
-  const number = parsed.number || (!parsed.name || parsed.name === __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming") ? "" : parsed.name);
+  const number = parsed.number || (!parsed.name || parsed.name === __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming") || parsed.name === "Unknown" ? "" : parsed.name);
   const contactLookup = __privateMethod(this, _PhoneUI_instances, buildContactLookup_fn).call(this);
   const contactName = contactLookup.get(normalizeNumber(number)) || "";
-  const callerIdName = normalizeText(displayName) || (parsed.name !== number ? parsed.name : "");
+  const callerIdName = normalizeText(displayName) || (parsed.name !== number && parsed.name !== "Unknown" ? parsed.name : "");
   return buildCallerDisplay(number, contactName, callerIdName);
 };
 renderIncomingCall_fn = function(call = {}) {
-  const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, call?.from || call?.displayName || __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming"), {
-    displayName: call?.displayName || ""
-  });
+  const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, call?.from || this.activeCall?.from || call?.displayName || __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming"), { displayName: call?.displayName || this.activeCall?.displayName || "" });
+  const isVideo = !!(call.video || this.activeCall?.video);
+  const cameraUsable = call.cameraUsable ?? this.activeCall?.cameraUsable;
+  const voiceMode = isVideo && cameraUsable === false;
+  const answerClass = voiceMode ? "callAnswerVoice" : isVideo ? "callAnswerVideo" : "callAnswerAudio";
+  const answerLabel = voiceMode ? __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "answerWithVoice") : isVideo ? __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "answerVideoCall") : __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "answerCall");
+  const answerIcon = isVideo && !voiceMode ? "fa fa-video-camera" : "fa fa-phone";
+  const statusLabel = isVideo ? __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incomingVideo") : __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming");
+  const hint = voiceMode ? `<div class="vphoneIncomingHint">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "noCameraAnswerHint"))}</div>` : "";
   __privateMethod(this, _PhoneUI_instances, showActionPanel_fn).call(this, `
-      <div class="vphoneCallScreen" data-call-state="incoming">
+      <div class="vphoneCallScreen" data-call-state="incoming"${isVideo ? ' data-call-type="video"' : ""}>
         <div class="vphoneCallCard">
           ${__privateMethod(this, _PhoneUI_instances, callPeerHtml_fn).call(this, caller)}
-          <div class="vphoneCallStatus">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "incoming"))}</div>
+          <div class="vphoneCallStatus">${escapeHtml(statusLabel)}</div>
+          ${hint}
           <div class="vphoneCallActions">
-            <button type="button" class="vphoneCallActionBtn vphoneCallActionAnswer callAnswerAudio" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "answerCall"))}">
-              <span class="vphoneCallActionIcon"><i class="fa fa-phone"></i></span>
-              <span class="vphoneCallActionLabel">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "answerCall"))}</span>
+            <button type="button" class="vphoneCallActionBtn vphoneCallActionAnswer ${answerClass}${isVideo && !voiceMode ? " vphoneAnswerVideo" : ""}" title="${escapeHtml(answerLabel)}" aria-label="${escapeHtml(answerLabel)}">
+              <span class="vphoneCallActionIcon"><i class="${answerIcon}"></i></span>
             </button>
-            <button type="button" class="vphoneCallActionBtn vphoneCallActionReject callReject" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "rejectCall"))}">
+            <button type="button" class="vphoneCallActionBtn vphoneCallActionReject callReject" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "rejectCall"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "rejectCall"))}">
               <span class="vphoneCallActionIcon"><i class="fa fa-phone" style="transform: rotate(135deg);"></i></span>
-              <span class="vphoneCallActionLabel">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "rejectCall"))}</span>
             </button>
           </div>
         </div>
       </div>`, { coverTabs: true });
 };
 renderCallProgress_fn = function(target) {
+  if (this.activeCall?.video) return __privateMethod(this, _PhoneUI_instances, renderVideoCallProgress_fn).call(this, target);
   const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, target || "Calling", {
     displayName: this.activeCall?.displayName || ""
   });
@@ -3868,105 +5973,422 @@ renderCallProgress_fn = function(target) {
           ${__privateMethod(this, _PhoneUI_instances, callPeerHtml_fn).call(this, caller)}
           <div class="vphoneCallStatus">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "connecting"))}</div>
           <div class="vphoneCallActions vphoneCallActionsSingle">
-            <button type="button" class="vphoneCallActionBtn vphoneCallActionReject callReject" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelAction"))}">
+            <button type="button" class="vphoneCallActionBtn vphoneCallActionReject callReject" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelAction"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelAction"))}">
               <span class="vphoneCallActionIcon"><i class="fa fa-phone" style="transform: rotate(135deg);"></i></span>
-              <span class="vphoneCallActionLabel">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelAction"))}</span>
             </button>
           </div>
         </div>
       </div>`, { coverTabs: true });
 };
-renderActiveCall_fn = function() {
-  const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, this.activeCall?.number || this.activeCall?.target || this.activeCall?.from || "Connected", { displayName: this.activeCall?.displayName || "" });
+renderVideoCallProgress_fn = function(target) {
+  const caller = __privateMethod(this, _PhoneUI_instances, peerForActiveCall_fn).call(this, target || "");
+  this.renderer.setVideoCallActive(true);
   __privateMethod(this, _PhoneUI_instances, showActionPanel_fn).call(this, `
-      <div class="vphoneCallScreen" data-call-state="active">
-        <div class="vphoneCallCard vphoneCallCardActive">
+      <div class="vphoneVideoCallScreen" data-call-state="progress">
+        <div class="vphoneVideoCallTop">
           ${__privateMethod(this, _PhoneUI_instances, callPeerHtml_fn).call(this, caller)}
-          <div id="callDuration" class="vphoneCallTimer">00:00</div>
-          <div class="vphoneInCallPanel">
-            <div class="vphoneInCallMain">
-              <div class="vphoneInCallGrid">
-                <button id="line-1-btn-Mute" type="button" class="vphoneInCallBtn callMute" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mute"))}">
-                  <i class="fa fa-microphone"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mute"))}</span>
-                </button>
-                <button id="line-1-btn-Unmute" type="button" class="vphoneInCallBtn callUnmute isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "unmute"))}" style="display:none">
-                  <i class="fa fa-microphone-slash"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "unmute"))}</span>
-                </button>
-                <button id="line-1-btn-Hold" type="button" class="vphoneInCallBtn callHold" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "holdCall"))}">
-                  <i class="fa fa-pause"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "holdShort"))}</span>
-                </button>
-                <button id="line-1-btn-Unhold" type="button" class="vphoneInCallBtn callResume isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "resumeCall"))}" style="display:none">
-                  <i class="fa fa-play"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "resumeCall"))}</span>
-                </button>
-                ${this.enableTransfer ? `<button id="line-1-btn-Transfer" type="button" class="vphoneInCallBtn callTransfer" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferCall"))}">
-                  <i class="fa fa-exchange"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferShort"))}</span>
-                </button>
-                <button id="line-1-btn-CancelTransfer" type="button" class="vphoneInCallBtn callCancelTransfer isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelTransfer"))}" style="display:none">
-                  <i class="fa fa-exchange"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferShort"))}</span>
-                </button>` : `<span></span>`}
-                <button id="line-1-btn-ShowNumpad" type="button" class="vphoneInCallBtn callDtmf" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "keypad"))}">
-                  <i class="fa fa-th"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "keypad"))}</span>
-                </button>
-                ${this.enableConference ? `<button id="line-1-btn-Conference" type="button" class="vphoneInCallBtn callConference" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "conferenceCall"))}">
-                  <i class="fa fa-users"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "conferenceShort"))}</span>
-                </button>
-                <button id="line-1-btn-CancelConference" type="button" class="vphoneInCallBtn callCancelConference isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelConference"))}" style="display:none">
-                  <i class="fa fa-users"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "conferenceShort"))}</span>
-                </button>` : `<span></span>`}
-                <button id="line-1-btn-settings" type="button" class="vphoneInCallBtn callDeviceSettings" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "speakerphone"))}">
-                  <i class="fa fa-volume-up"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "speakerphone"))}</span>
-                </button>
-              </div>
-            </div>
-            ${this.enableTransfer ? `<div id="line-1-Transfer" class="vphoneInCallOverlay transferPopupPanel" style="display:none">
+          <div class="vphoneCallStatus">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "connecting"))}</div>
+        </div>
+        <div class="vphoneVideoCallControls vphoneVideoCallControlsSingle">
+          <button type="button" class="vphoneCallActionBtn vphoneCallActionReject callReject" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelAction"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelAction"))}">
+            <span class="vphoneCallActionIcon"><i class="fa fa-phone" style="transform: rotate(135deg);"></i></span>
+          </button>
+        </div>
+      </div>`, { coverTabs: true });
+};
+/**
+ * Shared in-call control bar (audio ≈ video). Conference is hidden from widget UI.
+ * Flip removed — use device settings (call-scoped) instead.
+ * Order: numpad → camera? → mute → hold → transfer? → devices → hangup.
+ */
+incallControlBarHtml_fn = function({ video = false } = {}) {
+  const camHtml = video ? `
+          <button type="button" class="vphoneVideoCtrlBtn callVideoCam" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "camera"))}">
+            <i class="fa fa-video-camera"></i>
+          </button>
+          <button type="button" class="vphoneVideoCtrlBtn callVideoCamOff isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "camera"))}" style="display:none">
+            <i class="fa fa-video-camera" style="opacity:0.45"></i>
+          </button>` : "";
+  const transferHtml = this.enableTransfer ? `
+          <button id="line-1-btn-Transfer" type="button" class="vphoneVideoCtrlBtn callTransfer" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferCall"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferCall"))}">
+            <i class="fa fa-exchange"></i>
+          </button>
+          <button id="line-1-btn-CancelTransfer" type="button" class="vphoneVideoCtrlBtn callCancelTransfer isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelTransfer"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelTransfer"))}" style="display:none">
+            <i class="fa fa-exchange"></i>
+          </button>` : "";
+  return `
+        <div class="vphoneInCallControlBar vphoneVideoCallControls" data-incall-bar="1">
+          <button id="line-1-btn-ShowNumpad" type="button" class="vphoneVideoCtrlBtn callDtmf" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "keypad"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "keypad"))}">
+            <i class="fa fa-th"></i>
+          </button>
+          ${camHtml}
+          <button id="line-1-btn-Mute" type="button" class="vphoneVideoCtrlBtn callMute" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mute"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "mute"))}">
+            <i class="fa fa-microphone"></i>
+          </button>
+          <button id="line-1-btn-Unmute" type="button" class="vphoneVideoCtrlBtn callUnmute isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "unmute"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "unmute"))}" style="display:none">
+            <i class="fa fa-microphone-slash"></i>
+          </button>
+          <button id="line-1-btn-Hold" type="button" class="vphoneVideoCtrlBtn callHold${video ? " callVideoHold vphoneVideoHold" : ""}" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "holdCall"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "holdCall"))}">
+            <i class="fa fa-pause"></i>
+          </button>
+          <button id="line-1-btn-Unhold" type="button" class="vphoneVideoCtrlBtn callResume${video ? " callVideoResume vphoneVideoHold" : ""} isOn" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "resumeCall"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "resumeCall"))}" style="display:none">
+            <i class="fa fa-play"></i>
+          </button>
+          ${transferHtml}
+          <button id="line-1-btn-settings" type="button" class="vphoneVideoCtrlBtn callDeviceSettings" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "deviceSettings"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "deviceSettings"))}">
+            ${settingsIconSvg(16)}
+          </button>
+          <button id="line-1-btn-End" type="button" class="vphoneVideoCtrlBtn vphoneVideoCtrlHangup hangupButton callHangup" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "endCall"))}">
+            <i class="fa fa-phone" style="transform: rotate(135deg);"></i>
+          </button>
+        </div>`;
+};
+incallTabPanelsHtml_fn = function({ video = false } = {}) {
+  const transferPanel = this.enableTransfer ? `
+            <div id="line-1-Transfer" class="vphoneInCallTabPanel transferPopupPanel" data-incall-tab="transfer" style="display:none">
               <div class="vphoneInCallOverlayCard transferPopupCard">
-                <div class="vphoneInCallOverlayHeader transferPopupTitle">
-                  <span class="vphoneInCallOverlayTitle"><i class="fa fa-exchange"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferCall"))}</span></span>
-                  <button type="button" class="vphoneInCallOverlayClose callCloseOverlay" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "close"))}"><i class="fa fa-times"></i></button>
-                </div>
-                <span class="searchClean transferSearch"><input id="line-1-txt-FindTransferBuddy" type="text" autocomplete="none" placeholder="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferSearchPlaceholder"))}"></span>
+                <div class="transferSearch"><input id="line-1-txt-FindTransferBuddy" type="text" inputmode="tel" autocomplete="off" placeholder="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferSearchPlaceholder"))}"></div>
                 <div class="transferButtonRow">
-                  <button id="line-1-btn-blind-transfer" class="transferActionButton callBlindTransfer"><i class="fa fa-reply" style="transform: rotateY(180deg)"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "blindTransfer"))}</span></button>
+                  <button id="line-1-btn-blind-transfer" class="transferActionButton callBlindTransfer"><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "blindTransfer"))}</span></button>
                 </div>
                 <div id="line-1-transfer-status" class="callStatus" style="margin-top:10px; display:none">...</div>
               </div>
-            </div>` : ""}
-            ${this.enableConference ? `<div id="line-1-Conference" class="vphoneInCallOverlay transferPopupPanel conferencePopupPanel" style="display:none">
-              <div class="vphoneInCallOverlayCard transferPopupCard conferencePopupCard">
-                <div class="vphoneInCallOverlayHeader transferPopupTitle">
-                  <span class="vphoneInCallOverlayTitle"><i class="fa fa-users"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "conferenceCall"))}</span></span>
-                  <button type="button" class="vphoneInCallOverlayClose callCloseOverlay" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "close"))}"><i class="fa fa-times"></i></button>
+            </div>` : "";
+  return `
+            <div class="vphoneInCallTabHost">
+              <div id="line-1-Dtmf" class="vphoneDtmfCard vphoneInCallTabPanel" data-incall-tab="numpad" style="display:none">
+                <div class="vphoneDtmfDisplay">
+                  <input id="line-1-dtmf-input" type="text" readonly inputmode="none" autocomplete="off" placeholder="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "dtmfPlaceholder"))}">
+                  <button type="button" id="line-1-dtmf-delete" class="vphoneDtmfBackspace" aria-label="Backspace">${backspaceIconSvg(18)}</button>
                 </div>
-                <span class="searchClean transferSearch"><input id="line-1-txt-FindConferenceBuddy" type="text" autocomplete="none" placeholder="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "transferSearchPlaceholder"))}"></span>
-                <div class="transferButtonRow">
-                  <button id="line-1-btn-conference-dial" class="transferActionButton callConferenceDial"><i class="fa fa-phone"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "call"))}</span></button>
-                  <button id="line-1-btn-cancel-conference-dial" class="transferActionButton transferCancelButton callCancelConference" style="display:none"><i class="fa fa-phone" style="transform: rotate(135deg);"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "cancelCall"))}</span></button>
-                  <button id="line-1-btn-join-conference-call" class="transferActionButton" style="display:none"><i class="fa fa-users"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "joinConferenceCall"))}</span></button>
+                <div class="vphoneDtmfGrid">
+                  ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((digit) => `<button type="button" class="vphoneDtmfKey callDtmfDigit" data-dtmf-digit="${escapeHtml(digit)}">${escapeHtml(digit)}</button>`).join("")}
                 </div>
-                <div id="line-1-conference-status" class="callStatus" style="margin-top:10px; display:none">...</div>
               </div>
-            </div>` : ""}
-            <div id="line-1-Dtmf" class="vphoneDtmfCard" style="display:none">
-              <div class="vphoneDtmfHeader">
-                <div class="vphoneDtmfTitle"><i class="fa fa-th"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "keypad"))}</span></div>
-                <button type="button" class="vphoneDtmfClose callCloseOverlay callCloseDtmf" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "close"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "close"))}">&#x2715;</button>
+              <div id="line-1-InCallDevices" class="vphoneInCallTabPanel vphoneInCallDevicesPanel" data-incall-tab="devices" style="display:none">
+                <div class="vphoneInCallOverlayCard">
+                  <div class="vphoneInCallDevicesBody" data-role="incall-devices-body"></div>
+                </div>
               </div>
-              <div class="vphoneDtmfDisplay">
-                <input id="line-1-dtmf-input" type="text" readonly inputmode="none" autocomplete="off" placeholder="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "dtmfPlaceholder"))}">
-                <button type="button" id="line-1-dtmf-delete" class="vphoneDtmfBackspace" aria-label="Backspace">&#x232B;</button>
-              </div>
-              <div class="vphoneDtmfGrid">
-                ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((digit) => `<button type="button" class="vphoneDtmfKey callDtmfDigit" data-dtmf-digit="${escapeHtml(digit)}">${escapeHtml(digit)}</button>`).join("")}
-              </div>
-            </div>
-            <div class="vphoneInCallHangupRow">
-              <button id="line-1-btn-End" type="button" class="vphoneCallActionBtn vphoneCallActionReject hangupButton callHangup" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "endCall"))}">
-                <span class="vphoneCallActionIcon"><i class="fa fa-phone" style="transform: rotate(135deg);"></i></span>
-              </button>
-            </div>
-          </div>
+              ${transferPanel}
+            </div>`;
+};
+setInCallTab_fn = function(tabId) {
+  this._inCallTab = tabId || null;
+  const host = this.root.querySelector(".vphoneInCallTabHost");
+  const panels = this.root.querySelectorAll("[data-incall-tab]");
+  for (const panel of panels) {
+    const id = panel.getAttribute("data-incall-tab");
+    const open = !!this._inCallTab && id === this._inCallTab;
+    panel.style.display = open ? id === "numpad" ? "flex" : "block" : "none";
+  }
+  if (host) host.classList.toggle("isTabOpen", !!this._inCallTab);
+  const mark = (sel, on) => {
+    const el = this.root.querySelector(sel);
+    if (el) el.classList.toggle("isTabActive", !!on);
+  };
+  mark(".callDtmf", this._inCallTab === "numpad");
+  mark(".callDeviceSettings", this._inCallTab === "devices");
+  mark(".callTransfer", this._inCallTab === "transfer");
+  if (this._inCallTab === "devices") void __privateMethod(this, _PhoneUI_instances, fillInCallDevicesPanel_fn).call(this);
+  else __privateMethod(this, _PhoneUI_instances, closeInCallDeviceMenus_fn).call(this);
+  if (this._inCallTab === "numpad") {
+    this.root.querySelector("#line-1-dtmf-input")?.focus();
+  }
+  __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
+};
+incallSelectedDeviceId_fn = function(kind) {
+  try {
+    const effective = this.sdk?.core?.media?.effectiveDeviceId?.(kind);
+    if (effective) return String(effective);
+  } catch {
+  }
+  if (kind === "audioinput") return __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioSrcId", "");
+  if (kind === "audiooutput") return __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioOutputId", "");
+  if (kind === "videoinput") return __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "VideoSrcId", "");
+  return "";
+};
+shortDeviceLabel_fn = function(text, max = 34) {
+  const raw = String(text || "").trim();
+  if (raw.length <= max) return raw;
+  return `${raw.slice(0, Math.max(0, max - 1))}\u2026`;
+};
+fillInCallDevicesPanel_fn = async function() {
+  const body = this.root.querySelector("[data-role='incall-devices-body']");
+  if (!body) return;
+  const devices = await __privateMethod(this, _PhoneUI_instances, getDevices_fn).call(this);
+  const video = !!this.activeCall?.video;
+  const kinds = [
+    ["audioinput", __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "microphone") || "Microphone"],
+    ["audiooutput", __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "speaker") || "Speaker"]
+  ];
+  if (video) kinds.push(["videoinput", __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "camera") || "Camera"]);
+  this._incallDeviceChoices = /* @__PURE__ */ Object.create(null);
+  const sections = kinds.map(([kind, label]) => {
+    const rows = devices.filter((d) => d.kind === kind && d.deviceId);
+    const selectedId = __privateMethod(this, _PhoneUI_instances, incallSelectedDeviceId_fn).call(this, kind);
+    const selected = rows.find((d) => d.deviceId === selectedId) || rows[0] || null;
+    const selectedLabel = selected ? selected.label || selected.deviceId : label;
+    const items = rows.length ? rows.map((d, index) => {
+      const full = d.label || d.deviceId;
+      const choiceKey = `${kind}:${index}`;
+      this._incallDeviceChoices[choiceKey] = {
+        kind,
+        deviceId: String(d.deviceId),
+        label: full
+      };
+      const active = selected && d.deviceId === selected.deviceId ? " isSelected" : "";
+      return `<button type="button" class="vphoneInCallDeviceOption${active}" data-device-choice="${escapeHtml(choiceKey)}" title="${escapeHtml(full)}">${escapeHtml(__privateMethod(this, _PhoneUI_instances, shortDeviceLabel_fn).call(this, full))}</button>`;
+    }).join("") : `<div class="vphoneInCallDeviceEmpty">${escapeHtml(label)}</div>`;
+    return `<div class="vphoneInCallDeviceSection" data-device-kind="${escapeHtml(kind)}">
+        <div class="vphoneInCallDeviceSectionTitle">${escapeHtml(label)}</div>
+        <div class="vphoneInCallDeviceDropdown">
+          <button type="button" class="vphoneInCallDeviceSelect" data-device-kind="${escapeHtml(kind)}" title="${escapeHtml(selectedLabel)}" aria-haspopup="listbox" aria-expanded="false">
+            <span class="vphoneInCallDeviceSelectLabel">${escapeHtml(__privateMethod(this, _PhoneUI_instances, shortDeviceLabel_fn).call(this, selectedLabel))}</span>
+            <span class="vphoneInCallDeviceSelectCaret" aria-hidden="true"></span>
+          </button>
+          <div class="vphoneInCallDeviceMenu" role="listbox" hidden>${items}</div>
         </div>
+      </div>`;
+  }).join("");
+  body.innerHTML = sections || `<div class="vphoneInCallDeviceEmpty">${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "deviceSettings"))}</div>`;
+};
+closeInCallDeviceMenus_fn = function(except = null) {
+  const menus = this.root.querySelectorAll(".vphoneInCallDeviceDropdown.isOpen");
+  for (const drop of menus) {
+    if (except && drop === except) continue;
+    drop.classList.remove("isOpen");
+    const trigger = drop.querySelector(".vphoneInCallDeviceSelect");
+    const menu = drop.querySelector(".vphoneInCallDeviceMenu");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    if (menu) menu.hidden = true;
+  }
+};
+applyInCallDeviceChoice_fn = async function(kind, deviceId, label = "") {
+  if (!kind || !deviceId) {
+    this.renderer.setStatus("Switch failed: missing device");
+    return;
+  }
+  try {
+    if (kind === "videoinput") {
+      clearLocalPipElement(this.refs?.localMedia);
+      try {
+        this.sdk?.core?.bindAudioElements?.({
+          remoteEl: this.refs?.remoteMedia || null,
+          remoteVideoEl: this.refs?.remoteVideo || null,
+          localEl: this.refs?.localMedia || null
+        });
+      } catch {
+      }
+      this.renderer.setStatus("Releasing camera\u2026");
+    }
+    if (typeof this.sdk?.switchDevice !== "function") {
+      throw new Error("switchDevice unavailable");
+    }
+    await this.sdk.switchDevice(kind, deviceId, { persist: false });
+    if (kind === "videoinput") {
+      __privateMethod(this, _PhoneUI_instances, ensureLocalPipAlive_fn).call(this, { rebind: true });
+      const liveId = this.sdk?.core?.media?.localStream?.getVideoTracks?.()?.find((t) => t.readyState === "live")?.getSettings?.()?.deviceId || "";
+      if (liveId && liveId !== deviceId) {
+        throw new Error("Camera still on previous device");
+      }
+    }
+    this.renderer.setStatus(label ? `Using ${__privateMethod(this, _PhoneUI_instances, shortDeviceLabel_fn).call(this, label, 28)}` : `Switched ${kind}`);
+    const drop = this.root.querySelector(`.vphoneInCallDeviceDropdown .vphoneInCallDeviceSelect[data-device-kind="${kind}"]`)?.closest(".vphoneInCallDeviceDropdown");
+    if (drop) {
+      const trigger = drop.querySelector(".vphoneInCallDeviceSelect");
+      const text = label || deviceId;
+      if (trigger) {
+        trigger.setAttribute("title", text);
+        const span = trigger.querySelector(".vphoneInCallDeviceSelectLabel");
+        if (span) span.textContent = __privateMethod(this, _PhoneUI_instances, shortDeviceLabel_fn).call(this, text);
+      }
+      for (const opt of drop.querySelectorAll(".vphoneInCallDeviceOption")) {
+        const key = opt.getAttribute("data-device-choice") || "";
+        const choice = this._incallDeviceChoices?.[key];
+        opt.classList.toggle("isSelected", !!(choice && choice.deviceId === deviceId));
+      }
+    }
+  } catch (err) {
+    this.renderer.setStatus(`Switch failed: ${String(err?.message || err)}`);
+    if (kind === "videoinput") __privateMethod(this, _PhoneUI_instances, ensureLocalPipAlive_fn).call(this, { rebind: true });
+    if (this._inCallTab === "devices") void __privateMethod(this, _PhoneUI_instances, fillInCallDevicesPanel_fn).call(this);
+  }
+};
+renderActiveCall_fn = function() {
+  if (this.activeCall?.video) return __privateMethod(this, _PhoneUI_instances, renderActiveVideoCall_fn).call(this);
+  const caller = __privateMethod(this, _PhoneUI_instances, resolveCallPeer_fn).call(this, this.activeCall?.number || this.activeCall?.target || this.activeCall?.from || "Connected", { displayName: this.activeCall?.displayName || "" });
+  this._inCallTab = null;
+  __privateMethod(this, _PhoneUI_instances, showActionPanel_fn).call(this, `
+      <div class="vphoneCallScreen vphoneInCallShell" data-call-state="active">
+        <div class="vphoneInCallShellTop">
+          ${__privateMethod(this, _PhoneUI_instances, callPeerHtml_fn).call(this, caller)}
+          <div id="callDuration" class="vphoneCallTimer">00:00</div>
+          ${__privateMethod(this, _PhoneUI_instances, callAudioMetersHtml_fn).call(this)}
+        </div>
+        ${__privateMethod(this, _PhoneUI_instances, incallTabPanelsHtml_fn).call(this, { video: false })}
+        ${__privateMethod(this, _PhoneUI_instances, incallControlBarHtml_fn).call(this, { video: false })}
       </div>`, { coverTabs: true });
+};
+renderActiveVideoCall_fn = function() {
+  const caller = __privateMethod(this, _PhoneUI_instances, peerForActiveCall_fn).call(this, "");
+  this.renderer.setVideoCallActive(true);
+  this._inCallTab = null;
+  __privateMethod(this, _PhoneUI_instances, showActionPanel_fn).call(this, `
+      <div class="vphoneVideoCallScreen vphoneInCallShell" data-call-state="active">
+        <div class="vphoneVideoCallTop vphoneInCallShellTop">
+          ${__privateMethod(this, _PhoneUI_instances, callPeerHtml_fn).call(this, caller)}
+          <div id="callDuration" class="vphoneCallTimer">00:00</div>
+          ${__privateMethod(this, _PhoneUI_instances, callAudioMetersHtml_fn).call(this)}
+        </div>
+        ${__privateMethod(this, _PhoneUI_instances, incallTabPanelsHtml_fn).call(this, { video: true })}
+        ${__privateMethod(this, _PhoneUI_instances, incallControlBarHtml_fn).call(this, { video: true })}
+      </div>`, { coverTabs: true });
+  __privateMethod(this, _PhoneUI_instances, syncVideoCallButtons_fn).call(this, false);
+};
+cacheVideoInputCount_fn = async function() {
+  try {
+    const devices = await __privateMethod(this, _PhoneUI_instances, getDevices_fn).call(this);
+    const cams = devices.filter((d) => d.kind === "videoinput");
+    const camsWithId = cams.filter((d) => d.deviceId);
+    this._videoInputDevices = camsWithId.length ? camsWithId : cams;
+    this._videoInputCount = Math.max(cams.length, camsWithId.length);
+  } catch {
+  }
+};
+callAudioMetersHtml_fn = function() {
+  return `<div class="vphoneCallAudioMeters" aria-hidden="true">
+      <span class="vphoneCallMeter" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "microphone"))}">
+        <i class="fa fa-microphone"></i>
+        <span class="meterContainer"><span class="meterLevel" id="vphoneMicMeter" style="height:0%"></span></span>
+      </span>
+      <span class="vphoneCallMeter" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "speaker"))}">
+        <i class="fa fa-volume-up"></i>
+        <span class="meterContainer"><span class="meterLevel" id="vphoneSpkMeter" style="height:0%"></span></span>
+      </span>
+    </div>`;
+};
+startCallAudioMeters_fn = function() {
+  __privateMethod(this, _PhoneUI_instances, stopCallAudioMeters_fn).call(this);
+  if (typeof window === "undefined") return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  const micEl = this.root.querySelector("#vphoneMicMeter");
+  const spkEl = this.root.querySelector("#vphoneSpkMeter");
+  if (!micEl && !spkEl) return;
+  let ctx;
+  try {
+    ctx = new Ctx();
+  } catch {
+    return;
+  }
+  const state = {
+    ctx,
+    raf: 0,
+    micAnalyser: null,
+    spkAnalyser: null,
+    micSource: null,
+    spkSource: null
+  };
+  this._callAudioMeters = state;
+  try {
+    const stream = this.sdk?.core?.media?.localStream;
+    const gumAudio = stream?.getAudioTracks?.().find((t) => t.readyState === "live");
+    const saved = this.sdk?.core?._mutedAudioTrack;
+    const track = (gumAudio?.readyState === "live" ? gumAudio : null) || (saved?.kind === "audio" && saved.readyState === "live" ? saved : null);
+    state.micTrack = track || null;
+    if (track && micEl) {
+      state.micSource = ctx.createMediaStreamSource(new MediaStream([track]));
+      state.micAnalyser = ctx.createAnalyser();
+      state.micAnalyser.fftSize = 256;
+      state.micAnalyser.smoothingTimeConstant = 0.7;
+      state.micSource.connect(state.micAnalyser);
+    }
+  } catch {
+  }
+  try {
+    const remote = this.renderer.refs?.remoteMedia;
+    const remoteStream = remote?.srcObject;
+    const remoteTrack = remoteStream?.getAudioTracks?.().find((t) => t.readyState === "live");
+    if (remoteTrack && spkEl) {
+      state.spkSource = ctx.createMediaStreamSource(new MediaStream([remoteTrack]));
+      state.spkAnalyser = ctx.createAnalyser();
+      state.spkAnalyser.fftSize = 256;
+      state.spkAnalyser.smoothingTimeConstant = 0.7;
+      state.spkSource.connect(state.spkAnalyser);
+    }
+  } catch {
+  }
+  const levelFrom = (analyser) => {
+    if (!analyser) return 0;
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 1) sum += data[i];
+    const avg = sum / Math.max(1, data.length);
+    return Math.max(0, Math.min(100, Math.round(avg / 180 * 100)));
+  };
+  const tick = () => {
+    if (!this._callAudioMeters) return;
+    const muted = !!(this.sdk?.core?.isMuted || (typeof this.sdk?.isMuted === "function" ? this.sdk.isMuted() : this.sdk?.isMuted) || this.sdk?.core?.isOnHold || this.sdk?.isOnHold?.());
+    if (micEl) {
+      if (muted) {
+        micEl.style.height = "0%";
+      } else {
+        const trackLive = state.micTrack;
+        const gated = trackLive && trackLive.enabled === false;
+        micEl.style.height = gated ? "0%" : `${levelFrom(state.micAnalyser)}%`;
+      }
+    }
+    if (spkEl) spkEl.style.height = `${levelFrom(state.spkAnalyser)}%`;
+    state.raf = requestAnimationFrame(tick);
+  };
+  void (async () => {
+    try {
+      if (ctx.state === "suspended") await ctx.resume();
+    } catch {
+    }
+    tick();
+  })();
+};
+zeroMicMeter_fn = function() {
+  const micEl = this.root?.querySelector?.("#vphoneMicMeter");
+  if (micEl) micEl.style.height = "0%";
+};
+stopCallAudioMeters_fn = function() {
+  const state = this._callAudioMeters;
+  this._callAudioMeters = null;
+  if (!state) return;
+  if (state.raf) {
+    try {
+      cancelAnimationFrame(state.raf);
+    } catch {
+    }
+  }
+  try {
+    state.micSource?.disconnect?.();
+  } catch {
+  }
+  try {
+    state.spkSource?.disconnect?.();
+  } catch {
+  }
+  try {
+    state.micAnalyser?.disconnect?.();
+  } catch {
+  }
+  try {
+    state.spkAnalyser?.disconnect?.();
+  } catch {
+  }
+  try {
+    state.ctx?.close?.();
+  } catch {
+  }
+  const micEl = this.root?.querySelector?.("#vphoneMicMeter");
+  const spkEl = this.root?.querySelector?.("#vphoneSpkMeter");
+  if (micEl) micEl.style.height = "0%";
+  if (spkEl) spkEl.style.height = "0%";
 };
 startCallTimer_fn = function() {
   __privateMethod(this, _PhoneUI_instances, stopCallTimer_fn).call(this);
@@ -4020,6 +6442,22 @@ enqueueDtmfDigit_fn = function(digit) {
   });
   return true;
 };
+isEditableKeyTarget_fn = function(target) {
+  if (!(target instanceof Element)) return false;
+  const el = target.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']");
+  if (!el) return false;
+  if (el instanceof HTMLInputElement) {
+    const type = String(el.type || "text").toLowerCase();
+    if (["button", "checkbox", "radio", "submit", "reset", "file", "hidden", "image"].includes(type)) {
+      return false;
+    }
+    if (el.id === "line-1-dtmf-input") return false;
+    return !el.disabled && !el.readOnly;
+  }
+  if (el instanceof HTMLTextAreaElement) return !el.disabled && !el.readOnly;
+  if (el instanceof HTMLSelectElement) return !el.disabled;
+  return true;
+};
 bindDtmfKeyboard_fn = function() {
   if (this._dtmfKeyboardBound) return;
   this._dtmfKeyboardBound = true;
@@ -4027,6 +6465,7 @@ bindDtmfKeyboard_fn = function() {
     "keydown",
     (event) => {
       if (!this.callConnected) return;
+      if (__privateMethod(this, _PhoneUI_instances, isEditableKeyTarget_fn).call(this, event.target)) return;
       const key = String(event.key || "");
       if (key === "Backspace" && __privateMethod(this, _PhoneUI_instances, isDtmfPanelOpen_fn).call(this)) {
         event.preventDefault();
@@ -4049,6 +6488,31 @@ bindCallSurfaceControls_fn = function() {
   this.root.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    const deviceOption = target.closest(".vphoneInCallDeviceOption");
+    if (deviceOption) {
+      const choiceKey = deviceOption.getAttribute("data-device-choice") || "";
+      const choice = this._incallDeviceChoices?.[choiceKey] || null;
+      const kind = choice?.kind || "";
+      const deviceId = choice?.deviceId || "";
+      const label = choice?.label || deviceOption.getAttribute("title") || deviceOption.textContent || "";
+      __privateMethod(this, _PhoneUI_instances, closeInCallDeviceMenus_fn).call(this);
+      void __privateMethod(this, _PhoneUI_instances, applyInCallDeviceChoice_fn).call(this, kind, deviceId, label);
+      return;
+    }
+    const deviceTrigger = target.closest(".vphoneInCallDeviceSelect");
+    if (deviceTrigger) {
+      const drop = deviceTrigger.closest(".vphoneInCallDeviceDropdown");
+      const menu = drop?.querySelector(".vphoneInCallDeviceMenu");
+      const willOpen = !!drop && !drop.classList.contains("isOpen");
+      __privateMethod(this, _PhoneUI_instances, closeInCallDeviceMenus_fn).call(this, willOpen ? drop : null);
+      if (drop && menu) {
+        drop.classList.toggle("isOpen", willOpen);
+        menu.hidden = !willOpen;
+        deviceTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      }
+      return;
+    }
+    if (!target.closest(".vphoneInCallDeviceDropdown")) __privateMethod(this, _PhoneUI_instances, closeInCallDeviceMenus_fn).call(this);
     const digitBtn = target.closest(".callDtmfDigit");
     if (digitBtn) {
       const digit = digitBtn.getAttribute("data-dtmf-digit") || "";
@@ -4060,6 +6524,18 @@ bindCallSurfaceControls_fn = function() {
       if (input) input.value = String(input.value || "").slice(0, -1);
       return;
     }
+    if (target.closest(".callAnswerVoice")) {
+      void __privateMethod(this, _PhoneUI_instances, answerCall_fn).call(this, { video: false }).catch((err) => {
+        __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Answer failed");
+      });
+      return;
+    }
+    if (target.closest(".callAnswerVideo")) {
+      void __privateMethod(this, _PhoneUI_instances, answerCall_fn).call(this, { video: true }).catch((err) => {
+        __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Answer failed");
+      });
+      return;
+    }
     if (target.closest(".callAnswerAudio")) {
       void __privateMethod(this, _PhoneUI_instances, answerCall_fn).call(this, { video: false }).catch((err) => {
         __privateMethod(this, _PhoneUI_instances, showMediaError_fn).call(this, err, "Answer failed");
@@ -4067,84 +6543,83 @@ bindCallSurfaceControls_fn = function() {
       return;
     }
     if (target.closest(".callReject") || target.closest(".callHangup")) {
-      this.sdk.hangup();
+      __privateMethod(this, _PhoneUI_instances, invalidateIncomingProbe_fn).call(this);
+      __privateMethod(this, _PhoneUI_instances, stopRingtone_fn).call(this);
+      const incomingEarly = this.activeCall?.direction === "incoming" && !this.callConnected;
+      try {
+        if (incomingEarly && typeof this.sdk.reject === "function") {
+          void Promise.resolve(this.sdk.reject({ statusCode: 603, reasonPhrase: "Decline" })).catch(() => {
+            try {
+              this.sdk.hangup?.();
+            } catch {
+            }
+          });
+        } else {
+          this.sdk.hangup();
+        }
+      } catch {
+      }
+      if (this.root.querySelector(".vphoneCallScreen, .vphoneVideoCallScreen")) {
+        __privateMethod(this, _PhoneUI_instances, restoreIdleUi_fn).call(this);
+      }
       return;
     }
     if (target.closest(".callMute")) {
-      this.sdk.mute();
+      this.sdk.mute?.(true);
       const mute = this.root.querySelector("#line-1-btn-Mute");
       const unmute = this.root.querySelector("#line-1-btn-Unmute");
       if (mute) mute.style.display = "none";
       if (unmute) unmute.style.display = "";
+      __privateMethod(this, _PhoneUI_instances, ensureLocalPipAlive_fn).call(this, { rebind: true });
       return;
     }
     if (target.closest(".callUnmute")) {
-      this.sdk.unmute();
+      this.sdk.unmute?.();
       const mute = this.root.querySelector("#line-1-btn-Mute");
       const unmute = this.root.querySelector("#line-1-btn-Unmute");
       if (mute) mute.style.display = "";
       if (unmute) unmute.style.display = "none";
+      __privateMethod(this, _PhoneUI_instances, ensureLocalPipAlive_fn).call(this, { rebind: true });
+      return;
+    }
+    if (target.closest(".callVideoHold")) {
+      void __privateMethod(this, _PhoneUI_instances, holdVideoCall_fn).call(this);
       return;
     }
     if (target.closest(".callHold")) {
       void __privateMethod(this, _PhoneUI_instances, runHoldAction_fn).call(this, () => this.sdk.hold?.());
       return;
     }
+    if (target.closest(".callVideoResume")) {
+      void __privateMethod(this, _PhoneUI_instances, resumeVideoCall_fn).call(this);
+      return;
+    }
     if (target.closest(".callResume")) {
       void __privateMethod(this, _PhoneUI_instances, runHoldAction_fn).call(this, () => this.sdk.resume?.());
       return;
     }
+    if (target.closest(".callVideoCam") || target.closest(".callVideoCamOff")) {
+      __privateMethod(this, _PhoneUI_instances, toggleVideoCamera_fn).call(this);
+      return;
+    }
     if (target.closest(".callTransfer")) {
-      const panel = this.root.querySelector("#line-1-Transfer");
-      if (panel && panel.style.display !== "none") {
-        __privateMethod(this, _PhoneUI_instances, hideTransferPanel_fn).call(this);
-      } else {
-        __privateMethod(this, _PhoneUI_instances, showTransferPanel_fn).call(this);
-      }
+      __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, this._inCallTab === "transfer" ? null : "transfer");
       return;
     }
     if (target.closest(".callCancelTransfer")) {
-      __privateMethod(this, _PhoneUI_instances, hideTransferPanel_fn).call(this);
+      __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, null);
       return;
     }
     if (target.closest(".callBlindTransfer") || target.closest(".callAttendedTransfer")) {
       __privateMethod(this, _PhoneUI_instances, submitTransferFromPanel_fn).call(this);
       return;
     }
-    if (target.closest(".callConference")) {
-      const panel = this.root.querySelector("#line-1-Conference");
-      if (panel && panel.style.display !== "none") {
-        __privateMethod(this, _PhoneUI_instances, hideConferencePanel_fn).call(this);
-      } else {
-        __privateMethod(this, _PhoneUI_instances, showConferencePanel_fn).call(this);
-      }
-      return;
-    }
-    if (target.closest(".callCancelConference")) {
-      __privateMethod(this, _PhoneUI_instances, hideConferencePanel_fn).call(this);
-      return;
-    }
-    if (target.closest(".callConferenceDial")) {
-      __privateMethod(this, _PhoneUI_instances, submitConferenceFromPanel_fn).call(this);
-      return;
-    }
     if (target.closest(".callDtmf")) {
-      __privateMethod(this, _PhoneUI_instances, showDtmfPanel_fn).call(this);
-      return;
-    }
-    if (target.closest(".callCloseOverlay") || target.closest(".callCloseDtmf")) {
-      __privateMethod(this, _PhoneUI_instances, hideTransferPanel_fn).call(this);
-      __privateMethod(this, _PhoneUI_instances, hideConferencePanel_fn).call(this);
-      __privateMethod(this, _PhoneUI_instances, hideDtmfPanel_fn).call(this);
+      __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, this._inCallTab === "numpad" ? null : "numpad");
       return;
     }
     if (target.closest(".callDeviceSettings")) {
-      const anchor = target.closest(".callDeviceSettings");
-      if (this.profileMenu && this.profileMenu.getAttribute("data-role") === "incall-device-menu") {
-        __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
-      } else {
-        __privateMethod(this, _PhoneUI_instances, openInCallDeviceMenu_fn).call(this, anchor);
-      }
+      __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, this._inCallTab === "devices" ? null : "devices");
       return;
     }
     if (target.closest(".callPresentSrc")) {
@@ -4166,14 +6641,15 @@ isPanelVisible_fn = function(el) {
 };
 syncInCallOverlayState_fn = function() {
   const transferOpen = __privateMethod(this, _PhoneUI_instances, isPanelVisible_fn).call(this, this.root.querySelector("#line-1-Transfer"));
-  const conferenceOpen = __privateMethod(this, _PhoneUI_instances, isPanelVisible_fn).call(this, this.root.querySelector("#line-1-Conference"));
+  const devicesOpen = __privateMethod(this, _PhoneUI_instances, isPanelVisible_fn).call(this, this.root.querySelector("#line-1-InCallDevices"));
   const dtmfOpen = __privateMethod(this, _PhoneUI_instances, isPanelVisible_fn).call(this, this.root.querySelector("#line-1-Dtmf"));
-  const fullOverlay = transferOpen || conferenceOpen;
-  const host = this.root.querySelector(".vphoneInCallPanel");
+  const fullOverlay = transferOpen || devicesOpen;
+  const host = this.root.querySelector(".vphoneInCallShell") || this.root.querySelector(".vphoneInCallPanel");
   const card = this.root.querySelector(".vphoneCallCardActive");
   if (host) {
     host.classList.toggle("isOverlayOpen", fullOverlay);
     host.classList.toggle("isDtmfOpen", dtmfOpen);
+    host.classList.toggle("isTabOpen", !!this._inCallTab);
   }
   if (card) {
     card.classList.toggle("isOverlayOpen", fullOverlay);
@@ -4181,32 +6657,17 @@ syncInCallOverlayState_fn = function() {
   }
 };
 showTransferPanel_fn = function() {
-  __privateMethod(this, _PhoneUI_instances, hideConferencePanel_fn).call(this);
-  __privateMethod(this, _PhoneUI_instances, hideDtmfPanel_fn).call(this);
   __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
-  const panel = this.root.querySelector("#line-1-Transfer");
-  const transfer = this.root.querySelector("#line-1-btn-Transfer");
-  if (panel) panel.style.display = "flex";
-  if (transfer) {
-    transfer.style.display = "";
-    transfer.classList.add("toggleOn");
-  }
-  const cancel = this.root.querySelector("#line-1-btn-CancelTransfer");
-  if (cancel) cancel.style.display = "none";
-  __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
+  __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, "transfer");
   this.root.querySelector("#line-1-txt-FindTransferBuddy")?.focus();
 };
 hideTransferPanel_fn = function() {
-  const panel = this.root.querySelector("#line-1-Transfer");
-  const transfer = this.root.querySelector("#line-1-btn-Transfer");
-  const cancel = this.root.querySelector("#line-1-btn-CancelTransfer");
-  if (panel) panel.style.display = "none";
-  if (transfer) {
-    transfer.style.display = "";
-    transfer.classList.remove("toggleOn");
+  if (this._inCallTab === "transfer") __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, null);
+  else {
+    const panel = this.root.querySelector("#line-1-Transfer");
+    if (panel) panel.style.display = "none";
+    __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
   }
-  if (cancel) cancel.style.display = "none";
-  __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
 };
 submitTransferFromPanel_fn = function() {
   const target = normalizeNumber(this.root.querySelector("#line-1-txt-FindTransferBuddy")?.value || "");
@@ -4257,18 +6718,16 @@ submitConferenceFromPanel_fn = function() {
   }
 };
 showDtmfPanel_fn = function() {
-  __privateMethod(this, _PhoneUI_instances, hideTransferPanel_fn).call(this);
-  __privateMethod(this, _PhoneUI_instances, hideConferencePanel_fn).call(this);
   __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
-  const panel = this.root.querySelector("#line-1-Dtmf");
-  if (panel) panel.style.display = "flex";
-  __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
-  this.root.querySelector("#line-1-dtmf-input")?.focus();
+  __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, "numpad");
 };
 hideDtmfPanel_fn = function() {
-  const panel = this.root.querySelector("#line-1-Dtmf");
-  if (panel) panel.style.display = "none";
-  __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
+  if (this._inCallTab === "numpad") __privateMethod(this, _PhoneUI_instances, setInCallTab_fn).call(this, null);
+  else {
+    const panel = this.root.querySelector("#line-1-Dtmf");
+    if (panel) panel.style.display = "none";
+    __privateMethod(this, _PhoneUI_instances, syncInCallOverlayState_fn).call(this);
+  }
 };
 openInCallDeviceMenu_fn = async function(anchor) {
   const devices = await __privateMethod(this, _PhoneUI_instances, getDevices_fn).call(this);
@@ -4294,7 +6753,7 @@ openInCallDeviceMenu_fn = async function(anchor) {
     const action = item.getAttribute("data-menu-action") || "";
     if (!action.startsWith("device:")) return;
     const [, kind, deviceId] = action.split(":");
-    this.sdk.switchDevice?.(kind, deviceId);
+    this.sdk.switchDevice?.(kind, deviceId, { persist: false });
     __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
     this.renderer.setStatus(`Switched ${kind}`);
   });
@@ -4309,8 +6768,11 @@ openInCallDeviceMenu_fn = async function(anchor) {
   menu.style.left = `${Math.max(10, Math.min(leftBase, Math.max(10, hostRect.width - width - 10)))}px`;
   menu.style.top = `${Math.max(10, Math.min(topBase, Math.max(10, hostRect.height - height - 10)))}px`;
   const outsideClick = (event) => {
-    if (anchor && anchor.contains(event.target)) return;
-    if (this.profileMenu && !this.profileMenu.contains(event.target)) __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
+    const path = typeof event.composedPath === "function" ? event.composedPath() : null;
+    if (anchor && (anchor.contains(event.target) || path && path.includes(anchor))) return;
+    if (this.profileMenu && !this.profileMenu.contains(event.target) && !(path && path.includes(this.profileMenu))) {
+      __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
+    }
   };
   const escapeKey = (event) => {
     if (event.key === "Escape") __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
@@ -4356,8 +6818,11 @@ openPresentMenu_fn = function(anchor) {
   menu.style.left = `${Math.max(10, Math.min(leftBase, Math.max(10, hostRect.width - width - 10)))}px`;
   menu.style.top = `${Math.max(10, Math.min(topBase, Math.max(10, hostRect.height - height - 10)))}px`;
   const outsideClick = (event) => {
-    if (anchor && anchor.contains(event.target)) return;
-    if (this.profileMenu && !this.profileMenu.contains(event.target)) __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
+    const path = typeof event.composedPath === "function" ? event.composedPath() : null;
+    if (anchor && (anchor.contains(event.target) || path && path.includes(anchor))) return;
+    if (this.profileMenu && !this.profileMenu.contains(event.target) && !(path && path.includes(this.profileMenu))) {
+      __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
+    }
   };
   const escapeKey = (event) => {
     if (event.key === "Escape") __privateMethod(this, _PhoneUI_instances, closeProfileMenu_fn).call(this);
@@ -4505,21 +6970,68 @@ toggleDialpadSetting_fn = function(key) {
   __privateMethod(this, _PhoneUI_instances, saveDialpadToggles_fn).call(this);
   __privateMethod(this, _PhoneUI_instances, applyDialpadTogglesUi_fn).call(this, { announce: true, changedKey: key });
 };
+/** Soft keyboard suppression only on touch UIs — Electron/desktop must stay clickable. */
+dialInputSuppressesSoftKeyboard_fn = function() {
+  if (typeof window !== "undefined" && window.VPhoneDesktop) return false;
+  const shell = this.root?.getAttribute?.("data-phone-shell") || this.root?.querySelector?.("#Phone")?.getAttribute?.("data-phone-shell") || "";
+  if (shell === "embedded") return false;
+  try {
+    if (typeof window !== "undefined" && window.matchMedia) {
+      if (window.matchMedia("(pointer: coarse)").matches) return true;
+      if (window.matchMedia("(hover: none)").matches) return true;
+    }
+  } catch {
+  }
+  return false;
+};
+applyDialInputKeyboardMode_fn = function(dialText) {
+  if (!dialText) return;
+  if (__privateMethod(this, _PhoneUI_instances, dialInputSuppressesSoftKeyboard_fn).call(this)) {
+    dialText.setAttribute("inputmode", "none");
+    dialText.setAttribute("readonly", "");
+  } else {
+    dialText.setAttribute("inputmode", "tel");
+    dialText.removeAttribute("readonly");
+  }
+};
 bindDialpadInputState_fn = function() {
   const dialText = this.root.querySelector("#dialText");
   if (!dialText) return;
   dialText.setAttribute("maxlength", String(__privateMethod(this, _PhoneUI_instances, maxDidLength_fn).call(this)));
+  dialText.setAttribute("autocomplete", "off");
+  __privateMethod(this, _PhoneUI_instances, applyDialInputKeyboardMode_fn).call(this, dialText);
   if (dialText.dataset.vphoneInputBound === "1") {
     dialText.value = __privateMethod(this, _PhoneUI_instances, clampDialValue_fn).call(this, dialText.value);
     __privateMethod(this, _PhoneUI_instances, syncDialDeleteKeyState_fn).call(this);
     return;
   }
   dialText.dataset.vphoneInputBound = "1";
+  dialText.addEventListener("focus", () => {
+    __privateMethod(this, _PhoneUI_instances, applyDialInputKeyboardMode_fn).call(this, dialText);
+  });
   dialText.addEventListener("input", () => {
     dialText.value = __privateMethod(this, _PhoneUI_instances, clampDialValue_fn).call(this, dialText.value);
     __privateMethod(this, _PhoneUI_instances, syncDialDeleteKeyState_fn).call(this);
   });
+  dialText.addEventListener("paste", (event) => {
+    event.preventDefault();
+    const text = event.clipboardData?.getData?.("text") || "";
+    dialText.value = __privateMethod(this, _PhoneUI_instances, clampDialValue_fn).call(this, `${dialText.value || ""}${text}`);
+    __privateMethod(this, _PhoneUI_instances, syncDialDeleteKeyState_fn).call(this);
+  });
   dialText.addEventListener("keydown", (event) => {
+    if (/^[0-9*#]$/.test(event.key)) {
+      event.preventDefault();
+      if (String(dialText.value || "").length >= __privateMethod(this, _PhoneUI_instances, maxDidLength_fn).call(this)) return;
+      dialText.value = __privateMethod(this, _PhoneUI_instances, clampDialValue_fn).call(this, `${dialText.value || ""}${event.key}`);
+      __privateMethod(this, _PhoneUI_instances, syncDialDeleteKeyState_fn).call(this);
+      return;
+    }
+    if (event.key === "Backspace") {
+      event.preventDefault();
+      __privateMethod(this, _PhoneUI_instances, deleteDialDigit_fn).call(this);
+      return;
+    }
     if (event.key !== "Enter") return;
     event.preventDefault();
     void this.call({ video: !!event.ctrlKey && this.enableVideoCalling });
@@ -4595,8 +7107,8 @@ renderDialpad_fn = function() {
       <div class="dialScreenMobile">
         <div class="dialInputRow">
           <span class="dialInputSpacer" aria-hidden="true"></span>
-          <input id="dialText" class="dialTextInput" type="tel" inputmode="tel" autocomplete="off" value="" data-role="number-input" placeholder="" maxlength="${__privateMethod(this, _PhoneUI_instances, maxDidLength_fn).call(this)}">
-          <button type="button" id="dialDeleteKey" class="roundButtons dialDeleteBtn" aria-label="Backspace"><i class="fa fa-long-arrow-left"></i></button>
+          <input id="dialText" class="dialTextInput" type="text" inputmode="tel" autocomplete="off" value="" data-role="number-input" placeholder="" maxlength="${__privateMethod(this, _PhoneUI_instances, maxDidLength_fn).call(this)}" aria-label="Number">
+          <button type="button" id="dialDeleteKey" class="roundButtons dialDeleteBtn" aria-label="Backspace">${backspaceIconSvg(20)}</button>
         </div>
         <table class="dialPadGrid" cellspacing="8" cellpadding="0">
           <tr>
@@ -4821,10 +7333,11 @@ renderRecents_fn = function() {
         <div class="recentCallExpanded" style="display:${r.expanded ? "block" : "none"}">
           ${r.number ? `<div class="recentExpandedNumber" style="user-select:text">${escapeHtml(r.number)}</div>` : ""}
           <div class="recentExpandedActions">
-            <button type="button" class="recentTextAction recentActionCall"${r.number ? "" : " disabled"}><i class="fa fa-phone"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "callAction"))}</span></button>
-            ${showAddContact ? `<button type="button" class="recentTextAction recentActionAdd"><i class="fa fa-user-plus"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "addContactAction"))}</span></button>` : ""}
-            <button type="button" class="recentTextAction recentActionCopy"${r.number ? "" : " disabled"}><i class="fa fa-clone"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "copyNumber"))}</span></button>
-            <button type="button" class="recentTextAction recentActionDelete"><i class="fa fa-trash"></i><span>${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "delete"))}</span></button>
+            <button type="button" class="recentTextAction recentActionCall" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "audioCall"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "audioCall"))}"${r.number ? "" : " disabled"}><i class="fa fa-phone"></i></button>
+            ${this.enableVideoCalling ? `<button type="button" class="recentTextAction recentActionVideo" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "videoCall"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "videoCall"))}"${r.number ? "" : " disabled"}><i class="fa fa-video-camera"></i></button>` : ""}
+            ${showAddContact ? `<button type="button" class="recentTextAction recentActionAdd" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "addContactAction"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "addContactAction"))}"><i class="fa fa-user-plus"></i></button>` : ""}
+            <button type="button" class="recentTextAction recentActionCopy" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "copyNumber"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "copyNumber"))}"${r.number ? "" : " disabled"}><i class="fa fa-clone"></i></button>
+            <button type="button" class="recentTextAction recentActionDelete" title="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "delete"))}" aria-label="${escapeHtml(__privateMethod(this, _PhoneUI_instances, t_fn).call(this, "delete"))}"><i class="fa fa-trash"></i></button>
           </div>
           <div class="recentTimeline">${timeline}</div>
         </div>
@@ -4873,16 +7386,19 @@ bindRecentExpandedActions_fn = function() {
         }
         __privateMethod(this, _PhoneUI_instances, showToast_fn).call(this, __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "numberCopied"));
         if (copyBtn instanceof HTMLElement) {
-          const label = copyBtn.querySelector("span");
-          const prev = label?.textContent || __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "copyNumber");
-          if (label) label.textContent = __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "numberCopied");
           copyBtn.classList.add("isCopied");
-          window.setTimeout(() => {
-            if (label) label.textContent = prev;
-            copyBtn.classList.remove("isCopied");
-          }, 1600);
+          window.setTimeout(() => copyBtn.classList.remove("isCopied"), 1600);
         }
       });
+      return;
+    }
+    if (target.closest(".recentActionVideo")) {
+      event.stopPropagation();
+      if (!item.number || !this.enableVideoCalling) return;
+      __privateMethod(this, _PhoneUI_instances, switchTab_fn).call(this, "dialpad");
+      const dial = this.root.querySelector("#dialText");
+      if (dial) dial.value = item.number;
+      void this.call({ video: true });
       return;
     }
     if (target.closest(".recentActionCall")) {
@@ -5027,9 +7543,16 @@ applySavedAudioPreferences_fn = function() {
   }
   const micId = __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioSrcId", "");
   const spkId = __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioOutputId", "");
+  const camId = __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "VideoSrcId", "");
   if (micId) {
     try {
       this.sdk?.core?.media && (this.sdk.core.media.preferredDeviceIds.audioinput = micId);
+    } catch {
+    }
+  }
+  if (camId) {
+    try {
+      this.sdk?.core?.media && (this.sdk.core.media.preferredDeviceIds.videoinput = camId);
     } catch {
     }
   }
@@ -5038,6 +7561,117 @@ applySavedAudioPreferences_fn = function() {
       this.sdk?.core?.media && (this.sdk.core.media.preferredDeviceIds.audiooutput = spkId);
     } catch {
     }
+  }
+};
+/** Watch browser mic/camera permission + device list; resync Settings selection. */
+startMediaPermissionWatch_fn = function() {
+  if (this._mediaPermissionWatchStarted || typeof navigator === "undefined") return;
+  this._mediaPermissionWatchStarted = true;
+  const resync = () => {
+    void __privateMethod(this, _PhoneUI_instances, resyncMediaDevicesFromBrowser_fn).call(this);
+  };
+  try {
+    const md = navigator.mediaDevices;
+    if (md?.addEventListener) md.addEventListener("devicechange", resync);
+    else if (md) md.ondevicechange = resync;
+  } catch {
+  }
+  for (const name of ["microphone", "camera"]) {
+    try {
+      const q = navigator.permissions?.query?.({ name });
+      if (q && typeof q.then === "function") {
+        void q.then((status) => {
+          if (!status) return;
+          try {
+            status.addEventListener?.("change", resync);
+          } catch {
+          }
+          try {
+            status.onchange = resync;
+          } catch {
+          }
+        }).catch(() => {
+        });
+      }
+    } catch {
+    }
+  }
+};
+pickResyncedDeviceId_fn = function(kind, devices, savedId) {
+  const list = (devices || []).filter((d) => d.kind === kind && d.deviceId);
+  if (!list.length) return savedId || "";
+  if (savedId && list.some((d) => d.deviceId === savedId)) return savedId;
+  if (kind === "videoinput") {
+    const virtualRe = /virtual|obs|manycam|snap\s*camera|iriun|epoccam|nvidia\s*broadcast|droidcam|mmhmm|xsplit/i;
+    const physical = list.find((d) => !virtualRe.test(String(d.label || "")));
+    return (physical || list[0]).deviceId;
+  }
+  return list[0].deviceId;
+};
+refreshOpenSettingsDeviceSelects_fn = function(devices) {
+  const mic = devices.filter((d) => d.kind === "audioinput");
+  const cam = devices.filter((d) => d.kind === "videoinput");
+  const spk = devices.filter((d) => d.kind === "audiooutput");
+  const fill = (selector, items, selectedId, fallback) => {
+    const el = this.root.querySelector(selector);
+    if (!el) return;
+    const rows = items.length ? items : [{ deviceId: "", label: fallback }];
+    el.innerHTML = rows.map((d) => {
+      const selected = selectedId && d.deviceId === selectedId ? " selected" : "";
+      return `<option value="${escapeHtml(d.deviceId)}"${selected}>${escapeHtml(d.label || d.deviceId || fallback)}</option>`;
+    }).join("");
+  };
+  fill("#microphoneSrc", mic, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioSrcId", ""), "(Default Microphone)");
+  fill("#previewVideoSrc", cam, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "VideoSrcId", ""), "(Default Camera)");
+  fill("#playbackSrc", spk, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioOutputId", ""), "(Default Speaker)");
+  fill("#ringDevice", spk, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "RingOutputId", ""), "(Default Ring Device)");
+};
+resyncMediaDevicesFromBrowser_fn = async function() {
+  if (this._mediaResyncBusy) return;
+  this._mediaResyncBusy = true;
+  try {
+    const devices = await __privateMethod(this, _PhoneUI_instances, getDevices_fn).call(this);
+    const cams = devices.filter((d) => d.kind === "videoinput" && d.deviceId);
+    this._videoInputDevices = cams;
+    this._videoInputCount = cams.length;
+    const nextMic = __privateMethod(this, _PhoneUI_instances, pickResyncedDeviceId_fn).call(this, "audioinput", devices, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioSrcId", ""));
+    const nextCam = __privateMethod(this, _PhoneUI_instances, pickResyncedDeviceId_fn).call(this, "videoinput", devices, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "VideoSrcId", ""));
+    const nextSpk = __privateMethod(this, _PhoneUI_instances, pickResyncedDeviceId_fn).call(this, "audiooutput", devices, __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "AudioOutputId", ""));
+    const writeIfChanged = (key, value) => {
+      if (!value || !this.localDB) return;
+      const prev = __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, key, "");
+      if (prev === value) return;
+      try {
+        this.localDB.setItem(key, value);
+      } catch {
+      }
+    };
+    writeIfChanged("AudioSrcId", nextMic);
+    writeIfChanged("VideoSrcId", nextCam);
+    writeIfChanged("AudioOutputId", nextSpk);
+    const inCall = !!(this.activeCall || this.sdk?.core?.session);
+    if (!inCall) __privateMethod(this, _PhoneUI_instances, applySavedAudioPreferences_fn).call(this);
+    __privateMethod(this, _PhoneUI_instances, refreshOpenSettingsDeviceSelects_fn).call(this, devices);
+  } catch {
+  } finally {
+    this._mediaResyncBusy = false;
+  }
+};
+preferPhysicalCameraIfNeeded_fn = async function() {
+  const saved = __privateMethod(this, _PhoneUI_instances, getDbItem_fn).call(this, "VideoSrcId", "");
+  if (saved) return;
+  const media = this.sdk?.core?.media;
+  if (!media?.preferredDeviceIds) return;
+  if (media.preferredDeviceIds.videoinput) return;
+  try {
+    const devices = await __privateMethod(this, _PhoneUI_instances, getDevices_fn).call(this);
+    const cams = (devices || []).filter((d) => d.kind === "videoinput" && d.deviceId);
+    if (!cams.length) return;
+    const virtualRe = /virtual|obs|manycam|snap\s*camera|iriun|epoccam|nvidia\s*broadcast|droidcam|mmhmm|xsplit/i;
+    const physical = cams.find((d) => !virtualRe.test(String(d.label || "")));
+    const pick = physical || cams[0];
+    if (pick?.deviceId) media.preferredDeviceIds.videoinput = pick.deviceId;
+  } catch {
   }
 };
 resolveRingtoneUrl_fn = function() {
@@ -5199,6 +7833,13 @@ applyLanguageToStaticLabels_fn = function() {
   this.renderer.statusRegisterFailedLabel = __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "registerFailedShort");
   this.renderer.statusDndLabel = __privateMethod(this, _PhoneUI_instances, t_fn).call(this, "doNotDisturb");
   this.renderer.dndActive = !!this.dialpadToggles.dnd;
+  const regState = this.sdk.getRegistrationState?.();
+  if (regState) {
+    this.renderer.setRegistrationState({
+      ...regState,
+      user: __privateMethod(this, _PhoneUI_instances, registrationDisplayUser_fn).call(this, regState.user)
+    });
+  }
   setDataLabel("#tab-dialpad", "dialpad");
   setDataLabel("#tab-recents", "recents");
   setDataLabel("#tab-contacts", "contacts");
@@ -5259,6 +7900,15 @@ registrationDisplayUser_fn = function(preferred) {
   return "";
 };
 getBoolConfig_fn = function(itemIndex, defaultValue) {
+  if (this.localDB) {
+    try {
+      const raw = this.localDB.getItem(itemIndex);
+      if (raw !== null && raw !== void 0 && raw !== "") {
+        return raw === true || raw === 1 || raw === "1" || raw === "true";
+      }
+    } catch {
+    }
+  }
   if (this.config[itemIndex] !== void 0) {
     const configured = this.config[itemIndex];
     return configured === true || configured === 1 || configured === "1" || configured === "true";
@@ -5706,6 +8356,7 @@ function createPhoneWidget({ root, config = {}, deps = {} } = {}) {
   ui.mount();
   sdk.bindAudioElements?.({
     remoteEl: mountRoot.querySelector("[data-role='remote-media']"),
+    remoteVideoEl: mountRoot.querySelector("[data-role='remote-video']"),
     localEl: mountRoot.querySelector("[data-role='local-media']")
   });
   const postToHost = (message) => {
@@ -5724,6 +8375,12 @@ function createPhoneWidget({ root, config = {}, deps = {} } = {}) {
     try {
       sdk.configure?.(next);
     } catch {
+    }
+    if (partial && typeof partial === "object" && partial.Language != null) {
+      try {
+        await ui.setLanguage(next.Language);
+      } catch {
+      }
     }
     if (sdk.core?._intentionallyUnregistered) return;
     try {
@@ -6045,7 +8702,7 @@ function matchesAccelerator(event, accelerator) {
     const desktopConfig = await desktop.getConfig();
     const isDev = typeof desktop.isDevMode === "function" ? !!await desktop.isDevMode() : false;
     const mountConfig = desktopConfig.mount || {};
-    const appTitle = mountConfig.title || "VPhone";
+    const appTitle = mountConfig.title || "VPhoneSoft";
     if (titleEl) titleEl.textContent = appTitle;
     document.title = appTitle;
     const shortcuts = normalizeShortcuts(desktopConfig.phone?.KeyboardShortcuts);
@@ -6059,8 +8716,9 @@ function matchesAccelerator(event, accelerator) {
     });
     window.__VPhoneDesktopWidget = mounted;
     mounted.sdk.bindAudioElements?.({
-      remoteEl: document.querySelector("[data-role='remote-media']"),
-      localEl: document.querySelector("[data-role='local-media']")
+      remoteEl: panel.querySelector("[data-role='remote-media']"),
+      remoteVideoEl: panel.querySelector("[data-role='remote-video']"),
+      localEl: panel.querySelector("[data-role='local-media']")
     });
     const phoneRoot = panel.querySelector("#Phone");
     phoneRoot?.classList.add("phoneEmbedded");

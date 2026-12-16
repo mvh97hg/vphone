@@ -289,6 +289,10 @@ body {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
   border-radius: 12px !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  cursor: text;
+  pointer-events: auto !important;
 }
 
 .phone-panel #actionArea:has(.configExtensionScreen) .configExtensionScreen .UiWindowButtonBar {

@@ -136,10 +136,30 @@ class MediaManager extends EventEmitter {
       videoinput: "",
       audiooutput: ""
     };
+    /** In-call-only device overrides — never written to Settings / next-call prefs. */
+    this.callDeviceIds = {
+      audioinput: "",
+      videoinput: "",
+      audiooutput: ""
+    };
     this.audioProcessing = {
       noiseSuppression: true,
       echoCancellation: true,
       autoGainControl: true
+    };
+  }
+
+  /** Active call device if set, else saved Settings preference. */
+  effectiveDeviceId(kind) {
+    const key = String(kind || "");
+    return this.callDeviceIds?.[key] || this.preferredDeviceIds?.[key] || "";
+  }
+
+  clearCallDeviceOverrides() {
+    this.callDeviceIds = {
+      audioinput: "",
+      videoinput: "",
+      audiooutput: ""
     };
   }
 
@@ -157,23 +177,24 @@ class MediaManager extends EventEmitter {
       echoCancellation: this.audioProcessing.echoCancellation !== false,
       autoGainControl: this.audioProcessing.autoGainControl !== false
     };
-    const micId = this.preferredDeviceIds.audioinput;
-    if (micId) audio.deviceId = { ideal: micId };
+    const micId = this.effectiveDeviceId("audioinput");
+    // exact: honor Settings selection (ideal often loses to OBS/virtual defaults).
+    if (micId) audio.deviceId = { exact: micId };
     return audio;
   }
 
   getVideoConstraints(video = true) {
     if (!video) return false;
-    const camId = this.preferredDeviceIds.videoinput;
+    const camId = this.effectiveDeviceId("videoinput");
     if (video && typeof video === "object") {
       if (camId && video.deviceId == null) {
-        return { ...video, deviceId: { ideal: camId } };
+        return { ...video, deviceId: { exact: camId } };
       }
       return video;
     }
-    // Prefer saved camera; otherwise plain true (facingMode bare strings act as
-    // exact on some mobile browsers and cause OverconstrainedError).
-    if (camId) return { deviceId: { ideal: camId } };
+    // Prefer saved camera with exact id — ideal is ignored when a virtual cam is default.
+    // facingMode bare strings act as exact on some mobile browsers (OverconstrainedError).
+    if (camId) return { deviceId: { exact: camId } };
     return true;
   }
 
@@ -191,16 +212,67 @@ class MediaManager extends EventEmitter {
     return { audio: this.getAudioConstraints(), video: false };
   }
 
-  /** True when live tracks already cover the requested audio/video kinds. */
-  streamMatchesConstraints(stream, constraints) {
+  /**
+   * True when live tracks cover the requested audio/video kinds.
+   * Supersets are OK (A+V satisfies audio-only). Hold/re-INVITE often asks for
+   * audio-only; rejecting extra video used to open a new GUM and stop() the camera.
+   * Intentional camera drop belongs in ensureMediaAccess (stopLocalVideoTracks).
+   */
+  streamHasMediaKinds(stream, constraints) {
     const wantAudio = !!constraints?.audio;
     const wantVideo = !!constraints?.video;
     const live = stream?.getTracks?.().filter((track) => track.readyState === "live") || [];
     const hasAudio = live.some((track) => track.kind === "audio");
     const hasVideo = live.some((track) => track.kind === "video");
-    // Audio-only request must not keep a live camera track.
-    if (!wantVideo && hasVideo) return false;
     return (!wantAudio || hasAudio) && (!wantVideo || hasVideo);
+  }
+
+  /**
+   * True when live tracks cover kinds and match preferred deviceIds when set.
+   * Used before opening a new GUM for the UI/call — not for SIP.js PC factory reuse
+   * (factory must reuse by kind or mute/flip desync from a second stream).
+   */
+  streamMatchesConstraints(stream, constraints) {
+    if (!this.streamHasMediaKinds(stream, constraints)) return false;
+    const live = stream?.getTracks?.().filter((track) => track.readyState === "live") || [];
+    const wantAudio = !!constraints?.audio;
+    const wantVideo = !!constraints?.video;
+    const preferredMic = this.effectiveDeviceId("audioinput");
+    if (wantAudio && preferredMic) {
+      const mic = live.find((track) => track.kind === "audio");
+      const id = mic?.getSettings?.()?.deviceId || "";
+      if (id && id !== preferredMic) return false;
+    }
+    const preferredCam = this.effectiveDeviceId("videoinput");
+    if (wantVideo && preferredCam) {
+      const cam = live.find((track) => track.kind === "video");
+      const id = cam?.getSettings?.()?.deviceId || "";
+      if (id && id !== preferredCam) return false;
+    }
+    return true;
+  }
+
+  /**
+   * After GUM, remember devices the browser actually opened.
+   * @param {MediaStream} stream
+   * @param {{ persist?: boolean }} [options] persist:false → call-only override (Settings unchanged)
+   */
+  syncPreferredFromStream(stream, options = {}) {
+    if (!stream?.getTracks) return;
+    const persist = options.persist !== false;
+    for (const track of stream.getTracks()) {
+      if (track.readyState !== "live") continue;
+      const id = track.getSettings?.()?.deviceId || "";
+      if (!id) continue;
+      if (track.kind === "audio") {
+        if (persist) this.preferredDeviceIds.audioinput = id;
+        else this.callDeviceIds.audioinput = id;
+      }
+      if (track.kind === "video") {
+        if (persist) this.preferredDeviceIds.videoinput = id;
+        else this.callDeviceIds.videoinput = id;
+      }
+    }
   }
 
   /** Stop and remove local video tracks; keep mic if present. */
@@ -289,13 +361,14 @@ class MediaManager extends EventEmitter {
     if (this.localStream && !wantVideo && hasLiveVideo) {
       this.stopLocalVideoTracks();
     }
-    const liveAfter = this.#liveTracks();
-    const hasAudioAfter = liveAfter.some((track) => track.kind === "audio");
-    const hasVideoAfter = liveAfter.some((track) => track.kind === "video");
-    if (this.localStream && (!wantAudio || hasAudioAfter) && (!wantVideo || hasVideoAfter)) {
+    // Reuse only when kinds AND preferred deviceIds still match (avoid sticky virtual cam).
+    if (this.localStream && this.streamMatchesConstraints(this.localStream, normalized)) {
       this.emit("local-stream", this.localStream);
       return this.localStream;
     }
+    const liveAfter = this.#liveTracks();
+    const hasAudioAfter = liveAfter.some((track) => track.kind === "audio");
+    const hasVideoAfter = liveAfter.some((track) => track.kind === "video");
     // Audio already live, need camera — add video tracks without stopping mic.
     // Avoids release/reacquire races on mobile and keeps the click gesture for GUM.
     if (this.localStream && wantVideo && !hasVideoAfter && (!wantAudio || hasAudioAfter)) {
@@ -332,7 +405,7 @@ class MediaManager extends EventEmitter {
     const liveTracks = this.#liveTracks();
     const hasLiveAudio = liveTracks.some((track) => track.kind === "audio");
     const hasLiveVideo = liveTracks.some((track) => track.kind === "video");
-    if (this.localStream && (!wantAudio || hasLiveAudio) && (!wantVideo || hasLiveVideo)) {
+    if (this.localStream && this.streamMatchesConstraints(this.localStream, normalized)) {
       this.emit("local-stream", this.localStream);
       return this.localStream;
     }
@@ -341,19 +414,38 @@ class MediaManager extends EventEmitter {
     try {
       stream = await this.#getUserMediaWithTimeout(normalized);
     } catch (err) {
-      // Retry with simple constraints — preferred deviceId can fail as OverconstrainedError.
-      const simple = { audio: !!wantAudio, video: !!wantVideo };
+      // Preferred exact deviceId can Overconstrain — soften to ideal, then bare true/false.
+      const softAudio = wantAudio
+        ? (this.preferredDeviceIds.audioinput
+          ? {
+              noiseSuppression: this.audioProcessing.noiseSuppression !== false,
+              echoCancellation: this.audioProcessing.echoCancellation !== false,
+              autoGainControl: this.audioProcessing.autoGainControl !== false,
+              deviceId: { ideal: this.preferredDeviceIds.audioinput }
+            }
+          : true)
+        : false;
+      const softVideo = wantVideo
+        ? (this.preferredDeviceIds.videoinput
+          ? { deviceId: { ideal: this.preferredDeviceIds.videoinput } }
+          : true)
+        : false;
       try {
-        stream = await this.#getUserMediaWithTimeout(simple);
-      } catch (retryErr) {
-        const name = String(retryErr?.name || err?.name || "NotAllowedError");
-        const message = String(retryErr?.message || err?.message || "Microphone permission required");
-        throw this.#mediaAccessError(message, name);
+        stream = await this.#getUserMediaWithTimeout({ audio: softAudio, video: softVideo });
+      } catch (idealErr) {
+        try {
+          stream = await this.#getUserMediaWithTimeout({ audio: !!wantAudio, video: !!wantVideo });
+        } catch (retryErr) {
+          const name = String(retryErr?.name || idealErr?.name || err?.name || "NotAllowedError");
+          const message = String(retryErr?.message || idealErr?.message || err?.message || "Microphone permission required");
+          throw this.#mediaAccessError(message, name);
+        }
       }
     }
 
     this.#assertStreamMatches(stream, { wantAudio, wantVideo });
     this.localStream = stream;
+    this.syncPreferredFromStream(stream);
     this.#wireTrackEnded(this.localStream);
     this.emit("local-stream", this.localStream);
     return this.localStream;
@@ -373,48 +465,115 @@ class MediaManager extends EventEmitter {
     this.localStream = null;
   }
 
-  async switchDevice(kind, deviceId) {
+  async switchDevice(kind, deviceId, options = {}) {
     if (!kind || !deviceId) throw new Error("kind and deviceId are required");
+    const persist = options.persist !== false;
     const normalizedKind = String(kind).toLowerCase();
     const mediaKind = normalizedKind === "audio" ? "audioinput" : normalizedKind === "video" ? "videoinput" : normalizedKind;
     if (mediaKind !== "audioinput" && mediaKind !== "videoinput" && mediaKind !== "audiooutput") {
       throw new Error(`Unsupported device kind: ${kind}`);
     }
-    this.preferredDeviceIds[mediaKind] = deviceId;
-
-    if (!this.localStream || mediaKind === "audiooutput") {
-      this.emit("device-switch-requested", { kind: mediaKind, deviceId });
-      return { kind: mediaKind, deviceId, stream: this.localStream };
+    const remember = (id) => {
+      if (persist) {
+        this.preferredDeviceIds[mediaKind] = id;
+        this.callDeviceIds[mediaKind] = "";
+      } else {
+        this.callDeviceIds[mediaKind] = id;
+      }
+    };
+    if (mediaKind === "audiooutput") {
+      remember(deviceId);
+      this.emit("device-switch-requested", { kind: mediaKind, deviceId, persist });
+      return { kind: mediaKind, deviceId, stream: this.localStream, persist };
     }
 
-    const existingAudio = this.localStream.getAudioTracks();
-    const existingVideo = this.localStream.getVideoTracks();
-
+    // Video switch must open even without localStream (hard-release may have
+    // nulled it after the last track ended). Never remember-only skip GUM.
     if (mediaKind === "videoinput") {
-      const nextStream = await this.mediaDevices.getUserMedia({
-        audio: false,
-        video: { deviceId: { exact: deviceId } }
-      });
+      const prevPreferred = this.preferredDeviceIds.videoinput || "";
+      const prevCall = this.callDeviceIds.videoinput || "";
+      const wantId = String(deviceId || "");
+      const existingVideo = this.localStream ? this.localStream.getVideoTracks().slice() : [];
+      if (options.stopFirst === true && this.localStream) {
+        for (const track of existingVideo) {
+          try { this.localStream.removeTrack(track); } catch { /* ignore */ }
+          try { track.stop(); } catch { /* ignore */ }
+        }
+      }
+      const gum = this.mediaDevices?.getUserMedia?.bind(this.mediaDevices)
+        || (typeof navigator !== "undefined" ? navigator.mediaDevices?.getUserMedia?.bind(navigator.mediaDevices) : null);
+      if (typeof gum !== "function") {
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw new Error("getUserMedia unavailable");
+      }
+      let nextStream = null;
+      try {
+        // Stop-first + exact only. Never soft-match with ideal — browsers keep the
+        // integrated cam open and the permission chip still shows the old device.
+        nextStream = await gum({
+          audio: false,
+          video: { deviceId: { exact: wantId } }
+        });
+      } catch (err) {
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw err;
+      }
       const [nextVideo] = nextStream.getVideoTracks();
       for (const track of nextStream.getAudioTracks()) {
         try { track.stop(); } catch { /* ignore */ }
       }
       if (!nextVideo) {
         for (const track of nextStream.getTracks()) track.stop();
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
         throw new Error("Camera switch failed");
       }
-      // Keep old track live until PhoneCore replaceTrack succeeds on the peer connection.
-      this.localStream.addTrack(nextVideo);
-      // Emit early so PiP can show the new camera before PC replaceTrack finishes.
-      this.emit("local-stream", this.localStream);
-      this.emit("device-switch-requested", { kind, deviceId });
+      // Guard against drivers that ignore exact and reopen the default cam.
+      const openedId = String(nextVideo.getSettings?.()?.deviceId || "");
+      if (wantId && openedId && openedId !== wantId) {
+        try { nextVideo.stop(); } catch { /* ignore */ }
+        for (const track of nextStream.getTracks()) {
+          try { track.stop(); } catch { /* ignore */ }
+        }
+        this.preferredDeviceIds.videoinput = prevPreferred;
+        this.callDeviceIds.videoinput = prevCall;
+        throw new Error("Camera switch opened wrong device");
+      }
+      if (!this.localStream) {
+        this.localStream = new MediaStream([nextVideo]);
+        this.#wireTrackEnded(this.localStream);
+      } else {
+        this.localStream.addTrack(nextVideo);
+      }
+      remember(wantId);
+      if (options.emitStream !== false) {
+        this.emit("local-stream", this.localStream);
+      }
+      this.emit("device-switch-requested", { kind, deviceId: wantId, persist });
       return {
         kind: mediaKind,
-        deviceId,
+        deviceId: wantId,
         stream: this.localStream,
-        videoSwitch: { nextVideo, previousTracks: existingVideo.slice() }
+        persist,
+        videoSwitch: {
+          nextVideo,
+          previousTracks: options.stopFirst === true ? [] : existingVideo,
+          prevPreferred,
+          prevCall,
+          persist
+        }
       };
     }
+
+    if (!this.localStream) {
+      remember(deviceId);
+      this.emit("device-switch-requested", { kind: mediaKind, deviceId, persist });
+      return { kind: mediaKind, deviceId, stream: this.localStream, persist };
+    }
+
+    const existingAudio = this.localStream.getAudioTracks();
 
     if (mediaKind === "audioinput") {
       const nextStream = await this.mediaDevices.getUserMedia({
@@ -424,13 +583,16 @@ class MediaManager extends EventEmitter {
       const [nextAudio] = nextStream.getAudioTracks();
       for (const track of nextStream.getVideoTracks()) track.stop();
       if (nextAudio) this.#replaceTrack(existingAudio, nextAudio);
-      this.emit("device-switch-requested", { kind, deviceId });
+      remember(deviceId);
+      this.emit("device-switch-requested", { kind, deviceId, persist });
       this.emit("local-stream", this.localStream);
-      return { kind: mediaKind, deviceId, stream: this.localStream };
+      return { kind: mediaKind, deviceId, stream: this.localStream, persist };
     }
 
-    this.emit("device-switch-requested", { kind: mediaKind, deviceId });
-    return { kind: mediaKind, deviceId, stream: this.localStream };
+    remember(deviceId);
+
+    this.emit("device-switch-requested", { kind: mediaKind, deviceId, persist });
+    return { kind: mediaKind, deviceId, stream: this.localStream, persist };
   }
 
   #replaceTrack(existingTracks, nextTrack) {
@@ -453,7 +615,7 @@ export class PhoneCore extends EventEmitter {
     this.session = null;
     this.lastOutgoingTarget = null;
     this.isMuted = false;
-    /** Saved local audio track while muted via sender.replaceTrack(null). */
+    /** Cached local audio track for mute gating (track.enabled). */
     this._mutedAudioTrack = null;
     /** User preference for sending local camera (independent of mute). */
     this.localVideoEnabled = true;
@@ -469,6 +631,8 @@ export class PhoneCore extends EventEmitter {
     /** True after the first successful transport connect for this UA. */
     this._transportEverConnected = false;
     this._reregisterAfterTransportInFlight = false;
+    this._registerInFlight = null;
+    this._registerInFlightFingerprint = "";
     this._boundRemoteEl = null;
     this._boundRemoteVideoEl = null;
     this._boundLocalEl = null;
@@ -535,8 +699,19 @@ export class PhoneCore extends EventEmitter {
    */
   async _recycleTransport() {
     if (!this.userAgent) return;
+    const transport = this.userAgent.transport;
+    const Connecting = this.SIP?.TransportState?.Connecting;
+    const isConnecting = !!(transport && (
+      (Connecting != null && transport.state === Connecting)
+      || transport.state === "Connecting"
+      || transport.ws?.readyState === 0
+    ));
+    // Never disconnect a socket mid-handshake — causes "WebSocket is closed before the connection is established."
+    if (isConnecting && !this._transportEverConnected) {
+      return;
+    }
     try {
-      await this.userAgent.transport?.disconnect?.();
+      await transport?.disconnect?.();
     } catch {
       // ignore
     }
@@ -695,15 +870,66 @@ export class PhoneCore extends EventEmitter {
       // SIP.js default factory always calls getUserMedia. Reuse MediaManager's
       // stream so the camera is not opened twice (many devices are exclusive →
       // video INVITE fails with NotReadableError / AbortError).
-      mediaStreamFactory: (constraints) => {
+      // CRITICAL: match by media kinds only. Preferred-device mismatch used to open a
+      // second GUM for the PeerConnection while mute/flip still toggled localStream
+      // — remote still heard audio / camera flip appeared broken (common on web).
+      mediaStreamFactory: (constraints, sdh) => {
+        const need = constraints || { audio: true };
         const existing = media?.localStream;
-        if (existing && media.streamMatchesConstraints(existing, constraints)) {
+        // Prefer MediaManager stream (superset OK — critical on hold renegotiation).
+        if (existing && media.streamHasMediaKinds(existing, need)) {
           return Promise.resolve(existing);
+        }
+        // SIP.js _localMediaStream is a separate MediaStream that shares Track
+        // objects with MediaManager. Never return/adopt that object: setLocalMediaStream
+        // would stop()+re-add the same tracks (outbound video dies, signaling OK).
+        const sdhStream = sdh?.localMediaStream;
+        if (sdhStream && media.streamHasMediaKinds(sdhStream, need)) {
+          const live = (sdhStream.getTracks?.() || []).filter((t) => t.readyState === "live");
+          if (!existing) {
+            media.localStream = new MediaStream(live);
+            media.syncPreferredFromStream(media.localStream);
+            media.emit("local-stream", media.localStream);
+          } else {
+            for (const track of live) {
+              const has = existing.getTracks().some(
+                (t) => t.id === track.id || (t.kind === track.kind && t.readyState === "live")
+              );
+              if (!has) {
+                try { existing.addTrack(track); } catch { /* ignore */ }
+              }
+            }
+            media.syncPreferredFromStream(existing);
+          }
+          return Promise.resolve(media.localStream);
         }
         if (!media?.mediaDevices || typeof media.mediaDevices.getUserMedia !== "function") {
           return Promise.reject(new Error("Media devices unavailable"));
         }
-        return media.mediaDevices.getUserMedia(constraints || { audio: true });
+        return media.mediaDevices.getUserMedia(need).then((stream) => {
+          // Merge missing kinds into the existing call stream — never stop() live
+          // camera/mic tracks that may already be attached to the PeerConnection.
+          if (existing) {
+            for (const track of stream.getTracks()) {
+              const hasLiveKind = existing.getTracks().some(
+                (t) => t.kind === track.kind && t.readyState === "live"
+              );
+              if (!hasLiveKind) {
+                try { existing.addTrack(track); } catch { /* ignore */ }
+              } else {
+                try { track.stop(); } catch { /* ignore */ }
+              }
+            }
+            media.localStream = existing;
+            media.syncPreferredFromStream(existing);
+            media.emit("local-stream", existing);
+            return existing;
+          }
+          media.localStream = stream;
+          media.syncPreferredFromStream(stream);
+          media.emit("local-stream", stream);
+          return stream;
+        });
       }
     };
   }
@@ -904,123 +1130,140 @@ export class PhoneCore extends EventEmitter {
       this.isRegistered = false;
     }
 
-    const wsUrl = buildWsUrl(this.config);
-    const username = this.config.Username;
-    const password = this.config.Password;
-    const domain = resolveSipDomain(this.config);
-    if (domain && !String(this.config.Domain || "").trim()) {
-      this.config.Domain = domain;
-    }
-    if (!wsUrl || !username || !password || !domain) {
-      const error = "Missing SIP configuration";
-      this.isRegistered = false;
-      this._lastRegisterError = error;
-      this.emit("registration-changed", this._registrationStatusPayload({
-        online: false,
-        user: username || "",
-        error
-      }));
-      throw new Error(error);
-    }
-
     const fingerprint = this._uaFingerprint();
-    // Auth/server changed since UA was built — must recreate (credentials are baked into UA).
-    if (this.userAgent && this._uaBoundFingerprint && this._uaBoundFingerprint !== fingerprint) {
-      this._disposeUserAgent();
+    if (this._registerInFlight && this._registerInFlightFingerprint === fingerprint) {
+      return this._registerInFlight;
     }
 
-    // After a failed register the WS may be down, UA stopped, or half-open after
-    // server restart (still reports Connected). Recycle so REGISTER uses a new socket.
-    if (this.userAgent) {
-      const Stopped = this.SIP.UserAgentState?.Stopped;
-      const stopped = Stopped != null && this.userAgent.state === Stopped;
-      if (stopped) {
-        this._disposeUserAgent();
-      } else {
-        await this._recycleTransport();
+    const run = (async () => {
+      const wsUrl = buildWsUrl(this.config);
+      const username = this.config.Username;
+      const password = this.config.Password;
+      const domain = resolveSipDomain(this.config);
+      if (domain && !String(this.config.Domain || "").trim()) {
+        this.config.Domain = domain;
       }
-    }
+      if (!wsUrl || !username || !password || !domain) {
+        const error = "Missing SIP configuration";
+        this.isRegistered = false;
+        this._lastRegisterError = error;
+        this.emit("registration-changed", this._registrationStatusPayload({
+          online: false,
+          user: username || "",
+          error
+        }));
+        throw new Error(error);
+      }
 
-    const uri = this.SIP.UserAgent.makeURI(`sip:${username}@${domain}`);
-    const traceSip = this.config.TraceSip === true || this.config.TraceSip === "1" || this.config.TraceSip === 1;
-    if (!this.userAgent) {
-      const auth = sipAuthorizationOptions(
-        password,
-        this.config.PasswordType || ""
-      );
-      const displayName = String(this.config.profileName || "").trim();
-      const uaOptions = {
-        uri,
-        authorizationUsername: username,
-        ...auth,
-        // Replace SIP.js default "SIP.js/0.21.2" with VPhone/<yy.mm.dd> build stamp.
-        userAgentString: getSipUserAgentString(),
-        transportOptions: this._buildTransportOptions(wsUrl, traceSip),
-        reconnectionAttempts: this._transportReconnectionAttempts(),
-        reconnectionDelay: this._transportReconnectionDelaySec(),
-        // Keep console quiet unless TraceSip is explicitly enabled (dev).
-        logLevel: traceSip ? "debug" : "error",
-        logBuiltinEnabled: !!traceSip,
-        logConfiguration: false
-      };
-      if (displayName) uaOptions.displayName = displayName;
-      // SIP.js ignores undefined auth fields better when omitted.
-      if (auth.authorizationPassword === undefined) delete uaOptions.authorizationPassword;
-      if (auth.authorizationHa1 === undefined) delete uaOptions.authorizationHa1;
-      uaOptions.sessionDescriptionHandlerFactoryOptions = this._buildSessionDescriptionHandlerFactoryOptions();
-      this.userAgent = new this.SIP.UserAgent(uaOptions);
-      this.registerer = new this.SIP.Registerer(this.userAgent);
-      this._uaBoundFingerprint = fingerprint;
-      this._transportEverConnected = false;
-      this._wireRegisterer(username);
+      // Auth/server changed since UA was built — must recreate (credentials are baked into UA).
+      if (this.userAgent && this._uaBoundFingerprint && this._uaBoundFingerprint !== fingerprint) {
+        this._disposeUserAgent();
+      }
 
-      this.userAgent.delegate = {
-        onInvite: (invitation) => {
-          this.session = invitation;
-          this._wireSession(invitation, "incoming");
-          const caller = sipCallerFromInvitation(invitation);
-          const offerSdp = extractInviteSdp(invitation);
-          this.emit("incoming-call", {
-            from: caller.from,
-            number: caller.number,
-            displayName: caller.displayName,
-            headers: this._extractIncomingHeaders(invitation),
-            video: sdpOfferHasVideo(offerSdp)
-          });
+      // After a failed register the WS may be down, UA stopped, or half-open after
+      // server restart (still reports Connected). Recycle so REGISTER uses a new socket.
+      if (this.userAgent) {
+        const Stopped = this.SIP.UserAgentState?.Stopped;
+        const stopped = Stopped != null && this.userAgent.state === Stopped;
+        if (stopped) {
+          this._disposeUserAgent();
+        } else {
+          await this._recycleTransport();
         }
-      };
-      this._wireTransportRecovery(username);
-      await this.userAgent.start();
-    } else if (this.registerer && !this._registererWired) {
-      this._wireRegisterer(username);
-    } else if (!this.registerer) {
-      this.registerer = new this.SIP.Registerer(this.userAgent);
-      this._wireRegisterer(username);
-    }
+      }
 
+      const uri = this.SIP.UserAgent.makeURI(`sip:${username}@${domain}`);
+      const traceSip = this.config.TraceSip === true || this.config.TraceSip === "1" || this.config.TraceSip === 1;
+      if (!this.userAgent) {
+        const auth = sipAuthorizationOptions(
+          password,
+          this.config.PasswordType || ""
+        );
+        const displayName = String(this.config.profileName || "").trim();
+        const uaOptions = {
+          uri,
+          authorizationUsername: username,
+          ...auth,
+          // Replace SIP.js default "SIP.js/0.21.2" with VPhone/<yy.mm.dd> build stamp.
+          userAgentString: getSipUserAgentString(),
+          transportOptions: this._buildTransportOptions(wsUrl, traceSip),
+          reconnectionAttempts: this._transportReconnectionAttempts(),
+          reconnectionDelay: this._transportReconnectionDelaySec(),
+          // Keep console quiet unless TraceSip is explicitly enabled (dev).
+          logLevel: traceSip ? "debug" : "error",
+          logBuiltinEnabled: !!traceSip,
+          logConfiguration: false
+        };
+        if (displayName) uaOptions.displayName = displayName;
+        // SIP.js ignores undefined auth fields better when omitted.
+        if (auth.authorizationPassword === undefined) delete uaOptions.authorizationPassword;
+        if (auth.authorizationHa1 === undefined) delete uaOptions.authorizationHa1;
+        uaOptions.sessionDescriptionHandlerFactoryOptions = this._buildSessionDescriptionHandlerFactoryOptions();
+        this.userAgent = new this.SIP.UserAgent(uaOptions);
+        this.registerer = new this.SIP.Registerer(this.userAgent);
+        this._uaBoundFingerprint = fingerprint;
+        this._transportEverConnected = false;
+        this._wireRegisterer(username);
+
+        this.userAgent.delegate = {
+          onInvite: (invitation) => {
+            this.session = invitation;
+            this._wireSession(invitation, "incoming");
+            const caller = sipCallerFromInvitation(invitation);
+            const offerSdp = extractInviteSdp(invitation);
+            this.emit("incoming-call", {
+              from: caller.from,
+              number: caller.number,
+              displayName: caller.displayName,
+              headers: this._extractIncomingHeaders(invitation),
+              video: sdpOfferHasVideo(offerSdp)
+            });
+          }
+        };
+        this._wireTransportRecovery(username);
+        await this.userAgent.start();
+      } else if (this.registerer && !this._registererWired) {
+        this._wireRegisterer(username);
+      } else if (!this.registerer) {
+        this.registerer = new this.SIP.Registerer(this.userAgent);
+        this._wireRegisterer(username);
+      }
+
+      try {
+        await this._registerWithRetry();
+        const registered = this.registerer?.state === this.SIP.RegistererState.Registered;
+        this.isRegistered = !!registered;
+        this._lastRegisterError = registered ? "" : this._lastRegisterError;
+        const state = this._registrationStatusPayload({
+          online: registered,
+          user: username,
+          error: registered ? undefined : (this._lastRegisterError || "Register failed")
+        });
+        this.emit("registration-changed", state);
+        if (!registered) throw new Error(state.error || "Register failed");
+        return state;
+      } catch (err) {
+        this.isRegistered = false;
+        const error = this._formatRegisterError(err);
+        this._lastRegisterError = error;
+        this.emit("registration-changed", this._registrationStatusPayload({
+          online: false,
+          user: username,
+          error
+        }));
+        throw err instanceof Error ? err : new Error(error);
+      }
+    })();
+
+    this._registerInFlight = run;
+    this._registerInFlightFingerprint = fingerprint;
     try {
-      await this._registerWithRetry();
-      const registered = this.registerer?.state === this.SIP.RegistererState.Registered;
-      this.isRegistered = !!registered;
-      this._lastRegisterError = registered ? "" : this._lastRegisterError;
-      const state = this._registrationStatusPayload({
-        online: registered,
-        user: username,
-        error: registered ? undefined : (this._lastRegisterError || "Register failed")
-      });
-      this.emit("registration-changed", state);
-      if (!registered) throw new Error(state.error || "Register failed");
-      return state;
-    } catch (err) {
-      this.isRegistered = false;
-      const error = this._formatRegisterError(err);
-      this._lastRegisterError = error;
-      this.emit("registration-changed", this._registrationStatusPayload({
-        online: false,
-        user: username,
-        error
-      }));
-      throw err instanceof Error ? err : new Error(error);
+      return await run;
+    } finally {
+      if (this._registerInFlight === run) {
+        this._registerInFlight = null;
+        this._registerInFlightFingerprint = "";
+      }
     }
   }
 
@@ -1135,9 +1378,28 @@ export class PhoneCore extends EventEmitter {
     }
   }
 
+  /**
+   * Prompt for mic/camera permission only — never keep devices open while idle.
+   * Holding live tracks makes Windows/macOS show an "in a call" indicator.
+   * NEVER touch MediaManager.localStream while a session is active — that used
+   * to stopLocalStream() mid-call and freeze outbound video with signaling still up.
+   */
   async warmMedia(constraints = { audio: true, video: false }) {
+    if (this.session) return;
     try {
-      await this.media.ensureMediaAccess(constraints);
+      const md = this.media?.mediaDevices;
+      if (!md || typeof md.getUserMedia !== "function") return;
+      const wantAudio = constraints?.audio !== false;
+      const wantVideo = !!constraints?.video;
+      if (!wantAudio && !wantVideo) return;
+      const stream = await md.getUserMedia({
+        audio: wantAudio,
+        video: wantVideo
+      });
+      // Permission only: release the temporary warm tracks (not MediaManager cache).
+      for (const track of stream?.getTracks?.() || []) {
+        try { track.stop(); } catch { /* ignore */ }
+      }
     } catch {
       // Permission denied or device busy — ignore; call()/answer() will re-request.
     }
@@ -1192,6 +1454,11 @@ export class PhoneCore extends EventEmitter {
       pcOpts.requestOptions = { extraHeaders };
     }
     await inviter.invite(pcOpts);
+    if (constraints.video && this.localVideoEnabled !== false) {
+      this.#parkSdhVideoAwayFromSendTrack();
+      this._attachLocal(this.media.localStream);
+      void this.#repairOutboundVideoAfterNegotiate();
+    }
   }
 
   async reconnect(options = {}) {
@@ -1220,6 +1487,12 @@ export class PhoneCore extends EventEmitter {
       },
       sessionDescriptionHandlerModifiers: [iceFilter]
     });
+    if (constraints.video && this.localVideoEnabled !== false) {
+      this.#parkSdhVideoAwayFromSendTrack();
+      this._attachLocal(this.media.localStream);
+      try { await this.#ensureOutboundVideoSending(); } catch { /* ignore */ }
+      void this.#repairOutboundVideoAfterNegotiate();
+    }
   }
 
   async reject(options = {}) {
@@ -1247,22 +1520,34 @@ export class PhoneCore extends EventEmitter {
     if (session) {
       try {
         const state = session.state;
-        // Outbound early dialog: cancel(). Inbound early: reject(). Established: bye().
-        // Calling bye() first on a ringing Inviter can no-op while the call keeps running.
-        if (Established != null && state === Established) {
-          if (typeof session.bye === "function") session.bye();
+        // Outbound early: Inviter.cancel(). Inbound early: Invitation.reject().
+        // Established: bye(). Prefer reject for Invitation — never call cancel() on inbound
+        // (SIP.js Invitation has no cancel; ordering cancel-before-reject is still wrong if a
+        // cancel stub exists). settle() ignores async Promise.reject from invalid state.
+        const isEstablished = Established != null && state === Established;
+        const isInvitation = typeof session.accept === "function"
+          && typeof session.reject === "function";
+        const settle = (result) => {
+          if (result && typeof result.then === "function") {
+            result.catch?.(() => {});
+          }
+        };
+        if (isEstablished) {
+          if (typeof session.bye === "function") settle(session.bye());
+        } else if (isInvitation) {
+          settle(session.reject());
         } else if (typeof session.cancel === "function") {
-          session.cancel();
+          settle(session.cancel());
         } else if (typeof session.reject === "function") {
-          session.reject();
+          settle(session.reject());
         } else if (typeof session.bye === "function") {
-          session.bye();
+          settle(session.bye());
         }
       } catch {
         try {
           if (typeof session.bye === "function") session.bye();
-          else if (typeof session.cancel === "function") session.cancel();
           else if (typeof session.reject === "function") session.reject();
+          else if (typeof session.cancel === "function") session.cancel();
         } catch { /* ignore */ }
       }
     }
@@ -1288,12 +1573,15 @@ export class PhoneCore extends EventEmitter {
 
   /** Release mic + camera after call so the browser indicator clears. */
   releaseMediaAfterCall() {
+    this.#clearOutboundVideoWatchdog();
     try {
       this.media?.stopLocalStream?.();
     } catch {
       // ignore
     }
+    try { this.media?.clearCallDeviceOverrides?.(); } catch { /* ignore */ }
     this.localVideoEnabled = true;
+    this._videoSwitchInProgress = false;
   }
 
   _resetLocalAudioEnabled(enabled) {
@@ -1304,28 +1592,230 @@ export class PhoneCore extends EventEmitter {
   /**
    * Enable/disable local camera send + preview tracks without touching mic.
    * Mute must never change this preference.
+   *
+   * Important: track.enabled=false alone often still sends black frames, so the
+   * peer stays on a black <video> without track.muted. Detach via replaceTrack(null)
+   * so the receiver mutes and UI can show gray.
    */
   setLocalVideoEnabled(enabled) {
     this.localVideoEnabled = !!enabled;
-    const want = this.localVideoEnabled && !this.isOnHold;
-    if (this.media.localStream) {
-      for (const track of this.media.localStream.getVideoTracks()) {
-        track.enabled = want;
-      }
-    }
-    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
-    if (pc && typeof pc.getSenders === "function") {
-      for (const sender of pc.getSenders()) {
-        if (sender.track?.kind === "video") sender.track.enabled = want;
-      }
+    this._syncVideoSenderAttachment();
+    if (this.localVideoEnabled && !this.isOnHold) {
+      void this.#repairOutboundVideoAfterNegotiate();
     }
     this.emit("local-video-enabled", { enabled: this.localVideoEnabled });
     return this.localVideoEnabled;
   }
 
+  /** Attach/detach the outbound video sender to match cam + hold state. */
+  _syncVideoSenderAttachment() {
+    const want = this.localVideoEnabled !== false && !this.isOnHold;
+    const liveGum = (this.media.localStream?.getVideoTracks?.() || [])
+      .filter((t) => t && t.readyState === "live");
+    const disableAll = () => {
+      for (const track of liveGum) {
+        try { track.enabled = false; } catch { /* ignore */ }
+      }
+      const pc2 = this.session?.sessionDescriptionHandler?.peerConnection;
+      if (pc2 && typeof pc2.getSenders === "function") {
+        for (const s of pc2.getSenders()) {
+          if (s.track?.kind === "video") {
+            try { s.track.enabled = false; } catch { /* ignore */ }
+          }
+        }
+      }
+    };
+    if (want) {
+      for (const track of liveGum) {
+        try { track.enabled = true; } catch { /* ignore */ }
+      }
+    }
+    // Mid camera-switch the outbound sender is owned by switchDevice — do not
+    // race replaceTrack(null)/encodings from cam-off sync.
+    if (this._videoSwitchInProgress) {
+      if (!want) disableAll();
+      return;
+    }
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const sender = this._findVideoSender(pc);
+    if (!sender || typeof sender.replaceTrack !== "function") {
+      if (!want) disableAll();
+      else if (pc && typeof pc.getSenders === "function") {
+        for (const s of pc.getSenders()) {
+          if (s.track?.kind === "video") {
+            try { s.track.enabled = true; } catch { /* ignore */ }
+          }
+        }
+      }
+      return;
+    }
+    if (!want) {
+      // Deactivate RTP encodings FIRST so Chromium stops sending packets on the last
+      // live frame without encoding/leaking black frames, then disable track.enabled.
+      if (!this.isOnHold && typeof sender.getParameters === "function" && typeof sender.setParameters === "function") {
+        try {
+          const params = sender.getParameters();
+          if (params?.encodings?.length) {
+            let dirty = false;
+            for (const enc of params.encodings) {
+              if (enc && enc.active !== false) {
+                enc.active = false;
+                dirty = true;
+              }
+            }
+            if (dirty) {
+              void sender.setParameters(params).then(disableAll).catch(disableAll);
+              return;
+            }
+          }
+        } catch { /* ignore */ }
+      }
+      disableAll();
+      return;
+    }
+    const restore = liveGum[liveGum.length - 1]
+      || (this._detachedVideoTrack?.readyState === "live" ? this._detachedVideoTrack : null);
+    if (!restore) return;
+    try { restore.enabled = true; } catch { /* ignore */ }
+    if (sender.track !== restore) {
+      void sender.replaceTrack(restore).then(() => {
+        this._detachedVideoTrack = null;
+        void this.#forceVideoSenderEncodingActive(sender);
+      }).catch(() => {});
+    } else {
+      this._detachedVideoTrack = null;
+      void this.#forceVideoSenderEncodingActive(sender).then(() => {
+        if (sender.track === restore && typeof sender.replaceTrack === "function") {
+          return sender.replaceTrack(restore);
+        }
+      }).catch(() => {});
+    }
+  }
+
+  /**
+   * Source of truth for outbound video: MediaManager live track → RTCRtpSender,
+   * with encodings.active repaired after any null-detach (hold / cam-off).
+   * Keeps SIP.js localMediaStream from owning the send track (setLocalMediaStream
+   * stop()s the previous same-kind track on its stream).
+   */
+  async #ensureOutboundVideoSending() {
+    if (this._videoSwitchInProgress) return;
+    if (this.isOnHold || this.localVideoEnabled === false) return;
+    const stream = this.media?.localStream;
+    const liveVideo = stream?.getVideoTracks?.().find((t) => t.readyState === "live")
+      || (this._detachedVideoTrack?.readyState === "live" ? this._detachedVideoTrack : null);
+    if (!liveVideo) return;
+    try { liveVideo.enabled = true; } catch { /* ignore */ }
+    // If GUM dropped the track from localStream during hold, put it back.
+    if (stream && !stream.getVideoTracks?.().some((t) => t.id === liveVideo.id)) {
+      try { stream.addTrack(liveVideo); } catch { /* ignore */ }
+    }
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const sender = this._findVideoSender(pc);
+    if (sender && typeof sender.replaceTrack === "function") {
+      if (sender.track !== liveVideo) {
+        try { await sender.replaceTrack(liveVideo); } catch { /* ignore */ }
+      }
+      this._detachedVideoTrack = null;
+      await this.#forceVideoSenderEncodingActive(sender);
+      this.#ensureVideoTransceiverSendrecv(pc, sender);
+    }
+    this.#parkSdhVideoAwayFromSendTrack(liveVideo);
+  }
+
+  /** True when outbound video sender is live with at least one active encoding. */
+  #outboundVideoLooksHealthy() {
+    if (this.isOnHold || this.localVideoEnabled === false) return true;
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const sender = this._findVideoSender(pc);
+    const track = sender?.track;
+    if (!track || track.kind !== "video" || track.readyState !== "live" || track.enabled === false) {
+      return false;
+    }
+    try {
+      const encodings = sender.getParameters?.()?.encodings || [];
+      if (encodings.length && encodings.every((e) => e && e.active === false)) return false;
+    } catch { /* ignore */ }
+    return true;
+  }
+
+  /**
+   * Hold resume / cam switch: replaceTrack(null) flips encodings.active=false and
+   * Chromium may expose empty encodings for a tick. Retry until sender looks healthy.
+   */
+  async #repairOutboundVideoAfterNegotiate() {
+    const delays = [0, 50, 200, 600, 1200];
+    let lastBytesSent = -1;
+    let stalledTicks = 0;
+    for (const ms of delays) {
+      if (!this.session) return;
+      if (this.isOnHold || this.localVideoEnabled === false) return;
+      if (ms) await new Promise((resolve) => setTimeout(resolve, ms));
+      if (this._videoSwitchInProgress) continue;
+      try { await this.#ensureOutboundVideoSending(); } catch { /* ignore */ }
+      // Re-apply mic mute — never leave audio unmuted after video repair.
+      try { this._applyMuteToAudioSenderOnly(); } catch { /* ignore */ }
+      if (!this.#outboundVideoLooksHealthy()) continue;
+      if (ms < 200) continue;
+      const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+      const sender = this._findVideoSender(pc);
+      let bytesSent = null;
+      if (sender && typeof sender.getStats === "function") {
+        try {
+          const stats = await sender.getStats();
+          stats?.forEach?.((report) => {
+            if (report?.type === "outbound-rtp" && (report.kind === "video" || report.mediaType === "video")) {
+              bytesSent = Number(report.bytesSent || 0);
+            }
+          });
+        } catch { /* ignore */ }
+      }
+      if (bytesSent == null) return;
+      if (bytesSent > lastBytesSent && bytesSent > 0) return;
+      lastBytesSent = bytesSent;
+      stalledTicks += 1;
+      if (stalledTicks >= 2 && sender && typeof sender.replaceTrack === "function") {
+        const liveVideo = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live");
+        if (liveVideo && sender.track !== liveVideo) {
+          try {
+            await sender.replaceTrack(liveVideo);
+            await this.#forceVideoSenderEncodingActive(sender);
+          } catch { /* ignore */ }
+        } else if (sender.track === liveVideo) {
+          try { await this.#forceVideoSenderEncodingActive(sender); } catch { /* ignore */ }
+        }
+      }
+    }
+  }
+
+  /**
+   * SIP.js setLocalMediaStream stop()s the previous same-kind track on
+   * _localMediaStream after replaceTrack. Never leave the live send track there.
+   * Never stop() tracks that MediaManager still owns.
+   */
+  #parkSdhVideoAwayFromSendTrack(sendTrack) {
+    const sdh = this.session?.sessionDescriptionHandler;
+    const stream = sdh?.localMediaStream;
+    if (!stream) return;
+    const protect = new Set(
+      (this.media?.localStream?.getTracks?.() || [])
+        .filter((t) => t?.readyState === "live")
+        .map((t) => t.id)
+    );
+    if (sendTrack?.id) protect.add(sendTrack.id);
+    if (this._detachedVideoTrack?.id) protect.add(this._detachedVideoTrack.id);
+    for (const track of (stream.getVideoTracks?.() || []).slice()) {
+      try { stream.removeTrack(track); } catch { /* ignore */ }
+      if (protect.has(track.id)) continue;
+      if (track.readyState !== "ended") {
+        try { track.stop(); } catch { /* ignore */ }
+      }
+    }
+  }
+
   mute(forceMuted) {
     if (!this.media.localStream && !this.session) return false;
-    this.isMuted = typeof forceMuted === "boolean" ? forceMuted : !this.isMuted;
+    this.isMuted = typeof forceMuted === "boolean" ? forceMuted : true;
     this._applyMuteToAudioSenderOnly();
     this.emit("mute-changed", { muted: this.isMuted });
     return this.isMuted;
@@ -1339,42 +1829,110 @@ export class PhoneCore extends EventEmitter {
   }
 
   toggleMute() {
-    return this.isMuted ? this.unmute() : this.mute();
+    return this.isMuted ? this.unmute() : this.mute(true);
+  }
+
+  /** True when this RTCRtpSender is the audio send path (never video). */
+  _senderIsAudio(sender, pc = null) {
+    if (!sender) return false;
+    if (sender.track?.kind === "audio") return true;
+    if (sender.track?.kind === "video") return false;
+    if (sender.dtmf) return true;
+    const conn = pc || this.session?.sessionDescriptionHandler?.peerConnection;
+    if (conn && typeof conn.getTransceivers === "function") {
+      for (const t of conn.getTransceivers()) {
+        if (t.sender !== sender) continue;
+        const kind = t.receiver?.track?.kind || t.sender?.track?.kind;
+        if (kind === "audio") return true;
+        if (kind === "video") return false;
+        const mid = String(t.mid || "");
+        if (mid === "audio" || /^0$/.test(mid)) return true;
+      }
+    }
+    return false;
+  }
+
+  /** Resolve the audio RTCRtpSender even after replaceTrack(null). Never pick video. */
+  _findAudioSender(pc) {
+    if (!pc || typeof pc.getSenders !== "function") return null;
+    const senders = pc.getSenders();
+    const byLive = senders.find((s) => s.track?.kind === "audio");
+    if (byLive) return byLive;
+    if (typeof pc.getTransceivers === "function") {
+      for (const t of pc.getTransceivers()) {
+        if (!t.sender || t.direction === "stopped") continue;
+        if (t.sender.track?.kind === "video") continue;
+        const kind = t.receiver?.track?.kind || t.sender?.track?.kind;
+        if (kind === "audio") return t.sender;
+        if (t.sender.dtmf) return t.sender;
+      }
+    }
+    const byDtmf = senders.find((s) => !!s.dtmf && s.track?.kind !== "video");
+    return byDtmf || null;
+  }
+
+  /** Resolve the video RTCRtpSender — never fall back to a muted audio sender. */
+  _findVideoSender(pc) {
+    if (!pc || typeof pc.getSenders !== "function") return null;
+    const senders = pc.getSenders();
+    const byLive = senders.find((s) => s.track?.kind === "video");
+    if (byLive) return byLive;
+    if (typeof pc.getTransceivers === "function") {
+      for (const t of pc.getTransceivers()) {
+        if (!t.sender || t.direction === "stopped") continue;
+        if (t.sender.track?.kind === "audio" || t.sender.dtmf) continue;
+        const kind = t.receiver?.track?.kind || t.sender?.track?.kind;
+        if (kind === "video") return t.sender;
+        const mid = String(t.mid || "");
+        // Common BUNDLE order: mid 0 = audio, mid 1 = video (not guaranteed).
+        if (mid === "video") return t.sender;
+        // After hold replaceTrack(null), both tracks may be null — detect via codecs.
+        try {
+          const codecs = t.sender.getParameters?.()?.codecs || [];
+          if (codecs.some((c) => /video/i.test(String(c.mimeType || "")))) return t.sender;
+        } catch { /* ignore */ }
+      }
+    }
+    // No !track&&!dtmf fallback — after mic mute, audio sender is track-less and
+    // some browsers leave dtmf unset; that stole video and broke flip / PiP.
+    return null;
   }
 
   /**
-   * Mute without touching MediaStreamTrack.enabled on the gUM stream.
-   * Disabling the shared audio track freezes sibling video tracks / PiP on some browsers.
-   * Use RTCRtpSender.replaceTrack(null) instead; keep local tracks live for preview.
+   * Mute audio send path only — never touch video tracks / senders.
+   * Use track.enabled only (no replaceTrack). replaceTrack(null) on the wrong
+   * sender previously blanked the camera; enabled=false is enough to stop RTP audio
+   * and silence in-app meters without disturbing the video transceiver.
    */
   _applyMuteToAudioSenderOnly() {
+    const wantSend = !this.isMuted && !this.isOnHold;
     const pc = this.session?.sessionDescriptionHandler?.peerConnection;
-    const audioTrack =
-      this._mutedAudioTrack
-      || this.media.localStream?.getAudioTracks?.().find((t) => t.readyState === "live")
-      || null;
-    if (audioTrack) this._mutedAudioTrack = audioTrack;
+    const sender = this._findAudioSender(pc);
+    const audioSender = sender && this._senderIsAudio(sender, pc) ? sender : null;
+    const senderAudio = audioSender?.track?.kind === "audio" ? audioSender.track : null;
+    const gumTracks = this.media.localStream?.getAudioTracks?.() || [];
 
-    if (pc && typeof pc.getSenders === "function") {
-      const sender = pc.getSenders().find((s) => s.track?.kind === "audio")
-        || pc.getSenders().find((s) => !s.track && s.dtmf);
-      if (sender && typeof sender.replaceTrack === "function") {
-        if (this.isMuted || this.isOnHold) {
-          if (sender.track) this._mutedAudioTrack = sender.track;
-          void sender.replaceTrack(null).catch(() => {});
-          return;
-        }
-        if (this._mutedAudioTrack) {
-          void sender.replaceTrack(this._mutedAudioTrack).catch(() => {});
-        }
-        return;
-      }
+    if (this._mutedAudioTrack && this._mutedAudioTrack.readyState === "ended") {
+      this._mutedAudioTrack = null;
+    }
+    if (senderAudio) this._mutedAudioTrack = senderAudio;
+    else if (!this._mutedAudioTrack) {
+      this._mutedAudioTrack = gumTracks.find((t) => t.readyState === "live") || null;
     }
 
-    // No PC yet — fall back to track.enabled on audio only (never video).
-    if (this.media.localStream) {
-      for (const track of this.media.localStream.getAudioTracks()) {
-        track.enabled = !this.isMuted && !this.isOnHold;
+    // Gate every known local audio track (PC + GUM + stash) — never video.
+    const seen = new Set();
+    const gate = (track) => {
+      if (!track || track.kind !== "audio" || seen.has(track.id)) return;
+      seen.add(track.id);
+      try { track.enabled = wantSend; } catch { /* ignore */ }
+    };
+    gate(this._mutedAudioTrack);
+    gate(senderAudio);
+    for (const track of gumTracks) gate(track);
+    if (pc && typeof pc.getSenders === "function") {
+      for (const s of pc.getSenders()) {
+        if (s.track?.kind === "audio") gate(s.track);
       }
     }
   }
@@ -1388,26 +1946,45 @@ export class PhoneCore extends EventEmitter {
   }
 
   _applyLocalHoldState(onHold) {
-    const camWanted = this.localVideoEnabled !== false;
-    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
-    if (pc) {
-      for (const receiver of pc.getReceivers()) {
-        if (receiver.track) receiver.track.enabled = !onHold;
-      }
-      for (const sender of pc.getSenders()) {
-        if (!sender.track) continue;
-        if (sender.track.kind === "video") {
-          sender.track.enabled = !onHold && camWanted;
-        }
-      }
-    }
-    if (this.media.localStream) {
-      for (const track of this.media.localStream.getVideoTracks()) {
-        track.enabled = !onHold && camWanted;
-      }
-    }
-    // Audio mute/hold via replaceTrack — do not flip audio MediaStreamTrack.enabled.
+    const sdh = this.session?.sessionDescriptionHandler;
+    // Never gate receiver.track.enabled — on Chromium/web it often stays muted after
+    // resume and remote video is gone for the rest of the call. SDP hold is enough;
+    // the UI gray overlay covers the frozen remote frame while held.
+    // Video send path: detach/reattach like camera-off (not enabled=false alone).
     this._applyMuteToAudioSenderOnly();
+    if (onHold) {
+      this._syncVideoSenderAttachment();
+    } else {
+      // SIP.js hold may detach sender tracks — put GUM tracks back on the PC.
+      try { this.#restoreSendTracksAfterResume(); } catch { /* ignore */ }
+      try { sdh?.enableReceiverTracks?.(true); } catch { /* ignore */ }
+      // Enable track.enabled=true synchronously; runResumeVideoKick in _setHold owns
+      // the single awaited replaceTrack / encodings.active kick (avoid concurrent races).
+      if (this.localVideoEnabled !== false) {
+        for (const t of this.media?.localStream?.getVideoTracks?.() || []) {
+          if (t?.readyState === "live") {
+            try { t.enabled = true; } catch { /* ignore */ }
+          }
+        }
+      } else {
+        this._syncVideoSenderAttachment();
+      }
+    }
+    try { this._attachLocal(this.media.localStream); } catch { /* ignore */ }
+    try { this._attachRemoteFromSession(this.session); } catch { /* ignore */ }
+  }
+
+  /** After resume, ensure audio/video senders still reference live GUM tracks. */
+  #restoreSendTracksAfterResume() {
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    const stream = this.media?.localStream;
+    if (!pc || !stream || typeof pc.getSenders !== "function") return;
+    const liveAudio = stream.getAudioTracks?.().find((t) => t.readyState === "live") || null;
+    const audioSender = this._findAudioSender(pc);
+    if (audioSender && liveAudio && audioSender.track !== liveAudio && typeof audioSender.replaceTrack === "function") {
+      // Respect mute — muted calls keep audio gated via track.enabled, not null track.
+      void audioSender.replaceTrack(liveAudio).catch(() => {});
+    }
   }
 
   _holdIceRestartEnabled() {
@@ -1457,6 +2034,27 @@ export class PhoneCore extends EventEmitter {
     }
     this.session.sessionDescriptionHandlerOptionsReInvite = reInviteOptions;
     this.session.sessionDescriptionHandlerModifiersReInvite = holdModifiers;
+    if (!wantHold) {
+      // If remote answered a=inactive on video during hold, SIP.js updateDirection({ hold: false })
+      // maps inactive/recvonly -> recvonly. Restore sendrecv + live track before invite when local cam is active.
+      const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+      const liveCam = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live")
+        || (this._detachedVideoTrack?.readyState === "live" ? this._detachedVideoTrack : null);
+      if (pc && liveCam && this.localVideoEnabled !== false) {
+        const videoSender = this._findVideoSender(pc);
+        this.#ensureVideoTransceiverSendrecv(pc, videoSender);
+        if (videoSender && videoSender.track !== liveCam && typeof videoSender.replaceTrack === "function") {
+          try { liveCam.enabled = true; } catch { /* ignore */ }
+          try {
+            await videoSender.replaceTrack(liveCam);
+            this._detachedVideoTrack = null;
+          } catch { /* ignore */ }
+        }
+        if (videoSender) {
+          try { await this.#forceVideoSenderEncodingActive(videoSender); } catch { /* ignore */ }
+        }
+      }
+    }
 
     const failHold = (message) => {
       this.isOnHold = previous;
@@ -1498,9 +2096,38 @@ export class PhoneCore extends EventEmitter {
               }
               this.isOnHold = wantHold;
               this._applyLocalHoldState(wantHold);
-              try { this._attachRemoteFromSession(this.session); } catch { /* ignore */ }
-              this.emit("hold-changed", { onHold: this.isOnHold, pending: false });
-              finish(resolve, this.isOnHold);
+              const finishAccept = () => {
+                try { this._attachRemoteFromSession(this.session); } catch { /* ignore */ }
+                this.emit("hold-changed", { onHold: this.isOnHold, pending: false });
+                finish(resolve, this.isOnHold);
+              };
+              // Resume: force a fresh keyframe + active encodings on the video sender before UI clears gray.
+              if (!wantHold) {
+                const pcResume = this.session?.sessionDescriptionHandler?.peerConnection;
+                const vSender = this._findVideoSender(pcResume);
+                const liveCam = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live");
+                const runResumeVideoKick = async () => {
+                  if (pcResume && vSender && liveCam && this.localVideoEnabled !== false) {
+                    this.#ensureVideoTransceiverSendrecv(pcResume, vSender);
+                    try { liveCam.enabled = true; } catch { /* ignore */ }
+                    if (typeof vSender.replaceTrack === "function") {
+                      // replaceTrack(sameTrack) is a no-op in Chromium; bounce through null
+                      // then immediately re-attach + re-enable encodings to force a fresh IDR keyframe.
+                      if (vSender.track === liveCam) {
+                        try { await vSender.replaceTrack(null); } catch { /* ignore */ }
+                      }
+                      try { await vSender.replaceTrack(liveCam); } catch { /* ignore */ }
+                    }
+                    try { await this.#forceVideoSenderEncodingActive(vSender); } catch { /* ignore */ }
+                  }
+                  await this.#repairOutboundVideoAfterNegotiate();
+                };
+                void runResumeVideoKick()
+                  .catch(() => {})
+                  .finally(finishAccept);
+                return;
+              }
+              finishAccept();
             },
             onReject: (response) => {
               const code = response?.message?.statusCode || response?.statusCode;
@@ -1548,6 +2175,12 @@ export class PhoneCore extends EventEmitter {
     const stream = this.media.localStream;
     try { stream?.removeTrack(videoSwitch.nextVideo); } catch { /* ignore */ }
     try { videoSwitch.nextVideo.stop(); } catch { /* ignore */ }
+    if (typeof videoSwitch.prevPreferred === "string") {
+      this.media.preferredDeviceIds.videoinput = videoSwitch.prevPreferred;
+    }
+    if (typeof videoSwitch.prevCall === "string") {
+      this.media.callDeviceIds.videoinput = videoSwitch.prevCall;
+    }
   }
 
   #commitVideoDeviceSwitch(videoSwitch) {
@@ -1559,36 +2192,301 @@ export class PhoneCore extends EventEmitter {
       try { track.stop(); } catch { /* ignore */ }
     }
     // New track inherits camera preference (mute must not force it on).
-    this.setLocalVideoEnabled(this.localVideoEnabled !== false);
-    this.media.emit("local-stream", stream);
+    try { videoSwitch.nextVideo.enabled = this.localVideoEnabled !== false && !this.isOnHold; } catch { /* ignore */ }
+    this.localVideoEnabled = this.localVideoEnabled !== false;
+    // Do not call setLocalVideoEnabled here — it races replaceTrack while
+    // _videoSwitchInProgress and can null-detach. Sender already has nextVideo.
+    // Swap PiP directly without blanking srcObject to null first.
     this._attachLocal(stream);
+    this.media.emit("local-stream", stream);
   }
 
-  async switchDevice(kind, deviceId) {
-    const result = await this.media.switchDevice(kind, deviceId);
-    const mediaKind = String(kind || "").toLowerCase();
-    const isVideo = mediaKind === "video" || mediaKind === "videoinput";
-    const videoSwitch = result?.videoSwitch;
-    if (isVideo && videoSwitch?.nextVideo) {
-      const pc = this.session?.sessionDescriptionHandler?.peerConnection;
-      const inCall = !!(pc && typeof pc.getSenders === "function");
-      if (inCall) {
-        const sender = pc.getSenders().find((s) => s.track?.kind === "video")
-          || pc.getSenders().find((s) => !s.track);
-        if (!sender || typeof sender.replaceTrack !== "function") {
-          this.#rollbackVideoDeviceSwitch(videoSwitch);
-          throw new Error("Camera switch failed");
-        }
+  /** Keep video m-line sendrecv after replaceTrack(null) during cam switch. */
+  #ensureVideoTransceiverSendrecv(pc, sender = null) {
+    if (!pc || typeof pc.getTransceivers !== "function") return;
+    for (const t of pc.getTransceivers()) {
+      if (!t || t.direction === "stopped") continue;
+      const matchSender = sender ? t.sender === sender : false;
+      const kind = t.sender?.track?.kind || t.receiver?.track?.kind;
+      let isVideo = kind === "video" || matchSender;
+      if (!isVideo && t.sender && typeof t.sender.getParameters === "function") {
         try {
-          await sender.replaceTrack(videoSwitch.nextVideo);
-        } catch (err) {
-          this.#rollbackVideoDeviceSwitch(videoSwitch);
-          throw err instanceof Error ? err : new Error("Camera switch failed");
+          const codecs = t.sender.getParameters()?.codecs || [];
+          isVideo = codecs.some((c) => /video/i.test(String(c.mimeType || "")));
+        } catch { /* ignore */ }
+      }
+      if (!isVideo) continue;
+      if (t.direction === "inactive" || t.direction === "recvonly") {
+        try { t.direction = "sendrecv"; } catch { /* ignore */ }
+      }
+    }
+  }
+
+  async #applyAudioOutputDevice(deviceId) {
+    const id = String(deviceId || "");
+    const els = [this._boundRemoteEl, this._boundRemoteVideoEl].filter(Boolean);
+    for (const el of els) {
+      if (typeof el.setSinkId !== "function") continue;
+      try {
+        await el.setSinkId(id);
+      } catch {
+        /* browser / device may reject sink */
+      }
+    }
+  }
+
+  async #applyAudioInputToCall() {
+    const stream = this.media?.localStream;
+    const liveAudio = stream?.getAudioTracks?.().find((t) => t.readyState === "live") || null;
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    if (!pc || !liveAudio || typeof pc.getSenders !== "function") return;
+    const sender = this._findAudioSender(pc);
+    if (!sender || typeof sender.replaceTrack !== "function") return;
+    if (sender.track === liveAudio) {
+      this._applyMuteToAudioSenderOnly();
+      return;
+    }
+    await sender.replaceTrack(liveAudio);
+    this._applyMuteToAudioSenderOnly();
+  }
+
+  /** Stop PiP track.clone() — clones keep the old camera lit in the browser chip. */
+  #releaseLocalPipPreview({ protectSendTracks = false } = {}) {
+    const el = this._boundLocalEl;
+    if (!el) return;
+    try { el._vphonePipClone?.stop?.(); } catch { /* ignore */ }
+    el._vphonePipClone = null;
+    el._vphonePipSourceId = "";
+    const protectedIds = new Set();
+    if (protectSendTracks) {
+      for (const track of this.media?.localStream?.getVideoTracks?.() || []) {
+        if (track?.id) protectedIds.add(track.id);
+      }
+    }
+    try {
+      const stream = el.srcObject;
+      if (stream?.getTracks) {
+        for (const track of stream.getTracks()) {
+          if (protectedIds.has(track.id)) continue;
+          try { track.stop(); } catch { /* ignore */ }
         }
       }
-      this.#commitVideoDeviceSwitch(videoSwitch);
-    } else if (isVideo) {
-      this._attachLocal(this.media.localStream);
+    } catch { /* ignore */ }
+    try { el.srcObject = null; } catch { /* ignore */ }
+  }
+
+  /** Stop every video track on SIP.js SDH localMediaStream (separate from MediaManager). */
+  #purgeSdhLocalVideoTracks() {
+    const sdh = this.session?.sessionDescriptionHandler;
+    const stream = sdh?.localMediaStream;
+    if (!stream?.getVideoTracks) return;
+    const liveSend = new Set(
+      (this.media?.localStream?.getVideoTracks?.() || [])
+        .filter((t) => t?.readyState === "live")
+        .map((t) => t.id)
+    );
+    for (const track of stream.getVideoTracks()) {
+      try { stream.removeTrack(track); } catch { /* ignore */ }
+      // Never stop MediaManager's live send track via the SDH stream.
+      if (liveSend.has(track.id)) continue;
+      try { track.stop(); } catch { /* ignore */ }
+    }
+  }
+
+  async #detachVideoSenderForSwitch() {
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    if (!pc || typeof pc.getSenders !== "function") return;
+    for (const sender of pc.getSenders()) {
+      const prev = sender?.track;
+      if (!prev || prev.kind !== "video") continue;
+      // Stop capture only. Do NOT replaceTrack(null) — that flips
+      // encodings[].active=false and the peer freezes a few seconds later.
+      if (prev.readyState !== "ended") {
+        try { prev.stop(); } catch { /* ignore */ }
+      }
+    }
+  }
+
+  /** Re-enable RTP encodings after a device swap (null-detach leaves active:false). */
+  async #forceVideoSenderEncodingActive(sender) {
+    if (!sender || typeof sender.getParameters !== "function") return;
+    const tryOnce = async () => {
+      const params = sender.getParameters();
+      if (!params) return false;
+      // Chromium can briefly report encodings:[] right after replaceTrack.
+      if (!params.encodings?.length) {
+        params.encodings = [{ active: true }];
+        if (typeof sender.setParameters === "function") {
+          await sender.setParameters(params);
+        }
+        return true;
+      }
+      let dirty = false;
+      for (const enc of params.encodings) {
+        if (enc && enc.active === false) {
+          enc.active = true;
+          dirty = true;
+        }
+      }
+      // Only write when needed — blind setParameters can stall outbound video.
+      if (dirty && typeof sender.setParameters === "function") {
+        await sender.setParameters(params);
+      }
+      return !params.encodings.every((e) => e && e.active === false);
+    };
+    try {
+      if (await tryOnce()) return;
+    } catch { /* ignore */ }
+    // One deferred retry — encodings often populate a tick after replaceTrack.
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    try { await tryOnce(); } catch { /* ignore */ }
+  }
+
+  #clearOutboundVideoWatchdog() {
+    if (!this._videoSwitchWatchdog) return;
+    try { clearTimeout(this._videoSwitchWatchdog); } catch { /* ignore */ }
+    this._videoSwitchWatchdog = 0;
+  }
+
+  /** True when any known local video handle is still live (GUM / SDH / PiP / sender). */
+  #hasLiveLocalVideo() {
+    const streams = [
+      this.media?.localStream,
+      this.session?.sessionDescriptionHandler?.localMediaStream,
+      this._boundLocalEl?.srcObject
+    ];
+    for (const stream of streams) {
+      for (const track of stream?.getVideoTracks?.() || []) {
+        if (track?.readyState === "live") return true;
+      }
+    }
+    if (this._boundLocalEl?._vphonePipClone?.readyState === "live") return true;
+    if (this._detachedVideoTrack?.readyState === "live") return true;
+    const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+    if (pc && typeof pc.getSenders === "function") {
+      for (const sender of pc.getSenders()) {
+        const track = sender?.track;
+        if (track?.kind === "video" && track.readyState === "live") return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Hard-release every local video handle before opening another camera.
+   * Soft cam-off (replaceTrack null) keeps the device lit — switch must stop().
+   */
+  async #releaseAllLocalVideoForSwitch() {
+    if (this._detachedVideoTrack) {
+      try { this._detachedVideoTrack.stop(); } catch { /* ignore */ }
+      this._detachedVideoTrack = null;
+    }
+    this.#releaseLocalPipPreview();
+    this.#purgeSdhLocalVideoTracks();
+    await this.#detachVideoSenderForSwitch();
+    try { this.media.stopLocalVideoTracks?.(); } catch { /* ignore */ }
+  }
+
+  /** Poll until previous cam tracks end (Windows/Chromium release is not instant). */
+  async #waitForLocalVideoIdle(timeoutMs = 1000) {
+    const started = Date.now();
+    while (this.#hasLiveLocalVideo()) {
+      if (Date.now() - started >= timeoutMs) break;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    // Extra beat so the permission chip drops before GUM(exact).
+    await new Promise((resolve) => setTimeout(resolve, 80));
+  }
+
+  /**
+   * After cam switch: park send track off SIP.js localMediaStream.
+   * Outbound video is owned solely by RTCRtpSender.replaceTrack.
+   */
+  #syncSdhLocalVideoTrack(nextVideo) {
+    this.#parkSdhVideoAwayFromSendTrack(nextVideo || null);
+  }
+
+  async switchDevice(kind, deviceId, options = {}) {
+    const mediaKind = String(kind || "").toLowerCase();
+    const isVideo = mediaKind === "video" || mediaKind === "videoinput";
+    const isAudioIn = mediaKind === "audio" || mediaKind === "audioinput";
+    const isAudioOut = mediaKind === "audiooutput";
+    if (isVideo) {
+      this.#clearOutboundVideoWatchdog();
+      this._videoSwitchInProgress = true;
+      try {
+        // Prefer opening the new camera before stopping the old track (zero gap on sender).
+        // Only fall back to stop-first if an exclusive camera driver throws NotReadableError/AbortError.
+        let result;
+        try {
+          result = await this.media.switchDevice(kind, deviceId, { ...options, emitStream: false, stopFirst: false });
+        } catch (err) {
+          const name = String(err?.name || "");
+          const msg = String(err?.message || "");
+          if (name === "NotReadableError" || name === "AbortError" || /in use|busy|notreadable/i.test(msg)) {
+            await this.#releaseAllLocalVideoForSwitch();
+            await this.#waitForLocalVideoIdle();
+            result = await this.media.switchDevice(kind, deviceId, { ...options, emitStream: false, stopFirst: true });
+          } else {
+            throw err;
+          }
+        }
+        const videoSwitch = result?.videoSwitch;
+        if (videoSwitch?.nextVideo) {
+          if (videoSwitch.nextVideo.muted) {
+            // Give the browser capture pipeline a brief window to deliver the first frame
+            // (especially when re-opening a previously stopped camera 1 -> 0).
+            const waitStart = Date.now();
+            while (videoSwitch.nextVideo.muted && videoSwitch.nextVideo.readyState === "live" && Date.now() - waitStart < 300) {
+              await new Promise((resolve) => setTimeout(resolve, 30));
+            }
+          }
+          const pc = this.session?.sessionDescriptionHandler?.peerConnection;
+          const inCall = !!(pc && typeof pc.getSenders === "function");
+          if (inCall) {
+            const sender = this._findVideoSender(pc);
+            if (!sender || typeof sender.replaceTrack !== "function") {
+              this.#rollbackVideoDeviceSwitch(videoSwitch);
+              throw new Error("Camera switch failed");
+            }
+            try {
+              try { videoSwitch.nextVideo.enabled = true; } catch { /* ignore */ }
+              await sender.replaceTrack(videoSwitch.nextVideo);
+              // Same PC/m-line — no re-INVITE. Device swap stays on the live sender.
+              this.#ensureVideoTransceiverSendrecv(pc, sender);
+              await this.#forceVideoSenderEncodingActive(sender);
+            } catch (err) {
+              this.#rollbackVideoDeviceSwitch(videoSwitch);
+              throw err instanceof Error ? err : new Error("Camera switch failed");
+            }
+          }
+          this.#syncSdhLocalVideoTrack(videoSwitch.nextVideo);
+          this.#commitVideoDeviceSwitch(videoSwitch);
+        } else {
+          this.#releaseLocalPipPreview();
+          if (videoSwitch?.nextVideo) this.#syncSdhLocalVideoTrack(videoSwitch.nextVideo);
+          this._attachLocal(this.media.localStream);
+        }
+        return result;
+      } finally {
+        this._videoSwitchInProgress = false;
+        // After flag clears — retry encodings/track until outbound looks healthy.
+        queueMicrotask(() => { void this.#repairOutboundVideoAfterNegotiate(); });
+      }
+    }
+    const result = await this.media.switchDevice(kind, deviceId, options);
+    if (isAudioOut) {
+      await this.#applyAudioOutputDevice(deviceId);
+      return result;
+    }
+    if (isAudioIn) {
+      // MediaManager already swapped GUM track — push it onto the live PC sender.
+      try {
+        await this.#applyAudioInputToCall();
+      } catch (err) {
+        throw err instanceof Error ? err : new Error("Microphone switch failed");
+      }
+      return result;
     }
     return result;
   }
@@ -1683,7 +2581,43 @@ export class PhoneCore extends EventEmitter {
     const stateChanged = () => {
       const st = session.state;
       if (st === this.SIP.SessionState.Established) {
+        this.#parkSdhVideoAwayFromSendTrack();
         this._attachRemoteFromSession(session);
+        const pc = session?.sessionDescriptionHandler?.peerConnection;
+        if (pc && !pc._vphoneSignalingRepairBound && typeof pc.addEventListener === "function") {
+          pc._vphoneSignalingRepairBound = true;
+          const kickMediaAfterIceOrSignaling = async () => {
+            this.#parkSdhVideoAwayFromSendTrack();
+            if (this._boundRemoteVideoEl) {
+              try { void this._boundRemoteVideoEl.play?.().catch?.(() => {}); } catch { /* ignore */ }
+            }
+            if (!this._holdInProgress && !this._videoSwitchInProgress && !this.isOnHold && this.localVideoEnabled !== false) {
+              try { await this.#ensureOutboundVideoSending(); } catch { /* ignore */ }
+              // Re-kick sender once ICE/DTLS connects so Chromium emits a fresh keyframe.
+              const sender = this._findVideoSender(pc);
+              const liveVideo = this.media?.localStream?.getVideoTracks?.().find((t) => t.readyState === "live");
+              if (sender && liveVideo && typeof sender.replaceTrack === "function") {
+                try {
+                  if (sender.track === liveVideo) {
+                    try { await sender.replaceTrack(null); } catch { /* ignore */ }
+                  }
+                  await sender.replaceTrack(liveVideo);
+                  await this.#forceVideoSenderEncodingActive(sender);
+                } catch { /* ignore */ }
+              }
+            }
+          };
+          pc.addEventListener("signalingstatechange", () => {
+            if (pc.signalingState !== "stable") return;
+            void kickMediaAfterIceOrSignaling();
+          });
+          pc.addEventListener("iceconnectionstatechange", () => {
+            if (pc.iceConnectionState !== "connected" && pc.iceConnectionState !== "completed") return;
+            if (pc._vphoneIceConnectedKicked) return;
+            pc._vphoneIceConnectedKicked = true;
+            void kickMediaAfterIceOrSignaling();
+          });
+        }
         this.emit("call-connected", { direction });
       }
       if (st === this.SIP.SessionState.Terminated) {
@@ -1703,16 +2637,43 @@ export class PhoneCore extends EventEmitter {
     if (!this._boundLocalEl) return;
     const liveVideo = stream?.getVideoTracks?.().filter((t) => t.readyState === "live") || [];
     const hasVideo = liveVideo.length > 0;
-    try {
-      // Video-only preview — sharing muted mic tracks with <video> freezes PiP on some browsers.
-      this._boundLocalEl.srcObject = hasVideo && typeof MediaStream !== "undefined"
-        ? new MediaStream([liveVideo[liveVideo.length - 1]])
-        : stream;
-    } catch {
-      this._boundLocalEl.srcObject = stream;
+    const el = this._boundLocalEl;
+    // Keep last frame when tracks are briefly gone (flip stop→GUM). Only hide on hold.
+    if (this.isOnHold) {
+      if (typeof el.style !== "undefined") el.style.display = "none";
+      return;
     }
-    if (typeof this._boundLocalEl.style !== "undefined") {
-      this._boundLocalEl.style.display = hasVideo ? "" : "none";
+    if (this.localVideoEnabled === false) {
+      try { el.classList?.add?.("isLocalCameraOff"); } catch { /* ignore */ }
+      try { el._vphonePipClone?.stop?.(); } catch { /* ignore */ }
+      el._vphonePipClone = null;
+      el._vphonePipSourceId = "";
+      try { el.srcObject = null; } catch { /* ignore */ }
+      return;
+    }
+    try { el.classList?.remove?.("isLocalCameraOff"); } catch { /* ignore */ }
+    try {
+      if (hasVideo && typeof MediaStream !== "undefined") {
+        const nextTrack = liveVideo[liveVideo.length - 1];
+        // Clone so PC/GUM stop() or mic mute cannot blank the preview element.
+        if (el._vphonePipSourceId !== nextTrack.id || !el.srcObject) {
+          const oldClone = el._vphonePipClone;
+          const clone = typeof nextTrack.clone === "function" ? nextTrack.clone() : nextTrack;
+          el._vphonePipClone = clone !== nextTrack ? clone : null;
+          el._vphonePipSourceId = nextTrack.id;
+          el.srcObject = new MediaStream([clone]);
+          if (oldClone && oldClone !== clone) {
+            try { oldClone.stop?.(); } catch { /* ignore */ }
+          }
+        }
+        if (typeof el.style !== "undefined") el.style.display = "";
+        try { void el.play?.().catch?.(() => {}); } catch { /* ignore */ }
+      } else if (typeof el.style !== "undefined" && el.srcObject) {
+        // Transient gap — keep prior frame visible.
+        el.style.display = "";
+      }
+    } catch {
+      /* ignore */
     }
   }
 
@@ -1723,8 +2684,14 @@ export class PhoneCore extends EventEmitter {
       const remote = sdh.remoteMediaStream;
       if (!remote) return;
       this.emit("remote-stream", remote);
-      if (this._boundRemoteEl) this._boundRemoteEl.srcObject = remote;
-      if (this._boundRemoteVideoEl) this._boundRemoteVideoEl.srcObject = remote;
+      if (this._boundRemoteEl) {
+        if (this._boundRemoteEl.srcObject !== remote) this._boundRemoteEl.srcObject = remote;
+        try { void this._boundRemoteEl.play?.().catch?.(() => {}); } catch { /* ignore */ }
+      }
+      if (this._boundRemoteVideoEl) {
+        if (this._boundRemoteVideoEl.srcObject !== remote) this._boundRemoteVideoEl.srcObject = remote;
+        try { void this._boundRemoteVideoEl.play?.().catch?.(() => {}); } catch { /* ignore */ }
+      }
     };
     applyRemote();
     const pc = sdh.peerConnection;

@@ -1,7 +1,7 @@
 # In-call Shell Unify — Design
 
 Date: 2026-12-06  
-Status: approved (pending user review of this file)  
+Status: approved + implemented  
 Scope: embedded web widget (`phone-widget` + CSS); sync Electron `phone-ui.css`; rebuild `lib/vphone.min.js`  
 Supersedes (layout/chrome only): parts of `2026-12-06-incall-tab-shell-design.md` — device scope, Conference hide, and flip removal remain in force.
 
